@@ -40,7 +40,7 @@
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chips button { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(31,35,38,.1); font-size: 14px; }
 .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-.chips em { font-style: normal; font-family: var(--f-latin); margin-left: 4px; opacity: .7; }
+.chips em { font-variant-numeric: lining-nums; font-style: normal; font-family: var(--f-latin); margin-left: 4px; opacity: .7; }
 .sel select, .search input, .fld input, .fld select {
   font: inherit; font-size: 14px; padding: 8px 12px; background: #fff; border: 1px solid rgba(31,35,38,.15); border-radius: 0; color: var(--ink);
 }
@@ -131,7 +131,7 @@
 .adm__out { font-size: 13px; color: var(--ink-faint); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 치료 후기 ---------- */
-.adm__count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #A0442F; color: #fff; font-size: 12px; font-family: var(--f-latin); }
+.adm__count { font-variant-numeric: lining-nums; display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #A0442F; color: #fff; font-size: 12px; font-family: var(--f-latin); }
 .rv-adm-note { margin: 4px 0 18px; }
 .rv-adm-list { display: grid; gap: 14px; }
 .rv-adm { display: grid; gap: 18px; padding: 20px; background: #fff; border: 1px solid rgba(31,35,38,.08); }
