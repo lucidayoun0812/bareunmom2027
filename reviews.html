@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>치료 후기 | 청주 바른몸한의원</title>
+  <meta name="description" content="청주 바른몸한의원에서 진료받으신 분들이 직접 남겨 주신 후기입니다. 사진과 함께 앨범처럼 펼쳐 보실 수 있습니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/reviews.css" />
+</head>
+<body class="page-sub">
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="logo" href="index.html" aria-label="바른몸한의원 홈으로">
+      <span class="logo__mark">正</span>
+      <span class="logo__text">바른몸한의원</span>
+    </a>
+    <nav class="lang" aria-label="언어 선택 · Language">
+      <a href="reviews.html" lang="ko" hreflang="ko" aria-current="true" title="한국어">KO</a>
+      <a href="en/reviews.html" lang="en" hreflang="en" title="English">EN</a>
+      <a href="ja/reviews.html" lang="ja" hreflang="ja" title="日本語">JA</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="rail is-ready" id="rail" aria-label="주요 메뉴">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Method</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Director</a></li>
+      <li><a href="space.html">Space</a></li>
+      <li><a href="reviews.html" class="is-current" aria-current="page">Reviews</a></li>
+      <li><a href="visit.html">Visit</a></li>
+      <li><a href="notice.html">Notice</a></li>
+    </ul>
+    <a class="rail__cta" href="reserve.html">Reserve</a>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html">홈</a></li>
+      <li><a href="about.html">한의원 소개</a></li>
+      <li><a href="treatments.html">진료과목</a></li>
+      <li><a href="method.html">치료 과정</a></li>
+      <li><a href="insurance.html">보험 진료</a></li>
+      <li><a href="doctor.html">원장 소개</a></li>
+      <li><a href="space.html">공간</a></li>
+      <li><a href="reviews.html" aria-current="page">치료 후기</a></li>
+      <li><a href="visit.html">진료시간 · 오시는 길</a></li>
+      <li><a href="notice.html">공지사항</a></li>
+      <li><a href="reserve.html">온라인 예약</a></li>
+    </ul>
+    <a class="mobile-menu__tel" href="tel:0432383328">043-238-3328</a>
+  </div>
+
+  <main>
+    <section class="rv-head">
+      <div class="wrap rv-head__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Patient Stories</p>
+          <h1 class="title" data-reveal style="--d:.15s">치료 후기</h1>
+          <span class="line" data-reveal="line" style="--d:.35s"></span>
+          <p class="text" data-reveal style="--d:.4s">바른몸한의원에서 진료받으신 분들이 직접 남겨 주신 이야기입니다. 한 장 한 장, 앨범처럼 넘겨 보세요.</p>
+          <div class="rv-head__cta" data-reveal style="--d:.5s">
+            <button type="button" class="btn btn--fill" data-open-review>후기 쓰기</button>
+            <a class="btn" href="reserve.html">온라인 예약</a>
+          </div>
+        </div>
+
+        <aside class="rv-summary is-empty" id="rv-summary" aria-label="후기 요약" data-reveal style="--d:.3s">
+          <div class="rv-summary__score">
+            <span class="rv-summary__avg" id="rv-avg">–</span>
+            <span id="rv-avg-stars"></span>
+            <span class="rv-summary__count" id="rv-count"></span>
+          </div>
+          <div>
+            <h2 class="rv-summary__kw-title">이런 점이 좋았어요</h2>
+            <ul class="rv-bars" id="rv-bars"></ul>
+          </div>
+          <p class="rv-summary__empty">아직 게시된 후기가 없습니다. 진료받으신 경험을 가장 먼저 들려주세요.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="rv-album" aria-label="후기 앨범">
+      <div class="wrap">
+        <div class="album" id="album" aria-live="polite"></div>
+
+        <div class="rv-empty" id="album-empty" hidden>
+          <strong>첫 번째 후기를 기다립니다</strong>
+          <p>진료받으신 경험을 사진과 함께 남겨 주시면, 확인 후 이곳에 차곡차곡 담아 두겠습니다.</p>
+          <button type="button" class="btn btn--fill" data-open-review>후기 쓰기</button>
+        </div>
+
+        <div class="rv-more"><button type="button" class="btn" id="album-more" hidden>후기 더 보기</button></div>
+
+        <p class="rv-note">
+          후기는 환자분 개인의 경험이며, 치료 효과는 개인에 따라 다를 수 있습니다.<br />
+          개인정보 보호를 위해 이름 일부를 가려 게시하며, 한의원에서 확인한 후기만 게시합니다. 게시된 후기의 삭제를 원하시면 <a class="ulink" href="tel:0432383328">043-238-3328</a>로 연락해 주세요.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 후기 쓰기 -->
+  <dialog class="rv-dlg" id="rv-dlg" aria-labelledby="rv-dlg-title">
+    <button type="button" class="rv-dlg__close" data-close-review aria-label="닫기">×</button>
+    <div class="rv-dlg__inner">
+      <form id="rv-form" novalidate>
+        <h2 id="rv-dlg-title">후기 쓰기</h2>
+        <p class="rv-dlg__lead">솔직한 경험을 들려주세요. 한의원에서 확인한 뒤 게시됩니다.</p>
+
+        <div class="rv-f">
+          <p class="rv-f__label" id="rv-stars-label">별점 <em>필수</em></p>
+          <div class="rv-stars" id="rv-stars" role="radiogroup" aria-labelledby="rv-stars-label">
+            <button type="button" role="radio" aria-checked="false" aria-label="1점"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="2점"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="3점"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="4점"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="5점"><i></i></button>
+            <span class="rv-rating-text" id="rv-rating-text" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">어떤 진료를 받으셨나요? <em class="opt">선택</em></p>
+          <div class="rv-chips" id="rv-concern">
+            <button type="button" data-value="pain" aria-pressed="false">근골격계 통증</button>
+            <button type="button" data-value="disc" aria-pressed="false">목 · 허리 디스크 · 협착증</button>
+            <button type="button" data-value="sports" aria-pressed="false">스포츠 손상</button>
+            <button type="button" data-value="traffic" aria-pressed="false">교통사고</button>
+            <button type="button" data-value="industrial" aria-pressed="false">산재</button>
+            <button type="button" data-value="herbal-insurance" aria-pressed="false">건강보험 한약</button>
+            <button type="button" data-value="diet" aria-pressed="false">다이어트</button>
+            <button type="button" data-value="growth" aria-pressed="false">성장</button>
+            <button type="button" data-value="fertility" aria-pressed="false">난임 · 산후보약</button>
+            <button type="button" data-value="gongjindan" aria-pressed="false">공진단</button>
+            <button type="button" data-value="etc" aria-pressed="false">기타</button>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">이런 점이 좋았어요 <em class="opt">최대 5개</em></p>
+          <div class="rv-chips" id="rv-keywords">
+            <button type="button" data-value="kind" aria-pressed="false">친절해요</button>
+            <button type="button" data-value="explain" aria-pressed="false">설명이 자세해요</button>
+            <button type="button" data-value="careful" aria-pressed="false">꼼꼼하게 진료해요</button>
+            <button type="button" data-value="clean" aria-pressed="false">시설이 깔끔해요</button>
+            <button type="button" data-value="comfort" aria-pressed="false">마음이 편안해요</button>
+            <button type="button" data-value="wait" aria-pressed="false">대기 시간이 짧아요</button>
+            <button type="button" data-value="access" aria-pressed="false">찾아오기 편해요</button>
+            <button type="button" data-value="revisit" aria-pressed="false">다시 오고 싶어요</button>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <label class="rv-f__label" for="rv-body">후기 <em>필수</em></label>
+          <textarea class="rv-textarea" id="rv-body" maxlength="1000" placeholder="진료받으며 느끼신 점을 자유롭게 적어 주세요. (10자 이상)"></textarea>
+          <p class="rv-count"><span id="rv-body-count">0</span> / 1000</p>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">사진 <em class="opt">선택 · 최대 4장</em></p>
+          <div class="rv-thumbs" id="rv-thumbs">
+            <label class="rv-add" id="rv-add"><b>+</b>사진 추가<input type="file" id="rv-files" accept="image/*" multiple /></label>
+          </div>
+          <p class="rv-f__hint">다른 분의 얼굴이나 개인정보가 나온 사진은 올리지 말아 주세요. 사진의 위치 정보는 지우고 올립니다.</p>
+        </div>
+
+        <div class="rv-f">
+          <label class="rv-f__label" for="rv-name">이름 <em>필수</em></label>
+          <input class="rv-input" type="text" id="rv-name" maxlength="30" autocomplete="name" />
+          <p class="rv-f__hint">게시할 때는 이름 일부를 가립니다. (예: 홍길동 → 홍*동)</p>
+        </div>
+
+        <div class="rv-hp" aria-hidden="true">
+          <label>웹사이트 <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="rv-f">
+          <div class="rv-consent">
+            <strong>후기 게시 · 개인정보 수집 · 이용 동의</strong><br />
+            수집 항목: 이름, 후기 내용, 사진 · 이용 목적: 홈페이지 치료 후기 게시 · 보관 기간: 게시를 마칠 때까지 (삭제 요청 시 바로 삭제)<br />
+            동의하지 않으셔도 진료에는 아무런 불이익이 없습니다. <a class="ulink" href="privacy.html">개인정보처리방침</a>
+          </div>
+          <label class="rv-check"><input type="checkbox" id="rv-consent" /> 후기 게시와 개인정보 수집 · 이용에 동의합니다 (필수)</label>
+        </div>
+
+        <p class="rv-err" id="rv-err" role="alert" hidden></p>
+        <div class="rv-actions">
+          <button type="button" class="btn" data-close-review>닫기</button>
+          <button type="submit" class="btn btn--fill" id="rv-submit">후기 보내기</button>
+        </div>
+      </form>
+
+      <div class="rv-done" id="rv-done" tabindex="-1" hidden>
+        <p class="eyebrow">Thank you</p>
+        <strong>소중한 후기 감사합니다</strong>
+        <p>한의원에서 확인한 뒤 앨범에 게시됩니다.</p>
+        <button type="button" class="btn" data-close-review>닫기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer on-dark">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><span class="logo__mark">正</span> 바른몸한의원</p>
+        <p class="footer__meta">대표 송규진 · 사업자등록번호 000-00-00000</p>
+        <p class="footer__meta">충북 청주시 흥덕구 풍산로 18, 4층 · <a href="tel:0432383328">043-238-3328</a></p>
+        <p class="footer__meta">자동차보험 진료기관 · 산재보험 지정 의료기관 · 첩약 건강보험 시범사업 참여</p>
+      </div>
+      <div class="footer__hours">
+        <p>평일 09:00 – 18:30 <span>(점심 12:30 – 14:00)</span></p>
+        <p>토요일 09:00 – 13:00</p>
+        <p>일요일 · 성탄절 · 신정 휴무</p>
+      </div>
+    </div>
+    <nav class="wrap footer__nav" aria-label="사이트 전체 메뉴">
+      <ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">한의원 소개</a></li>
+        <li><a href="treatments.html">진료과목</a></li>
+        <li><a href="method.html">치료 과정</a></li>
+        <li><a href="insurance.html">보험 진료</a></li>
+        <li><a href="doctor.html">원장 소개</a></li>
+        <li><a href="space.html">공간</a></li>
+        <li><a href="reviews.html" aria-current="page">치료 후기</a></li>
+        <li><a href="visit.html">진료시간 · 오시는 길</a></li>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="reserve.html">온라인 예약</a></li>
+      </ul>
+    </nav>
+    <div class="wrap footer__bottom">
+      <span><a href="notice.html">공지사항</a> · <a href="privacy.html">개인정보처리방침</a></span>
+      <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href="tel:0432383328">전화</a>
+    <a href="reviews.html" data-open-review>후기 쓰기</a>
+    <a href="reserve.html" class="mbar__main">온라인 예약</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/page.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>

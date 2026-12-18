@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>患者様の声 | 清州 バルンモム韓医院</title>
+  <meta name="description" content="清州 バルンモム韓医院で診療を受けられた方々の口コミを、写真とともにアルバムのようにご覧いただけます。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/reviews.css" />
+</head>
+<body class="page-sub">
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="logo" href="index.html" aria-label="バルンモム韓医院 ホームへ">
+      <span class="logo__mark">正</span>
+      <span class="logo__text">バルンモム韓医院</span>
+    </a>
+    <nav class="lang" aria-label="言語選択 · Language">
+      <a href="../reviews.html" lang="ko" hreflang="ko" title="한국어">KO</a>
+      <a href="../en/reviews.html" lang="en" hreflang="en" title="English">EN</a>
+      <a href="reviews.html" lang="ja" hreflang="ja" aria-current="true" title="日本語">JA</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="rail is-ready" id="rail" aria-label="メインメニュー">
+    <ul>
+      <li><a href="about.html">当院について</a></li>
+      <li><a href="treatments.html">診療科目</a></li>
+      <li><a href="method.html">治療の流れ</a></li>
+      <li><a href="insurance.html">保険診療</a></li>
+      <li><a href="doctor.html">院長紹介</a></li>
+      <li><a href="space.html">院内紹介</a></li>
+      <li><a href="reviews.html" class="is-current" aria-current="page">患者様の声</a></li>
+      <li><a href="visit.html">アクセス</a></li>
+      <li><a href="notice.html">お知らせ</a></li>
+    </ul>
+    <a class="rail__cta" href="reserve.html">ご予約</a>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="about.html">当院について</a></li>
+      <li><a href="treatments.html">診療科目</a></li>
+      <li><a href="method.html">治療の流れ</a></li>
+      <li><a href="insurance.html">保険診療</a></li>
+      <li><a href="doctor.html">院長紹介</a></li>
+      <li><a href="space.html">院内紹介</a></li>
+      <li><a href="reviews.html" aria-current="page">患者様の声</a></li>
+      <li><a href="visit.html">診療時間・アクセス</a></li>
+      <li><a href="notice.html">お知らせ</a></li>
+      <li><a href="reserve.html">オンライン予約</a></li>
+    </ul>
+    <a class="mobile-menu__tel" href="tel:0432383328">043-238-3328</a>
+  </div>
+
+  <main>
+    <section class="rv-head">
+      <div class="wrap rv-head__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Patient Stories</p>
+          <h1 class="title" data-reveal style="--d:.15s">患者様の声</h1>
+          <span class="line" data-reveal="line" style="--d:.35s"></span>
+          <p class="text" data-reveal style="--d:.4s">バルンモム韓医院で診療を受けられた方々が、ご自身の言葉で残してくださった声です。アルバムをめくるように、一枚ずつご覧ください。</p>
+          <div class="rv-head__cta" data-reveal style="--d:.5s">
+            <button type="button" class="btn btn--fill" data-open-review>口コミを書く</button>
+            <a class="btn" href="reserve.html">オンライン予約</a>
+          </div>
+        </div>
+
+        <aside class="rv-summary is-empty" id="rv-summary" aria-label="口コミの概要" data-reveal style="--d:.3s">
+          <div class="rv-summary__score">
+            <span class="rv-summary__avg" id="rv-avg">–</span>
+            <span id="rv-avg-stars"></span>
+            <span class="rv-summary__count" id="rv-count"></span>
+          </div>
+          <div>
+            <h2 class="rv-summary__kw-title">良かった点</h2>
+            <ul class="rv-bars" id="rv-bars"></ul>
+          </div>
+          <p class="rv-summary__empty">まだ掲載された口コミはありません。ぜひ最初の声をお聞かせください。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="rv-album" aria-label="口コミアルバム">
+      <div class="wrap">
+        <div class="album" id="album" aria-live="polite"></div>
+
+        <div class="rv-empty" id="album-empty" hidden>
+          <strong>最初の口コミをお待ちしています</strong>
+          <p>診療のご感想を写真とともにお寄せください。確認のうえ、こちらのアルバムに大切に収めます。</p>
+          <button type="button" class="btn btn--fill" data-open-review>口コミを書く</button>
+        </div>
+
+        <div class="rv-more"><button type="button" class="btn" id="album-more" hidden>口コミをもっと見る</button></div>
+
+        <p class="rv-note">
+          口コミは患者様個人のご経験であり、治療効果には個人差があります。<br />
+          プライバシー保護のためお名前の一部を伏せて掲載し、当院で確認した口コミのみを掲載しています。掲載された口コミの削除をご希望の方は <a class="ulink" href="tel:+82432383328">+82-43-238-3328</a> までご連絡ください。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 口コミを書く -->
+  <dialog class="rv-dlg" id="rv-dlg" aria-labelledby="rv-dlg-title">
+    <button type="button" class="rv-dlg__close" data-close-review aria-label="閉じる">×</button>
+    <div class="rv-dlg__inner">
+      <form id="rv-form" novalidate>
+        <h2 id="rv-dlg-title">口コミを書く</h2>
+        <p class="rv-dlg__lead">率直なご感想をお聞かせください。当院で確認したのち掲載いたします。</p>
+
+        <div class="rv-f">
+          <p class="rv-f__label" id="rv-stars-label">評価 <em>必須</em></p>
+          <div class="rv-stars" id="rv-stars" role="radiogroup" aria-labelledby="rv-stars-label">
+            <button type="button" role="radio" aria-checked="false" aria-label="星1つ"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="星2つ"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="星3つ"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="星4つ"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="星5つ"><i></i></button>
+            <span class="rv-rating-text" id="rv-rating-text" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">受けられた診療 <em class="opt">任意</em></p>
+          <div class="rv-chips" id="rv-concern">
+            <button type="button" data-value="pain" aria-pressed="false">筋骨格系の痛み</button>
+            <button type="button" data-value="disc" aria-pressed="false">首・腰の椎間板・狭窄症</button>
+            <button type="button" data-value="sports" aria-pressed="false">スポーツ外傷</button>
+            <button type="button" data-value="traffic" aria-pressed="false">交通事故</button>
+            <button type="button" data-value="industrial" aria-pressed="false">労災</button>
+            <button type="button" data-value="herbal-insurance" aria-pressed="false">健康保険の韓方薬</button>
+            <button type="button" data-value="diet" aria-pressed="false">ダイエット</button>
+            <button type="button" data-value="growth" aria-pressed="false">成長</button>
+            <button type="button" data-value="fertility" aria-pressed="false">不妊・産後の補薬</button>
+            <button type="button" data-value="gongjindan" aria-pressed="false">コンジンダン</button>
+            <button type="button" data-value="etc" aria-pressed="false">その他</button>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">良かった点 <em class="opt">5つまで</em></p>
+          <div class="rv-chips" id="rv-keywords">
+            <button type="button" data-value="kind" aria-pressed="false">親切です</button>
+            <button type="button" data-value="explain" aria-pressed="false">説明が丁寧です</button>
+            <button type="button" data-value="careful" aria-pressed="false">診療が細やかです</button>
+            <button type="button" data-value="clean" aria-pressed="false">院内が清潔です</button>
+            <button type="button" data-value="comfort" aria-pressed="false">安心できます</button>
+            <button type="button" data-value="wait" aria-pressed="false">待ち時間が短いです</button>
+            <button type="button" data-value="access" aria-pressed="false">アクセスが便利です</button>
+            <button type="button" data-value="revisit" aria-pressed="false">また来たいです</button>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <label class="rv-f__label" for="rv-body">口コミ <em>必須</em></label>
+          <textarea class="rv-textarea" id="rv-body" maxlength="1000" placeholder="診療を受けて感じたことを自由にお書きください。(10文字以上)"></textarea>
+          <p class="rv-count"><span id="rv-body-count">0</span> / 1000</p>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">写真 <em class="opt">任意・4枚まで</em></p>
+          <div class="rv-thumbs" id="rv-thumbs">
+            <label class="rv-add" id="rv-add"><b>+</b>写真を追加<input type="file" id="rv-files" accept="image/*" multiple /></label>
+          </div>
+          <p class="rv-f__hint">他の方の顔や個人情報が写った写真はご遠慮ください。写真の位置情報は削除してアップロードします。</p>
+        </div>
+
+        <div class="rv-f">
+          <label class="rv-f__label" for="rv-name">お名前 <em>必須</em></label>
+          <input class="rv-input" type="text" id="rv-name" maxlength="30" autocomplete="name" />
+          <p class="rv-f__hint">掲載時はお名前の一部を伏せます。</p>
+        </div>
+
+        <div class="rv-hp" aria-hidden="true">
+          <label>ウェブサイト <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="rv-f">
+          <div class="rv-consent">
+            <strong>口コミ掲載・個人情報の収集・利用への同意</strong><br />
+            収集項目：お名前、口コミ本文、写真 · 利用目的：ホームページへの口コミ掲載 · 保管期間：掲載終了まで(削除のご依頼があれば直ちに削除)<br />
+            同意いただけなくても診療に不利益は一切ありません。 <a class="ulink" href="privacy.html">個人情報処理方針</a>
+          </div>
+          <label class="rv-check"><input type="checkbox" id="rv-consent" /> 口コミの掲載と個人情報の収集・利用に同意します(必須)</label>
+        </div>
+
+        <p class="rv-err" id="rv-err" role="alert" hidden></p>
+        <div class="rv-actions">
+          <button type="button" class="btn" data-close-review>閉じる</button>
+          <button type="submit" class="btn btn--fill" id="rv-submit">口コミを送信</button>
+        </div>
+      </form>
+
+      <div class="rv-done" id="rv-done" tabindex="-1" hidden>
+        <p class="eyebrow">Thank you</p>
+        <strong>大切な口コミをありがとうございます</strong>
+        <p>当院で確認したのち、アルバムに掲載いたします。</p>
+        <button type="button" class="btn" data-close-review>閉じる</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer on-dark">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><span class="logo__mark">正</span> バルンモム韓医院</p>
+        <p class="footer__meta">代表 ソン・ギュジン · 事業者登録番号 000-00-00000</p>
+        <p class="footer__meta">忠清北道 清州市 興徳区 豊山路18 ターミナルタワー4階 · <a href="tel:0432383328">043-238-3328</a></p>
+        <p class="footer__meta">自動車保険 診療機関 · 労災保険 指定医療機関 · 煎じ薬 国民健康保険モデル事業 参加</p>
+      </div>
+      <div class="footer__hours">
+        <p>平日 09:00 – 18:30 <span>(昼休み 12:30 – 14:00)</span></p>
+        <p>土曜日 09:00 – 13:00</p>
+        <p>日曜日・クリスマス・元日 休診</p>
+      </div>
+    </div>
+    <nav class="wrap footer__nav" aria-label="サイトメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html">当院について</a></li>
+        <li><a href="treatments.html">診療科目</a></li>
+        <li><a href="method.html">治療の流れ</a></li>
+        <li><a href="insurance.html">保険診療</a></li>
+        <li><a href="doctor.html">院長紹介</a></li>
+        <li><a href="space.html">院内紹介</a></li>
+        <li><a href="reviews.html" aria-current="page">患者様の声</a></li>
+        <li><a href="visit.html">診療時間・アクセス</a></li>
+        <li><a href="notice.html">お知らせ</a></li>
+        <li><a href="reserve.html">オンライン予約</a></li>
+      </ul>
+    </nav>
+    <div class="wrap footer__bottom">
+      <span><a href="notice.html">お知らせ</a> · <a href="privacy.html">個人情報処理方針</a></span>
+      <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href="tel:0432383328">電話</a>
+    <a href="reviews.html" data-open-review>口コミを書く</a>
+    <a href="reserve.html" class="mbar__main">オンライン予約</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/reviews.js"></script>
+</body>
+</html>

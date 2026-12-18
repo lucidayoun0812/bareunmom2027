@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patient Reviews | Bareunmom Korean Medicine Clinic, Cheongju</title>
+  <meta name="description" content="Reviews written by patients of Bareunmom Korean Medicine Clinic in Cheongju, shown with their photos like an album." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/reviews.css" />
+</head>
+<body class="page-sub">
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="logo" href="index.html" aria-label="Bareunmom Korean Medicine Clinic home">
+      <span class="logo__mark">正</span>
+      <span class="logo__text">Bareunmom</span>
+    </a>
+    <nav class="lang" aria-label="Language · 언어 선택">
+      <a href="../reviews.html" lang="ko" hreflang="ko" title="한국어">KO</a>
+      <a href="reviews.html" lang="en" hreflang="en" aria-current="true" title="English">EN</a>
+      <a href="../ja/reviews.html" lang="ja" hreflang="ja" title="日本語">JA</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="rail is-ready" id="rail" aria-label="Main menu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Method</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Director</a></li>
+      <li><a href="space.html">Space</a></li>
+      <li><a href="reviews.html" class="is-current" aria-current="page">Reviews</a></li>
+      <li><a href="visit.html">Visit</a></li>
+      <li><a href="notice.html">Notice</a></li>
+    </ul>
+    <a class="rail__cta" href="reserve.html">Reserve</a>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About the Clinic</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Treatment Process</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Our Director</a></li>
+      <li><a href="space.html">Our Space</a></li>
+      <li><a href="reviews.html" aria-current="page">Patient Reviews</a></li>
+      <li><a href="visit.html">Hours &amp; Directions</a></li>
+      <li><a href="notice.html">Notices</a></li>
+      <li><a href="reserve.html">Book Online</a></li>
+    </ul>
+    <a class="mobile-menu__tel" href="tel:0432383328">043-238-3328</a>
+  </div>
+
+  <main>
+    <section class="rv-head">
+      <div class="wrap rv-head__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Patient Stories</p>
+          <h1 class="title" data-reveal style="--d:.15s">Patient Reviews</h1>
+          <span class="line" data-reveal="line" style="--d:.35s"></span>
+          <p class="text" data-reveal style="--d:.4s">Words left by the people we have cared for at Bareunmom. Leaf through them, one page at a time, like an album.</p>
+          <div class="rv-head__cta" data-reveal style="--d:.5s">
+            <button type="button" class="btn btn--fill" data-open-review>Write a Review</button>
+            <a class="btn" href="reserve.html">Book Online</a>
+          </div>
+        </div>
+
+        <aside class="rv-summary is-empty" id="rv-summary" aria-label="Review summary" data-reveal style="--d:.3s">
+          <div class="rv-summary__score">
+            <span class="rv-summary__avg" id="rv-avg">–</span>
+            <span id="rv-avg-stars"></span>
+            <span class="rv-summary__count" id="rv-count"></span>
+          </div>
+          <div>
+            <h2 class="rv-summary__kw-title">What patients liked</h2>
+            <ul class="rv-bars" id="rv-bars"></ul>
+          </div>
+          <p class="rv-summary__empty">No reviews have been posted yet. Be the first to share your experience.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="rv-album" aria-label="Review album">
+      <div class="wrap">
+        <div class="album" id="album" aria-live="polite"></div>
+
+        <div class="rv-empty" id="album-empty" hidden>
+          <strong>Waiting for the first story</strong>
+          <p>Share your experience, with photos if you like. Once we have read it, it will be placed here in the album.</p>
+          <button type="button" class="btn btn--fill" data-open-review>Write a Review</button>
+        </div>
+
+        <div class="rv-more"><button type="button" class="btn" id="album-more" hidden>More Reviews</button></div>
+
+        <p class="rv-note">
+          Reviews reflect each patient's personal experience; results vary from person to person.<br />
+          To protect privacy, names are partly hidden, and only reviews checked by the clinic are posted. To have a review removed, please call <a class="ulink" href="tel:+82432383328">+82-43-238-3328</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Write a review -->
+  <dialog class="rv-dlg" id="rv-dlg" aria-labelledby="rv-dlg-title">
+    <button type="button" class="rv-dlg__close" data-close-review aria-label="Close">×</button>
+    <div class="rv-dlg__inner">
+      <form id="rv-form" novalidate>
+        <h2 id="rv-dlg-title">Write a Review</h2>
+        <p class="rv-dlg__lead">Tell us honestly how it went. Your review is posted after the clinic has read it.</p>
+
+        <div class="rv-f">
+          <p class="rv-f__label" id="rv-stars-label">Rating <em>Required</em></p>
+          <div class="rv-stars" id="rv-stars" role="radiogroup" aria-labelledby="rv-stars-label">
+            <button type="button" role="radio" aria-checked="false" aria-label="1 star"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="2 stars"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="3 stars"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="4 stars"><i></i></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="5 stars"><i></i></button>
+            <span class="rv-rating-text" id="rv-rating-text" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">What were you treated for? <em class="opt">Optional</em></p>
+          <div class="rv-chips" id="rv-concern">
+            <button type="button" data-value="pain" aria-pressed="false">Joint &amp; muscle pain</button>
+            <button type="button" data-value="disc" aria-pressed="false">Neck · back disc · stenosis</button>
+            <button type="button" data-value="sports" aria-pressed="false">Sports injury</button>
+            <button type="button" data-value="traffic" aria-pressed="false">Car accident</button>
+            <button type="button" data-value="industrial" aria-pressed="false">Workplace injury</button>
+            <button type="button" data-value="herbal-insurance" aria-pressed="false">Insured herbal medicine</button>
+            <button type="button" data-value="diet" aria-pressed="false">Weight care</button>
+            <button type="button" data-value="growth" aria-pressed="false">Growth</button>
+            <button type="button" data-value="fertility" aria-pressed="false">Fertility · postpartum</button>
+            <button type="button" data-value="gongjindan" aria-pressed="false">Gongjindan</button>
+            <button type="button" data-value="etc" aria-pressed="false">Other</button>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">What did you like? <em class="opt">Up to 5</em></p>
+          <div class="rv-chips" id="rv-keywords">
+            <button type="button" data-value="kind" aria-pressed="false">Friendly staff</button>
+            <button type="button" data-value="explain" aria-pressed="false">Clear explanations</button>
+            <button type="button" data-value="careful" aria-pressed="false">Thorough care</button>
+            <button type="button" data-value="clean" aria-pressed="false">Clean facilities</button>
+            <button type="button" data-value="comfort" aria-pressed="false">Felt at ease</button>
+            <button type="button" data-value="wait" aria-pressed="false">Short wait</button>
+            <button type="button" data-value="access" aria-pressed="false">Easy to get to</button>
+            <button type="button" data-value="revisit" aria-pressed="false">Would come again</button>
+          </div>
+        </div>
+
+        <div class="rv-f">
+          <label class="rv-f__label" for="rv-body">Your review <em>Required</em></label>
+          <textarea class="rv-textarea" id="rv-body" maxlength="1000" placeholder="Tell us freely about your visit. (At least 10 characters)"></textarea>
+          <p class="rv-count"><span id="rv-body-count">0</span> / 1000</p>
+        </div>
+
+        <div class="rv-f">
+          <p class="rv-f__label">Photos <em class="opt">Optional · up to 4</em></p>
+          <div class="rv-thumbs" id="rv-thumbs">
+            <label class="rv-add" id="rv-add"><b>+</b>Add photo<input type="file" id="rv-files" accept="image/*" multiple /></label>
+          </div>
+          <p class="rv-f__hint">Please don't upload photos showing other people's faces or personal details. Location data is removed before upload.</p>
+        </div>
+
+        <div class="rv-f">
+          <label class="rv-f__label" for="rv-name">Name <em>Required</em></label>
+          <input class="rv-input" type="text" id="rv-name" maxlength="30" autocomplete="name" />
+          <p class="rv-f__hint">Your name is partly hidden when posted. (e.g. Jane Doe → J******e)</p>
+        </div>
+
+        <div class="rv-hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="rv-f">
+          <div class="rv-consent">
+            <strong>Consent to posting and to collection and use of personal information</strong><br />
+            Collected: name, review text, photos · Purpose: posting patient reviews on this website · Kept: while the review is posted (deleted on request)<br />
+            Declining has no effect on your care. <a class="ulink" href="privacy.html">Privacy Policy</a>
+          </div>
+          <label class="rv-check"><input type="checkbox" id="rv-consent" /> I agree to my review being posted and to the collection and use of my personal information (required)</label>
+        </div>
+
+        <p class="rv-err" id="rv-err" role="alert" hidden></p>
+        <div class="rv-actions">
+          <button type="button" class="btn" data-close-review>Close</button>
+          <button type="submit" class="btn btn--fill" id="rv-submit">Send Review</button>
+        </div>
+      </form>
+
+      <div class="rv-done" id="rv-done" tabindex="-1" hidden>
+        <p class="eyebrow">Thank you</p>
+        <strong>Thank you for your review</strong>
+        <p>It will appear in the album once the clinic has read it.</p>
+        <button type="button" class="btn" data-close-review>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer on-dark">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><span class="logo__mark">正</span> Bareunmom Korean Medicine Clinic</p>
+        <p class="footer__meta">Director: Song Gyujin · Business Registration No. 000-00-00000</p>
+        <p class="footer__meta">4F, 18 Pungsan-ro, Heungdeok-gu, Cheongju-si, Chungcheongbuk-do · <a href="tel:0432383328">043-238-3328</a></p>
+        <p class="footer__meta">Auto insurance provider · Designated workers' compensation insurance clinic · Participant in the National Health Insurance herbal decoction pilot program</p>
+      </div>
+      <div class="footer__hours">
+        <p>Weekdays 09:00 – 18:30 <span>(lunch break 12:30 – 14:00)</span></p>
+        <p>Saturday 09:00 – 13:00</p>
+        <p>Closed Sundays, Christmas Day and New Year's Day</p>
+      </div>
+    </div>
+    <nav class="wrap footer__nav" aria-label="Site menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About the Clinic</a></li>
+        <li><a href="treatments.html">Treatments</a></li>
+        <li><a href="method.html">Treatment Process</a></li>
+        <li><a href="insurance.html">Insurance</a></li>
+        <li><a href="doctor.html">Our Director</a></li>
+        <li><a href="space.html">Our Space</a></li>
+        <li><a href="reviews.html" aria-current="page">Patient Reviews</a></li>
+        <li><a href="visit.html">Hours &amp; Directions</a></li>
+        <li><a href="notice.html">Notices</a></li>
+        <li><a href="reserve.html">Book Online</a></li>
+      </ul>
+    </nav>
+    <div class="wrap footer__bottom">
+      <span><a href="notice.html">Notices</a> · <a href="privacy.html">Privacy Policy</a></span>
+      <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href="tel:0432383328">Call</a>
+    <a href="reviews.html" data-open-review>Write a Review</a>
+    <a href="reserve.html" class="mbar__main">Book Online</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/reviews.js"></script>
+</body>
+</html>

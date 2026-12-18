@@ -107,8 +107,8 @@
   /* ---------- 탭 ---------- */
   $$(".adm__tabs [data-tab]").forEach((b) => b.addEventListener("click", () => {
     $$(".adm__tabs [data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    $("#tab-res").hidden = b.dataset.tab !== "res";
-    $("#tab-closed").hidden = b.dataset.tab !== "closed";
+    $$(".adm__main > [role='tabpanel']").forEach((p) => { p.hidden = p.id !== `tab-${b.dataset.tab}`; });
+    document.dispatchEvent(new CustomEvent("bm-admin-tab", { detail: b.dataset.tab }));
   }));
 
   /* ---------- 예약 목록 ---------- */

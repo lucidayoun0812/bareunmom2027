@@ -198,5 +198,66 @@ window.BMStore = (() => {
     async signOut() { await sb.auth.signOut(); resCache = []; },
   };
 
-  return { live, SLOT_MIN, HOURS, LUNCH, CLOSED_MD, ACTIVE, pad, toHM, dow, slotsFor, isClosed, reservations, closed, auth };
+  /* ---------- 치료 후기 (운영 모드 전용, supabase/reviews.sql) ---------- */
+  const BUCKET = "review-photos";
+  const newId = () => (crypto.randomUUID ? crypto.randomUUID()
+    : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }));
+  const reviews = {
+    // 승인된 후기 (최신순)
+    async list(limit = 60, before = null) {
+      if (!live) return { ok: false, error: "offline", items: [] };
+      const { data, error } = await sb.rpc("public_reviews", { p_limit: limit, p_before: before });
+      if (error) return { ok: false, error: "failed", items: [] };
+      return { ok: true, items: data || [] };
+    },
+    async summary() {
+      if (!live) return { ok: false };
+      const { data, error } = await sb.rpc("review_summary");
+      if (error) return { ok: false };
+      return { ok: true, ...data };
+    },
+    // 사진 주소 (비공개 저장소 → 하루짜리 서명 주소)
+    async photoUrls(paths) {
+      const out = {};
+      if (!live || !paths.length) return out;
+      const { data } = await sb.storage.from(BUCKET).createSignedUrls(paths, 60 * 60 * 24);
+      (data || []).forEach((d) => { if (d.signedUrl) out[d.path] = d.signedUrl; });
+      return out;
+    },
+    // 환자: 사진 1장 올리기 (Blob, jpg)
+    async upload(blob) {
+      const path = `u/${newId()}.jpg`;
+      const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg", upsert: false });
+      if (error) return { ok: false };
+      return { ok: true, path };
+    },
+    // 환자: 후기 보내기 (한의원 승인 후 공개)
+    async submit(d) {
+      if (!live) return { ok: false, error: "offline" };
+      const { data, error } = await sb.rpc("submit_review", {
+        p_name: d.name, p_rating: d.rating, p_body: d.body, p_keywords: d.keywords || [],
+        p_concern: d.concern || null, p_photos: d.photos || [], p_lang: d.lang || "ko", p_consent: true,
+      });
+      if (error) return { ok: false, error: "failed" };
+      return data || { ok: false, error: "failed" };
+    },
+    // 관리자
+    async adminList() {
+      const { data, error } = await sb.from("reviews").select("*").order("created_at", { ascending: false });
+      if (error) return { ok: false, items: [] };
+      return { ok: true, items: data };
+    },
+    async setStatus(id, status) {
+      const patch = { status, approved_at: status === "approved" ? new Date().toISOString() : null };
+      const { error } = await sb.from("reviews").update(patch).eq("id", id);
+      return { ok: !error };
+    },
+    async remove(r) {
+      if (r.photos && r.photos.length) await sb.storage.from(BUCKET).remove(r.photos);
+      const { error } = await sb.from("reviews").delete().eq("id", r.id);
+      return { ok: !error };
+    },
+  };
+
+  return { live, SLOT_MIN, HOURS, LUNCH, CLOSED_MD, ACTIVE, pad, toHM, dow, slotsFor, isClosed, reservations, closed, auth, reviews };
 })();
