@@ -152,3 +152,6 @@
   .guide-map__scroll svg { width: 620px; max-width: none; }
   .guide-map__hint { display: block; }
 }
+.bus-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bus-list li { padding: 0 !important; counter-increment: none !important; min-width: 44px; text-align: center; padding: 3px 10px !important; border-radius: 999px; background: var(--paper); border: 1px solid rgba(63,107,97,.35); color: var(--celadon-ink); font-family: var(--f-latin); font-size: 15px; font-weight: 500; }
+.bus-list li::before { content: none !important; }

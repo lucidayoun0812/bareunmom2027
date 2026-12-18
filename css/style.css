@@ -506,3 +506,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .latest-notice__label { flex: none; font-size: 12px; color: var(--celadon-ink); letter-spacing: .1em; }
 .latest-notice__title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .latest-notice[hidden] { display: none; }
+
+/* 바닥글 전체 메뉴 */
+.footer__nav { margin-top: 40px; }
+.footer__nav ul { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.footer__nav a { color: rgba(242,239,232,.78); transition: color .4s; }
+.footer__nav a:hover, .footer__nav a[aria-current="page"] { color: var(--celadon); }
+/* 인트로가 닫히는 동안에는 클릭을 가로채지 않음 */
+.intro.is-entering { pointer-events: none; }

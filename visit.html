@@ -227,11 +227,15 @@
           <article class="route" data-reveal="card">
             <header><span class="route__from">청주 시내에서</span><h3>시내버스</h3></header>
             <ol>
-              <li><strong>‘시외버스터미널’</strong> 정류장으로 가는 시내버스를 탑니다.</li>
+              <li><strong>‘시외버스터미널’</strong> 정류장으로 가는 시내버스를 탑니다.
+                <ul class="bus-list" aria-label="시외버스터미널 정류장 경유 노선">
+                  <li>101</li><li>105</li><li>109</li><li>311</li><li>513</li><li>710</li><li>747</li><li>823</li><li>833</li><li>20-2</li>
+                </ul>
+              </li>
               <li>정류장에서 내려 <strong>국민은행 · 던킨도너츠</strong>가 보이는 터미널타워를 찾으세요.</li>
               <li>엘리베이터를 타고 <strong>4층</strong>으로 올라오세요.</li>
             </ol>
-            <p class="route__tip"><span class="todo-inline">추천 노선 번호 확인 필요</span> 카카오맵 · 네이버 지도에서 ‘바른몸한의원’으로 길찾기를 하면 가장 빠른 노선이 나옵니다.</p>
+            <p class="route__tip">KTX 오송역에서는 <strong>747번(급행)</strong>이 시외버스터미널을 지납니다. 노선은 바뀔 수 있으니 카카오맵 · 네이버 지도에서 ‘바른몸한의원’으로 길찾기를 해 보세요.</p>
           </article>
 
           <article class="route" data-reveal="card">
@@ -239,7 +243,7 @@
             <ol>
               <li>내비게이션에 <strong>‘청주시외버스터미널 환승주차장’</strong> 또는 <strong>‘풍산로 18’</strong>을 입력합니다.</li>
               <li>택시는 <strong>‘시외버스터미널 옆 터미널타워’</strong>라고 말씀하시면 됩니다.</li>
-              <li>KTX 오송역에서 오시는 분은 택시로 오시면 가장 편합니다.</li>
+              <li>KTX 오송역에서는 택시 또는 <strong>747번 급행버스</strong>로 오실 수 있습니다.</li>
             </ol>
             <p class="route__tip">주차는 환승주차장을 이용해 주세요. (1시간 무료, 이후 10분당 150원)</p>
           </article>
@@ -272,6 +276,20 @@
         <p>일요일 · 성탄절 · 신정 휴무</p>
       </div>
     </div>
+    <nav class="wrap footer__nav" aria-label="사이트 전체 메뉴">
+      <ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">한의원 소개</a></li>
+        <li><a href="treatments.html">진료과목</a></li>
+        <li><a href="method.html">치료 과정</a></li>
+        <li><a href="insurance.html">보험 진료</a></li>
+        <li><a href="doctor.html">원장 소개</a></li>
+        <li><a href="space.html">공간</a></li>
+        <li><a href="visit.html" aria-current="page">진료시간 · 오시는 길</a></li>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="reserve.html">온라인 예약</a></li>
+      </ul>
+    </nav>
     <div class="wrap footer__bottom">
       <span><a href="notice.html">공지사항</a> · <a href="privacy.html">개인정보처리방침</a></span>
       <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
