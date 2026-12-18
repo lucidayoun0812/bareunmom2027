@@ -108,8 +108,8 @@
     const r = s.getBoundingClientRect();
     return r.top <= y && r.bottom >= y;
   });
-  const navLinks = $$(".rail a[href^='#']:not(.rail__cta)");
-  const navTargets = navLinks.map((a) => $(a.getAttribute("href")));
+  const navLinks = $$(".rail a[data-section]");
+  const navTargets = navLinks.map((a) => document.getElementById(a.dataset.section));
   function onScroll() {
     const dark = isDarkAt(44);
     topbar.classList.toggle("is-dark", dark);

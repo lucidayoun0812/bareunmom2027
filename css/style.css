@@ -43,6 +43,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
 :focus-visible { outline: 1px solid var(--celadon-ink); outline-offset: 4px; }
 .on-dark :focus-visible { outline-color: var(--celadon); }
+/* hidden 속성은 어떤 display 지정보다 우선 (숨긴 모바일 메뉴가 화면을 덮어 클릭을 막던 문제 방지) */
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pc { display: none; }
 @media (min-width: 768px) { .pc { display: inline; } }
@@ -219,7 +221,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   opacity: 0; transition: opacity .7s var(--ease);
 }
 .topbar.is-solid::before { opacity: 1; }
-.topbar.is-dark { color: var(--cream); }
+.topbar.is-dark, .page-sub .topbar.is-dark { color: var(--cream); }
 .topbar.is-dark .topbar__shade { opacity: 1; }
 .logo { display: flex; align-items: center; gap: 10px; }
 .logo__mark {
