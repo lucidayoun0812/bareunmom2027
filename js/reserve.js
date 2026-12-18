@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const T = window.BM_T || ((s, v) => { if (v) for (const k in v) s = s.split("{" + k + "}").join(v[k]); return s; });
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,7 +55,7 @@
   const prevBtn = $("#cal-prev");
   const nextBtn = $("#cal-next");
   const mq = window.matchMedia("(min-width: 760px)");
-  const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+  const DOW = (window.BM_FMT && BM_FMT.dow) || ["일", "월", "화", "수", "목", "금", "토"];
   const monthIndex = (y, m) => y * 12 + (m - 1);
   const firstIdx = monthIndex(now.y, now.m);
   const lastIdx = monthIndex(+LAST.slice(0, 4), +LAST.slice(5, 7));
@@ -64,7 +65,7 @@
     wrap.className = "cal__month";
     const title = document.createElement("p");
     title.className = "cal__month-title";
-    title.textContent = `${y}년 ${m}월`;
+    title.textContent = window.BM_FMT ? BM_FMT.month(y, m) : `${y}년 ${m}월`;
     title.id = `cal-${y}-${m}`;
     const grid = document.createElement("div");
     grid.className = "cal__grid";
@@ -90,8 +91,8 @@
       const ok = isReservable(key);
       b.disabled = !ok;
       b.setAttribute("aria-pressed", String(state.date === key));
-      const label = `${m}월 ${d}일 ${DOW[dow(key)]}요일`;
-      b.setAttribute("aria-label", ok ? label : `${label}, 예약 불가${isClosed(key) ? " (휴무)" : ""}`);
+      const label = window.BM_FMT ? BM_FMT.dayLong(m, d, dow(key)) : `${m}월 ${d}일 ${DOW[dow(key)]}요일`;
+      b.setAttribute("aria-label", ok ? label : `${label}, ${T("예약 불가")}${isClosed(key) ? ` (${T("휴무")})` : ""}`);
       b.addEventListener("click", () => pickDate(key));
       grid.appendChild(b);
     }
@@ -140,21 +141,21 @@
     const key = state.date;
     const my = ++reqId;
     hint.hidden = false;
-    hint.textContent = "예약 가능 시간을 확인하고 있습니다.";
+    hint.textContent = T("예약 가능 시간을 확인하고 있습니다.");
     slotsEl.classList.add("is-loading");
     const res = await api.slotAvailability(key);
     if (my !== reqId) return; // 그 사이 다른 날짜를 골랐으면 무시
     slotsEl.classList.remove("is-loading");
     if (!res.ok) {
       slotsEl.innerHTML = "";
-      hint.textContent = "시간을 불러오지 못했습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.";
+      hint.textContent = T("시간을 불러오지 못했습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.");
       return;
     }
     const minStart = key === TODAY ? seoulNow().mins + LEAD_MIN : -1;
     const all = slotsFor(key);
     slotsEl.innerHTML = "";
     let anyGray = false, anyOpen = false;
-    const groups = [["오전", all.filter((t) => t < LUNCH[0])], ["오후", all.filter((t) => t >= LUNCH[0])]];
+    const groups = [[T("오전"), all.filter((t) => t < LUNCH[0])], [T("오후"), all.filter((t) => t >= LUNCH[0])]];
     for (const [name, list] of groups) {
       if (!list.length) continue;
       const g = document.createElement("p");
@@ -171,14 +172,14 @@
         b.setAttribute("aria-checked", "false");
         const blocked = t < minStart || res.blocked.includes(hm);
         b.disabled = blocked;
-        if (blocked) { anyGray = true; b.setAttribute("aria-label", `${hm} 예약 불가`); } else anyOpen = true;
+        if (blocked) { anyGray = true; b.setAttribute("aria-label", `${hm} ${T("예약 불가")}`); } else anyOpen = true;
         b.addEventListener("click", () => pickTime(hm));
         slotsEl.appendChild(b);
       }
     }
     grayNote.hidden = !anyGray;
     if (anyOpen) hint.hidden = true;
-    else hint.textContent = "이 날은 남은 시간이 없습니다. 다른 날짜를 선택해 주세요.";
+    else hint.textContent = T("이 날은 남은 시간이 없습니다. 다른 날짜를 선택해 주세요.");
   }
   function pickTime(hm) {
     state.time = hm;
@@ -210,12 +211,12 @@
 
   function fmtDate(key) {
     const [y, m, d] = key.split("-").map(Number);
-    return `${y}년 ${m}월 ${d}일 (${DOW[dow(key)]})`;
+    return window.BM_FMT ? BM_FMT.date(y, m, d, dow(key)) : `${y}년 ${m}월 ${d}일 (${DOW[dow(key)]})`;
   }
   function updateSummary() {
     const v = $("#summary-value");
-    if (!state.date) v.textContent = "날짜와 시간을 선택해 주세요.";
-    else v.textContent = `${fmtDate(state.date)} ${state.time ?? "· 시간을 선택해 주세요"}`;
+    if (!state.date) v.textContent = T("날짜와 시간을 선택해 주세요.");
+    else v.textContent = `${fmtDate(state.date)} ${state.time ?? T("· 시간을 선택해 주세요")}`;
   }
 
   /* ================= 오류 ================= */
@@ -247,13 +248,13 @@
     e.preventDefault();
     clearError();
     const phone = phoneEl.value.replace(/\D/g, "");
-    if (!state.date || !state.time) return showError("예약 날짜와 시간을 선택해 주세요.", (state.date ? slotsEl : monthsEl).closest(".field"));
-    if (!nameEl.value.trim()) { nameEl.focus(); return showError("이름을 입력해 주세요.", nameEl.closest(".input")); }
-    if (!/^01\d{8,9}$/.test(phone)) { phoneEl.focus(); return showError("휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)", phoneEl.closest(".input")); }
-    if (!consentEl.checked) { consentEl.focus(); return showError("개인정보 수집 · 이용에 동의해 주셔야 예약 요청을 보낼 수 있습니다.", consentEl.closest(".field")); }
+    if (!state.date || !state.time) return showError(T("예약 날짜와 시간을 선택해 주세요."), (state.date ? slotsEl : monthsEl).closest(".field"));
+    if (!nameEl.value.trim()) { nameEl.focus(); return showError(T("이름을 입력해 주세요."), nameEl.closest(".input")); }
+    if (!/^01\d{8,9}$/.test(phone)) { phoneEl.focus(); return showError(T("휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)"), phoneEl.closest(".input")); }
+    if (!consentEl.checked) { consentEl.focus(); return showError(T("개인정보 수집 · 이용에 동의해 주셔야 예약 요청을 보낼 수 있습니다."), consentEl.closest(".field")); }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "보내는 중";
+    submitBtn.textContent = T("보내는 중");
     const data = {
       visit: form.visit.value, name: nameEl.value.trim().slice(0, 40), phone,
       date: state.date, time: state.time, concern: state.concern ?? undefined,
@@ -262,29 +263,29 @@
     let res;
     try { res = await api.submitReservation(data); } catch (err) { res = { ok: false, error: "failed" }; }
     submitBtn.disabled = false;
-    submitBtn.textContent = "예약 요청 보내기";
+    submitBtn.textContent = T("예약 요청 보내기");
 
     if (res.ok) return showDone(data);
     if (res.error === "slotTaken") {
       state.time = null;
       updateSummary();
       await loadSlots();
-      return showError("방금 다른 분이 같은 시간을 예약했습니다. 다른 시간을 선택해 주세요.", slotsEl.closest(".field"));
+      return showError(T("방금 다른 분이 같은 시간을 예약했습니다. 다른 시간을 선택해 주세요."), slotsEl.closest(".field"));
     }
-    if (res.error === "tooMany") return showError("같은 번호로 이미 여러 건의 예약이 접수되어 있습니다. 추가 예약 · 변경은 전화(043-238-3328)로 부탁드립니다.", null, true);
+    if (res.error === "tooMany") return showError(T("같은 번호로 이미 여러 건의 예약이 접수되어 있습니다. 추가 예약 · 변경은 전화(043-238-3328)로 부탁드립니다."), null, true);
     if (res.error === "invalid") {
       state.time = null;
       updateSummary();
       await loadSlots();
-      return showError("선택하신 시간은 예약할 수 없습니다. 다른 시간을 선택해 주세요.", slotsEl.closest(".field"));
+      return showError(T("선택하신 시간은 예약할 수 없습니다. 다른 시간을 선택해 주세요."), slotsEl.closest(".field"));
     }
-    showError("예약 요청을 보내지 못했습니다. 잠시 후 다시 시도하시거나 전화로 예약해 주세요.", null, true);
+    showError(T("예약 요청을 보내지 못했습니다. 잠시 후 다시 시도하시거나 전화로 예약해 주세요."), null, true);
   });
 
   /* ================= 완료 ================= */
   const done = $("#done");
   function showDone(d) {
-    $("#done-when").textContent = `${fmtDate(d.date)} ${d.time} · ${d.visit === "first" ? "초진" : "재진"}`;
+    $("#done-when").textContent = `${fmtDate(d.date)} ${d.time} · ${T(d.visit === "first" ? "초진" : "재진")}`;
     form.hidden = true;
     done.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => done.classList.add("is-in")));
@@ -296,7 +297,7 @@
     $$("#concerns .chip-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
     $("#wish-count").textContent = "0";
     slotsEl.innerHTML = ""; grayNote.hidden = true;
-    hint.hidden = false; hint.textContent = "먼저 날짜를 선택해 주세요.";
+    hint.hidden = false; hint.textContent = T("먼저 날짜를 선택해 주세요.");
     renderCalendar(); updateSummary(); clearError();
     done.classList.remove("is-in"); done.hidden = true; form.hidden = false;
     window.scrollTo({ top: 0 });
@@ -311,7 +312,7 @@
   const burger = $("#burger"), menu = $("#mobile-menu"), topbar = $("#topbar");
   function setMenu(open) {
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    burger.setAttribute("aria-label", T(open ? "메뉴 닫기" : "메뉴 열기"));
     topbar.classList.toggle("menu-open", open);
     document.body.classList.toggle("is-locked", open);
     if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add("is-open")); }

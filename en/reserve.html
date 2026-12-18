@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book an Appointment | Bareunmom Korean Medicine Clinic, Cheongju</title>
+  <meta name="description" content="Book online at Bareunmom Korean Medicine Clinic in Cheongju. Send us your preferred date and time, and we will contact you to confirm your appointment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/reserve.css" />
+</head>
+<body class="page-reserve">
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="logo" href="index.html" aria-label="Bareunmom Korean Medicine Clinic home">
+      <span class="logo__mark">正</span>
+      <span class="logo__text">Bareunmom</span>
+    </a>
+    <nav class="lang" aria-label="Language · 언어 선택">
+      <a href="../reserve.html" lang="ko" hreflang="ko" title="한국어">KO</a>
+      <a href="reserve.html" lang="en" hreflang="en" aria-current="true" title="English">EN</a>
+      <a href="../ja/reserve.html" lang="ja" hreflang="ja" title="日本語">JA</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="rail is-ready" id="rail" aria-label="Main menu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Method</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Director</a></li>
+      <li><a href="space.html">Space</a></li>
+      <li><a href="visit.html">Visit</a></li>
+      <li><a href="notice.html">Notice</a></li>
+    </ul>
+    <a class="rail__cta is-current-page" href="reserve.html" aria-current="page">Reserve</a>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About the Clinic</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Treatment Process</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Our Director</a></li>
+      <li><a href="space.html">Our Space</a></li>
+      <li><a href="visit.html">Hours &amp; Directions</a></li>
+      <li><a href="notice.html">Notices</a></li>
+      <li><a href="reserve.html" aria-current="page">Book Online</a></li>
+    </ul>
+    <a class="mobile-menu__tel" href="tel:0432383328">043-238-3328</a>
+  </div>
+
+  <main>
+    <section class="rsv">
+      <div class="rsv__wrap">
+        <header class="rsv__head">
+          <p class="eyebrow" data-reveal>Reservation</p>
+          <h1 class="title" data-reveal style="--d:.15s">Book an Appointment</h1>
+          <span class="line" data-reveal="line" style="--d:.35s"></span>
+          <p class="text" data-reveal style="--d:.4s">Leave us your preferred date and time, and the clinic will review your request and contact you to confirm your appointment.<br />If it is urgent, please call <a class="ulink" href="tel:0432383328">043-238-3328 (+82-43-238-3328)</a>.</p>
+        </header>
+
+        <form class="rsv__form" id="rsv-form" novalidate>
+          <!-- 1. Visit type -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">01</span>Visit type</legend>
+            <div class="chips" role="radiogroup" aria-label="Visit type">
+              <label class="chip"><input type="radio" name="visit" value="first" checked /><span>First visit <small>New patient</small></span></label>
+              <label class="chip"><input type="radio" name="visit" value="again" /><span>Return visit <small>Returning patient</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- 2. Date -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">02</span>Date <em>Required</em></legend>
+            <div class="cal" id="cal">
+              <div class="cal__nav">
+                <button type="button" class="cal__arrow" id="cal-prev" aria-label="Previous month">&#8592;</button>
+                <button type="button" class="cal__arrow" id="cal-next" aria-label="Next month">&#8594;</button>
+              </div>
+              <div class="cal__months" id="cal-months"></div>
+            </div>
+            <ul class="cal__info">
+              <li>Weekdays 09:00 – 18:30 <span>(lunch break 12:30 – 14:00 · last check-in 18:00)</span></li>
+              <li>Saturday 09:00 – 13:00 <span>(last check-in 12:30)</span></li>
+              <li>Closed Sundays, Christmas Day (Dec 25) and New Year's Day (Jan 1)</li>
+            </ul>
+          </fieldset>
+
+          <!-- 3. Time -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">03</span>Time <em>Required</em></legend>
+            <p class="field__hint" id="slot-hint" aria-live="polite">Please choose a date first.</p>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Appointment time"></div>
+            <p class="field__hint field__hint--sm" id="slot-gray" hidden>Times shown in gray are not available.</p>
+          </fieldset>
+
+          <!-- 4. Area of concern -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">04</span>Area of concern <em class="opt">Optional</em></legend>
+            <div class="chips chips--wrap" id="concerns">
+              <button type="button" class="chip-btn" data-value="unsure" aria-pressed="false">Not sure</button>
+              <button type="button" class="chip-btn" data-value="pain" aria-pressed="false">Musculoskeletal pain · Ultrasound</button>
+              <button type="button" class="chip-btn" data-value="disc" aria-pressed="false">Neck &amp; lumbar disc · Stenosis</button>
+              <button type="button" class="chip-btn" data-value="sports" aria-pressed="false">Sports injury</button>
+              <button type="button" class="chip-btn" data-value="traffic" aria-pressed="false">Traffic accident</button>
+              <button type="button" class="chip-btn" data-value="industrial" aria-pressed="false">Workers' compensation</button>
+              <button type="button" class="chip-btn" data-value="herbal-insurance" aria-pressed="false">Insurance-covered herbal medicine</button>
+              <button type="button" class="chip-btn" data-value="diet" aria-pressed="false">Weight management</button>
+              <button type="button" class="chip-btn" data-value="growth" aria-pressed="false">Growth</button>
+              <button type="button" class="chip-btn" data-value="fertility" aria-pressed="false">Fertility · Postpartum tonic</button>
+              <button type="button" class="chip-btn" data-value="gongjindan" aria-pressed="false">Gongjindan</button>
+            </div>
+          </fieldset>
+
+          <!-- 5. Contact -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">05</span>Contact details <em>Required</em></legend>
+            <div class="inputs">
+              <label class="input">
+                <span>Name</span>
+                <input type="text" name="name" id="f-name" maxlength="40" autocomplete="name" required />
+              </label>
+              <label class="input">
+                <span>Mobile number</span>
+                <input type="tel" name="phone" id="f-phone" maxlength="13" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
+              </label>
+            </div>
+            <p class="field__hint field__hint--sm">Online booking requires a Korean mobile number (010-…). If you don't have one, please call us at <a class="ulink" href="tel:+82432383328">+82-43-238-3328</a>.</p>
+            <!-- Honeypot: hidden from people -->
+            <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </fieldset>
+
+          <!-- 6. Requests -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">06</span>Requests <em class="opt">Optional</em></legend>
+            <label class="input input--area">
+              <span class="sr-only">Requests</span>
+              <textarea name="wish" id="f-wish" maxlength="300" rows="4" placeholder="Telling us where it hurts and when your symptoms started helps us prepare for your visit."></textarea>
+              <small class="count"><span id="wish-count">0</span> / 300</small>
+            </label>
+          </fieldset>
+
+          <!-- 7. Privacy consent -->
+          <fieldset class="field field--consent" data-reveal>
+            <legend class="sr-only">Consent to the collection and use of personal information</legend>
+            <div class="consent">
+              <dl>
+                <div><dt>Information collected</dt><dd>Name, mobile number, preferred date and time, area of concern, requests</dd></div>
+                <div><dt>Purpose of use</dt><dd>Confirming your appointment and contacting you about it</dd></div>
+                <div><dt>Retention period</dt><dd>Destroyed 6 months after the appointment date</dd></div>
+              </dl>
+              <p>You may decline to consent; in that case, please book by phone instead of online. Children under 14 must be booked by a parent or guardian.</p>
+              <p><a class="ulink" href="privacy.html" target="_blank" rel="noopener">Read the full Privacy Policy</a></p>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="consent" id="f-consent" />
+              <span>I agree to the collection and use of my personal information <em>(required)</em></span>
+            </label>
+          </fieldset>
+
+          <!-- Summary + submit -->
+          <div class="summary" id="summary" aria-live="polite">
+            <p class="summary__label">Your selection</p>
+            <p class="summary__value" id="summary-value">Please choose a date and time.</p>
+          </div>
+
+          <div class="error" id="form-error" role="alert" hidden></div>
+
+          <div class="submit">
+            <button type="submit" class="btn btn--fill btn--wide" id="submit-btn">Send appointment request</button>
+            <p class="demo-note">This is a preview version. Appointment requests are not actually sent to the clinic yet.</p>
+          </div>
+        </form>
+
+        <!-- Done screen -->
+        <div class="done" id="done" role="status" aria-live="polite" hidden>
+          <p class="eyebrow">Thank you</p>
+          <h2 class="title">Your appointment request has been received</h2>
+          <span class="line line--center"></span>
+          <p class="done__when" id="done-when"></p>
+          <p class="text">The clinic will review your request and call the number you provided to confirm your appointment.<br />During clinic hours, we usually contact you the same day.</p>
+          <p class="text done__tip">If you have MRI images, please bring a copy on CD.</p>
+          <div class="done__actions">
+            <a class="btn" href="visit.html">Get directions</a>
+            <button type="button" class="btn" id="again-btn">Make another booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><span class="logo__mark">正</span> Bareunmom Korean Medicine Clinic</p>
+        <p class="footer__meta">Director: Song Gyujin · Business Registration No. 000-00-00000</p>
+        <p class="footer__meta">4F, 18 Pungsan-ro, Heungdeok-gu, Cheongju-si, Chungcheongbuk-do · <a href="tel:0432383328">043-238-3328</a></p>
+        <p class="footer__meta">Auto insurance provider · Designated workers' compensation insurance clinic · Participant in the National Health Insurance herbal decoction pilot program</p>
+      </div>
+      <div class="footer__hours">
+        <p>Weekdays 09:00 – 18:30 <span>(lunch break 12:30 – 14:00)</span></p>
+        <p>Saturday 09:00 – 13:00</p>
+        <p>Closed Sundays, Christmas Day and New Year's Day</p>
+      </div>
+    </div>
+    <nav class="wrap footer__nav" aria-label="Site menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About the Clinic</a></li>
+        <li><a href="treatments.html">Treatments</a></li>
+        <li><a href="method.html">Treatment Process</a></li>
+        <li><a href="insurance.html">Insurance</a></li>
+        <li><a href="doctor.html">Our Director</a></li>
+        <li><a href="space.html">Our Space</a></li>
+        <li><a href="visit.html">Hours &amp; Directions</a></li>
+        <li><a href="notice.html">Notices</a></li>
+        <li><a href="reserve.html" aria-current="page">Book Online</a></li>
+      </ul>
+    </nav>
+    <div class="wrap footer__bottom">
+      <span><a href="notice.html">Notices</a> · <a href="privacy.html">Privacy Policy</a></span>
+      <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href="tel:0432383328">Call</a>
+    <a href="visit.html">Directions</a>
+    <a href="index.html" class="mbar__main">Home</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/reserve.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>診療のご予約 | 清州 バルンモム韓医院</title>
+  <meta name="description" content="清州(チョンジュ)のバルンモム韓医院 オンライン診療予約。ご希望の日時をお送りいただければ、確認のうえご連絡し、予約を確定いたします。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/reserve.css" />
+</head>
+<body class="page-reserve">
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="logo" href="index.html" aria-label="バルンモム韓医院 ホームへ">
+      <span class="logo__mark">正</span>
+      <span class="logo__text">バルンモム韓医院</span>
+    </a>
+    <nav class="lang" aria-label="言語選択 · Language">
+      <a href="../reserve.html" lang="ko" hreflang="ko" title="한국어">KO</a>
+      <a href="../en/reserve.html" lang="en" hreflang="en" title="English">EN</a>
+      <a href="reserve.html" lang="ja" hreflang="ja" aria-current="true" title="日本語">JA</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="rail is-ready" id="rail" aria-label="メインメニュー">
+    <ul>
+      <li><a href="about.html">当院について</a></li>
+      <li><a href="treatments.html">診療科目</a></li>
+      <li><a href="method.html">治療の流れ</a></li>
+      <li><a href="insurance.html">保険診療</a></li>
+      <li><a href="doctor.html">院長紹介</a></li>
+      <li><a href="space.html">院内紹介</a></li>
+      <li><a href="visit.html">アクセス</a></li>
+      <li><a href="notice.html">お知らせ</a></li>
+    </ul>
+    <a class="rail__cta is-current-page" href="reserve.html" aria-current="page">ご予約</a>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="about.html">当院について</a></li>
+      <li><a href="treatments.html">診療科目</a></li>
+      <li><a href="method.html">治療の流れ</a></li>
+      <li><a href="insurance.html">保険診療</a></li>
+      <li><a href="doctor.html">院長紹介</a></li>
+      <li><a href="space.html">院内紹介</a></li>
+      <li><a href="visit.html">診療時間・アクセス</a></li>
+      <li><a href="notice.html">お知らせ</a></li>
+      <li><a href="reserve.html" aria-current="page">オンライン予約</a></li>
+    </ul>
+    <a class="mobile-menu__tel" href="tel:0432383328">043-238-3328</a>
+  </div>
+
+  <main>
+    <section class="rsv">
+      <div class="rsv__wrap">
+        <header class="rsv__head">
+          <p class="eyebrow" data-reveal>Reservation</p>
+          <h1 class="title" data-reveal style="--d:.15s">診療のご予約</h1>
+          <span class="line" data-reveal="line" style="--d:.35s"></span>
+          <p class="text" data-reveal style="--d:.4s">ご希望の日付と時間をお送りいただければ、当院で確認のうえご連絡し、予約を確定いたします。<br />お急ぎの場合は <a class="ulink" href="tel:0432383328">043-238-3328 (+82-43-238-3328)</a> までお電話ください。</p>
+        </header>
+
+        <form class="rsv__form" id="rsv-form" novalidate>
+          <!-- 1. 来院区分 -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">01</span>来院区分</legend>
+            <div class="chips" role="radiogroup" aria-label="来院区分">
+              <label class="chip"><input type="radio" name="visit" value="first" checked /><span>初診 <small>初めての方</small></span></label>
+              <label class="chip"><input type="radio" name="visit" value="again" /><span>再診 <small>2回目以降の方</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- 2. 日付 -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">02</span>日付 <em>必須</em></legend>
+            <div class="cal" id="cal">
+              <div class="cal__nav">
+                <button type="button" class="cal__arrow" id="cal-prev" aria-label="前の月">&#8592;</button>
+                <button type="button" class="cal__arrow" id="cal-next" aria-label="次の月">&#8594;</button>
+              </div>
+              <div class="cal__months" id="cal-months"></div>
+            </div>
+            <ul class="cal__info">
+              <li>平日 09:00 – 18:30 <span>(昼休み 12:30 – 14:00 · 受付終了 18:00)</span></li>
+              <li>土曜日 09:00 – 13:00 <span>(受付終了 12:30)</span></li>
+              <li>日曜日・12/25 クリスマス・01/01 元日 休診</li>
+            </ul>
+          </fieldset>
+
+          <!-- 3. 時間 -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">03</span>時間 <em>必須</em></legend>
+            <p class="field__hint" id="slot-hint" aria-live="polite">先に日付を選択してください。</p>
+            <div class="slots" id="slots" role="radiogroup" aria-label="予約時間"></div>
+            <p class="field__hint field__hint--sm" id="slot-gray" hidden>グレーで表示された時間はご予約いただけません。</p>
+          </fieldset>
+
+          <!-- 4. 診療分野 -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">04</span>診療分野 <em class="opt">任意</em></legend>
+            <div class="chips chips--wrap" id="concerns">
+              <button type="button" class="chip-btn" data-value="unsure" aria-pressed="false">よくわからない</button>
+              <button type="button" class="chip-btn" data-value="pain" aria-pressed="false">筋骨格系の痛み · 超音波</button>
+              <button type="button" class="chip-btn" data-value="disc" aria-pressed="false">首・腰の椎間板ヘルニア · 狭窄症</button>
+              <button type="button" class="chip-btn" data-value="sports" aria-pressed="false">スポーツ外傷</button>
+              <button type="button" class="chip-btn" data-value="traffic" aria-pressed="false">交通事故</button>
+              <button type="button" class="chip-btn" data-value="industrial" aria-pressed="false">労災</button>
+              <button type="button" class="chip-btn" data-value="herbal-insurance" aria-pressed="false">健康保険の韓方薬</button>
+              <button type="button" class="chip-btn" data-value="diet" aria-pressed="false">ダイエット</button>
+              <button type="button" class="chip-btn" data-value="growth" aria-pressed="false">成長</button>
+              <button type="button" class="chip-btn" data-value="fertility" aria-pressed="false">不妊 · 産後の補薬</button>
+              <button type="button" class="chip-btn" data-value="gongjindan" aria-pressed="false">供辰丹(コンジンダン)</button>
+            </div>
+          </fieldset>
+
+          <!-- 5. 連絡先 -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">05</span>連絡先 <em>必須</em></legend>
+            <div class="inputs">
+              <label class="input">
+                <span>お名前</span>
+                <input type="text" name="name" id="f-name" maxlength="40" autocomplete="name" required />
+              </label>
+              <label class="input">
+                <span>携帯電話番号</span>
+                <input type="tel" name="phone" id="f-phone" maxlength="13" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
+              </label>
+            </div>
+            <p class="field__hint field__hint--sm">オンライン予約には韓国の携帯電話番号(010-…)が必要です。韓国の携帯電話番号をお持ちでない方は、+82-43-238-3328 までお電話ください。</p>
+            <!-- ハニーポット: 人には表示されません -->
+            <label class="hp" aria-hidden="true">웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </fieldset>
+
+          <!-- 6. ご要望 -->
+          <fieldset class="field" data-reveal>
+            <legend class="field__label"><span class="field__no">06</span>ご要望 <em class="opt">任意</em></legend>
+            <label class="input input--area">
+              <span class="sr-only">ご要望</span>
+              <textarea name="wish" id="f-wish" maxlength="300" rows="4" placeholder="気になる部位や、症状が始まった時期などをご記入いただくと、診療の参考になります。"></textarea>
+              <small class="count"><span id="wish-count">0</span> / 300</small>
+            </label>
+          </fieldset>
+
+          <!-- 7. 個人情報の同意 -->
+          <fieldset class="field field--consent" data-reveal>
+            <legend class="sr-only">個人情報の収集・利用への同意</legend>
+            <div class="consent">
+              <dl>
+                <div><dt>収集項目</dt><dd>お名前、携帯電話番号、希望日時、診療分野、ご要望</dd></div>
+                <div><dt>利用目的</dt><dd>診療予約の確認およびご案内のための連絡</dd></div>
+                <div><dt>保管期間</dt><dd>予約日から6か月後に破棄</dd></div>
+              </dl>
+              <p>同意を拒否することもできます。その場合は、オンライン予約ではなくお電話でご予約ください。満14歳未満の方は、保護者の方がご予約ください。</p>
+              <p><a class="ulink" href="privacy.html" target="_blank" rel="noopener">個人情報処理方針の全文を見る</a></p>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="consent" id="f-consent" />
+              <span>個人情報の収集・利用に同意します <em>(必須)</em></span>
+            </label>
+          </fieldset>
+
+          <!-- 概要 + 送信 -->
+          <div class="summary" id="summary" aria-live="polite">
+            <p class="summary__label">選択したご予約</p>
+            <p class="summary__value" id="summary-value">日付と時間を選択してください。</p>
+          </div>
+
+          <div class="error" id="form-error" role="alert" hidden></div>
+
+          <div class="submit">
+            <button type="submit" class="btn btn--fill btn--wide" id="submit-btn">予約リクエストを送信</button>
+            <p class="demo-note">試作段階です。現在、予約リクエストは当院へ実際には送信されません。</p>
+          </div>
+        </form>
+
+        <!-- 完了画面 -->
+        <div class="done" id="done" role="status" aria-live="polite" hidden>
+          <p class="eyebrow">Thank you</p>
+          <h2 class="title">予約リクエストを受け付けました</h2>
+          <span class="line line--center"></span>
+          <p class="done__when" id="done-when"></p>
+          <p class="text">当院で確認のうえ、ご入力いただいた番号へご連絡し、予約を確定いたします。<br />診療時間内であれば、通常は当日中にご連絡いたします。</p>
+          <p class="text done__tip">MRI画像をお持ちの方は、コピーCDをご持参ください。</p>
+          <div class="done__actions">
+            <a class="btn" href="visit.html">アクセスを見る</a>
+            <button type="button" class="btn" id="again-btn">もう一度予約する</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><span class="logo__mark">正</span> バルンモム韓医院</p>
+        <p class="footer__meta">代表 ソン・ギュジン · 事業者登録番号 000-00-00000</p>
+        <p class="footer__meta">忠清北道 清州市 興徳区 豊山路18 ターミナルタワー4階 · <a href="tel:0432383328">043-238-3328</a></p>
+        <p class="footer__meta">自動車保険 診療機関 · 労災保険 指定医療機関 · 煎じ薬 国民健康保険モデル事業 参加</p>
+      </div>
+      <div class="footer__hours">
+        <p>平日 09:00 – 18:30 <span>(昼休み 12:30 – 14:00)</span></p>
+        <p>土曜日 09:00 – 13:00</p>
+        <p>日曜日・クリスマス・元日 休診</p>
+      </div>
+    </div>
+    <nav class="wrap footer__nav" aria-label="サイトメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html">当院について</a></li>
+        <li><a href="treatments.html">診療科目</a></li>
+        <li><a href="method.html">治療の流れ</a></li>
+        <li><a href="insurance.html">保険診療</a></li>
+        <li><a href="doctor.html">院長紹介</a></li>
+        <li><a href="space.html">院内紹介</a></li>
+        <li><a href="visit.html">診療時間・アクセス</a></li>
+        <li><a href="notice.html">お知らせ</a></li>
+        <li><a href="reserve.html" aria-current="page">オンライン予約</a></li>
+      </ul>
+    </nav>
+    <div class="wrap footer__bottom">
+      <span><a href="notice.html">お知らせ</a> · <a href="privacy.html">個人情報処理方針</a></span>
+      <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href="tel:0432383328">電話</a>
+    <a href="visit.html">アクセス</a>
+    <a href="index.html" class="mbar__main">ホームへ</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/reserve.js"></script>
+</body>
+</html>

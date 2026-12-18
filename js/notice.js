@@ -1,6 +1,7 @@
 // 공지사항 목록: 분류 필터 · 펼쳐보기 · 링크(#공지id)로 바로 열기
 (() => {
   "use strict";
+  const T = window.BM_T || ((s, v) => { if (v) for (const k in v) s = s.split("{" + k + "}").join(v[k]); return s; });
   const list = document.getElementById("nt-list");
   const empty = document.getElementById("nt-empty");
   const tabs = [...document.querySelectorAll("#nt-filter [data-cat]")];
@@ -54,20 +55,20 @@
       btn.setAttribute("aria-controls", `${n.id}-body`);
       btn.innerHTML = `
         <span class="nt__meta">
-          ${n.pinned ? '<span class="nt__pin">고정</span>' : ""}
+          ${n.pinned ? '<span class="nt__pin">' + T("고정") + '</span>' : ""}
           <span class="nt__cat nt__cat--${n.category}"></span>
         </span>
         <span class="nt__title"></span>
         <time class="nt__date" datetime="${n.date}">${fmt(n.date)}</time>
         <span class="nt__icon" aria-hidden="true"></span>`;
-      btn.querySelector(".nt__cat").textContent = n.category;
+      btn.querySelector(".nt__cat").textContent = T(n.category);
       const title = btn.querySelector(".nt__title");
       title.textContent = n.title;
       if (isNew(n.date)) {
         const b = document.createElement("span");
         b.className = "nt__new";
         b.textContent = "N";
-        b.setAttribute("aria-label", "새 글");
+        b.setAttribute("aria-label", T("새 글"));
         title.appendChild(b);
       }
 

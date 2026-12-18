@@ -233,6 +233,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .topbar__tel { display: none; font-family: var(--f-latin); font-size: 17px; letter-spacing: .12em; }
 @media (min-width: 1100px) { .topbar__tel { display: block; } }
 
+/* 언어 전환 (KO · EN · JA) */
+.lang { margin-left: auto; display: flex; align-items: center; font-family: var(--f-latin); font-size: 13px; letter-spacing: .16em; }
+.lang a { position: relative; padding: 12px 8px; opacity: .7; transition: opacity .4s; }
+.lang a:hover, .lang a:focus-visible { opacity: 1; }
+.lang a[aria-current="true"] { opacity: 1; }
+.lang a[aria-current="true"]::after { content: ""; position: absolute; left: 8px; right: calc(8px + .16em); bottom: 6px; height: 1px; background: currentColor; }
+.lang a + a::before { content: ""; position: absolute; left: -1px; top: 50%; width: 1px; height: 10px; margin-top: -5px; background: currentColor; opacity: .35; }
+@media (min-width: 1100px) { .lang { font-size: 14px; } .lang a { padding: 12px 10px; } }
+@media (max-width: 1099px) { .lang { margin-right: 6px; } }
+
+/* 영어 · 일본어 페이지 글꼴 */
+html[lang="en"] { --f-display: "Cormorant Garamond", "Noto Serif KR", serif; }
+html[lang="en"] body { word-break: normal; }
+html[lang="ja"] { --f-display: "Noto Serif JP", serif; --f-body: "Noto Serif JP", serif; --f-latin: "Cormorant Garamond", "Noto Serif JP", serif; }
+html[lang="ja"] body { word-break: normal; line-break: strict; }
+
 .burger { width: 44px; height: 44px; display: grid; place-content: center; gap: 7px; position: relative; z-index: 55; }
 .burger span { display: block; width: 26px; height: 1px; background: currentColor; transition: transform .5s var(--ease); }
 .burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hours &amp; Directions | Bareunmom Korean Medicine Clinic, Cheongju</title>
+  <meta name="description" content="Weekdays 09:00–18:30, Saturday 09:00–13:00. 4F Terminal Tower, 18 Pungsan-ro, Heungdeok-gu, Cheongju-si, Chungcheongbuk-do, Korea (next to Cheongju Intercity Bus Terminal)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body class="page-sub">
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="logo" href="index.html" aria-label="Bareunmom Korean Medicine Clinic home">
+      <span class="logo__mark">正</span>
+      <span class="logo__text">Bareunmom</span>
+    </a>
+    <nav class="lang" aria-label="Language · 언어 선택">
+      <a href="../visit.html" lang="ko" hreflang="ko" title="한국어">KO</a>
+      <a href="visit.html" lang="en" hreflang="en" aria-current="true" title="English">EN</a>
+      <a href="../ja/visit.html" lang="ja" hreflang="ja" title="日本語">JA</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="rail is-ready" id="rail" aria-label="Main menu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Method</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Director</a></li>
+      <li><a href="space.html">Space</a></li>
+      <li><a href="visit.html" class="is-current" aria-current="page">Visit</a></li>
+      <li><a href="notice.html">Notice</a></li>
+    </ul>
+    <a class="rail__cta" href="reserve.html">Reserve</a>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About the Clinic</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Treatment Process</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Our Director</a></li>
+      <li><a href="space.html">Our Space</a></li>
+      <li><a href="visit.html" aria-current="page">Hours &amp; Directions</a></li>
+      <li><a href="notice.html">Notices</a></li>
+      <li><a href="reserve.html">Book Online</a></li>
+    </ul>
+    <a class="mobile-menu__tel" href="tel:0432383328">043-238-3328</a>
+  </div>
+
+  <main>
+    <section class="pg-head">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Visit</p>
+        <h1 class="title" data-reveal style="--d:.15s">Hours &amp; Directions</h1>
+        <span class="line" data-reveal="line" style="--d:.35s"></span>
+        <p class="lead measure" data-reveal style="--d:.4s">We are on the 4th floor of Terminal Tower, right next to Cheongju Intercity Bus Terminal.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap visit">
+        <div class="visit__hours">
+          <h2 class="sub-title" data-reveal>Clinic hours</h2>
+          <table class="hours" data-reveal style="--d:.1s">
+            <caption class="sr-only">Clinic hours by day</caption>
+            <tbody>
+              <tr data-day="1-5"><th scope="row">Mon – Fri</th><td>09:00 – 18:30<small>Last check-in 18:00</small></td></tr>
+              <tr><th scope="row">Lunch break</th><td>12:30 – 14:00<small>Weekdays</small></td></tr>
+              <tr data-day="6"><th scope="row">Saturday</th><td>09:00 – 13:00<small>Last check-in 12:30</small></td></tr>
+              <tr data-day="0" class="off"><th scope="row">Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p class="note" data-reveal style="--d:.2s">We are closed on Christmas Day (Dec 25) and New Year's Day (Jan 1). Any other closures are announced on our <a class="ulink" href="notice.html">Notices</a> page.</p>
+          <p class="today" id="today-status" aria-live="polite"></p>
+          <div class="visit__cta" data-reveal style="--d:.3s">
+            <a class="btn btn--fill" href="reserve.html">Book online</a>
+            <a class="btn" href="tel:0432383328">043-238-3328 (+82-43-238-3328)</a>
+          </div>
+        </div>
+        <div class="visit__map">
+          <h2 class="sub-title" data-reveal>Getting here</h2>
+          <div class="map ph" data-label="Map · Naver Map embed coming soon" data-reveal="rise"></div>
+          <dl class="addr" data-reveal style="--d:.2s">
+            <div><dt>Address</dt><dd>4F, 18 Pungsan-ro, Heungdeok-gu, Cheongju-si, Chungcheongbuk-do, Republic of Korea <span class="muted">(Terminal Tower)</span></dd></div>
+            <div><dt>Location</dt><dd>Right next to Cheongju Intercity Bus Terminal, in the building with KB Kookmin Bank and Dunkin'</dd></div>
+            <div><dt>Parking</dt><dd>Intercity Bus Terminal Transfer Parking Lot <span class="muted">(24 hours · open every day · first hour free)</span></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:0432383328">043-238-3328 (+82-43-238-3328)</a></dd></div>
+          </dl>
+          <div class="map-links" data-reveal style="--d:.3s">
+            <a class="btn btn--sm" href="https://map.naver.com/p/search/%EC%B2%AD%EC%A3%BC%20%EB%B0%94%EB%A5%B8%EB%AA%B8%ED%95%9C%EC%9D%98%EC%9B%90" target="_blank" rel="noopener">Naver Map</a>
+            <a class="btn btn--sm" href="https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%20%EB%B0%94%EB%A5%B8%EB%AA%B8%ED%95%9C%EC%9D%98%EC%9B%90" target="_blank" rel="noopener">Kakao Map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map guide -->
+    <section class="section section--deep" id="map-guide">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Map</p>
+        <h2 class="title" data-reveal style="--d:.15s">Map at a glance</h2>
+        <span class="line" data-reveal="line" style="--d:.35s"></span>
+        <p class="text measure" data-reveal style="--d:.4s">We are in the <strong>Terminal Tower</strong> building right next to Cheongju Intercity Bus Terminal. Look for the KB Kookmin Bank and Dunkin' signs and come up to the <strong>4th floor</strong>.</p>
+
+        <div class="guide-maps">
+          <figure class="guide-map" data-reveal="rise">
+            <p class="guide-map__hint">← Swipe sideways to see more →</p>
+            <div class="guide-map__scroll">
+            <svg viewBox="0 0 720 440" role="img" aria-labelledby="map-t map-d">
+              <title id="map-t">Map of the area around Bareunmom Korean Medicine Clinic</title>
+              <desc id="map-d">Coming from Cheongju IC and the Gyeongbu Expressway, you reach Cheongju Intercity Bus Terminal in Gagyeong-dong. Bareunmom Korean Medicine Clinic is on the 4th floor of Terminal Tower, right next to the terminal. If you drive, park in the Intercity Bus Terminal Transfer Parking Lot.</desc>
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3F6B61"/></marker>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#C9C2B4" stroke-width="2"/></pattern>
+              </defs>
+              <rect width="720" height="440" fill="#F5F2EC"/>
+              <!-- Main road -->
+              <rect x="0" y="300" width="720" height="44" fill="#E3DDD1"/>
+              <line x1="0" y1="322" x2="720" y2="322" stroke="#F5F2EC" stroke-width="2" stroke-dasharray="14 10"/>
+              <text x="360" y="372" text-anchor="middle" class="m-road">Main road (in front of the terminal)</text>
+              <!-- Approach directions -->
+              <line x1="18" y1="312" x2="110" y2="312" stroke="#3F6B61" stroke-width="2.5" marker-start="url(#arr)"/>
+              <text x="18" y="370" class="m-dir">Cheongju IC · Gyeongbu Expwy</text>
+              <text x="18" y="390" class="m-dir-sub">To Daejeon · Seoul</text>
+              <line x1="610" y1="312" x2="702" y2="312" stroke="#3F6B61" stroke-width="2.5" marker-end="url(#arr)"/>
+              <text x="702" y="370" text-anchor="end" class="m-dir">Downtown Cheongju</text>
+              <text x="702" y="390" text-anchor="end" class="m-dir-sub">To Sangdang-gu · Cheongwon-gu</text>
+              <line x1="70" y1="40" x2="70" y2="110" stroke="#3F6B61" stroke-width="2.5" marker-start="url(#arr)"/>
+              <text x="86" y="58" class="m-dir">To Osong Station · Sejong</text>
+              <!-- Transfer parking lot -->
+              <rect x="150" y="120" width="150" height="150" fill="url(#hatch)" stroke="#7E858A" stroke-width="1.5"/>
+              <circle cx="225" cy="172" r="20" fill="#1F2326"/>
+              <text x="225" y="180" text-anchor="middle" class="m-p">P</text>
+              <text x="225" y="222" text-anchor="middle" class="m-name">Transfer Parking</text>
+              <text x="225" y="244" text-anchor="middle" class="m-sub">24 hrs · Open daily</text>
+              <!-- Intercity bus terminal -->
+              <rect x="318" y="110" width="170" height="160" fill="#ECE7DE" stroke="#4C5358" stroke-width="1.5"/>
+              <text x="403" y="182" text-anchor="middle" class="m-name">Cheongju Intercity</text>
+              <text x="403" y="206" text-anchor="middle" class="m-name">Bus Terminal</text>
+              <text x="403" y="232" text-anchor="middle" class="m-sub">Gagyeong-dong</text>
+              <!-- Terminal Tower -->
+              <rect x="506" y="90" width="120" height="180" fill="#3F6B61"/>
+              <text x="566" y="132" text-anchor="middle" class="m-tower">Terminal Tower</text>
+              <rect x="522" y="148" width="88" height="30" rx="2" fill="#F5F2EC"/>
+              <text x="566" y="168" text-anchor="middle" class="m-hl">4F Clinic</text>
+              <text x="566" y="208" text-anchor="middle" class="m-tsub">KB Kookmin Bank</text>
+              <text x="566" y="230" text-anchor="middle" class="m-tsub">Dunkin'</text>
+              <!-- Walking route -->
+              <path d="M300 286 C 360 292, 470 292, 540 280" fill="none" stroke="#1F2326" stroke-width="1.5" stroke-dasharray="3 5" marker-end="url(#arr)"/>
+              <text x="360" y="426" text-anchor="middle" class="m-sub">※ Simplified sketch for reference only; actual directions and distances may differ.</text>
+              <!-- Destination pin -->
+              <g transform="translate(566 70)">
+                <path d="M0 14 C -14 -2, -14 -22, 0 -22 C 14 -22, 14 -2, 0 14z" fill="#1F2326"/>
+                <circle cy="-10" r="5" fill="#9CC3B5"/>
+              </g>
+            </svg>
+            </div>
+            <figcaption>Simplified area map</figcaption>
+          </figure>
+
+          <figure class="guide-map guide-map--bldg" data-reveal="rise" style="--d:.15s">
+            <svg viewBox="0 0 320 480" role="img" aria-labelledby="bl-t bl-d">
+              <title id="bl-t">Terminal Tower floor guide</title>
+              <desc id="bl-d">4F Bareunmom Korean Medicine Clinic, 2F KB Kookmin Bank, 1F Dunkin'. Take the elevator up to the 4th floor.</desc>
+              <rect width="320" height="480" fill="#F5F2EC"/>
+              <path d="M60 60 H260 V420 H60z" fill="#ECE7DE" stroke="#4C5358" stroke-width="1.5"/>
+              <g class="fl">
+                <line x1="60" y1="132" x2="260" y2="132"/><line x1="60" y1="204" x2="260" y2="204"/>
+                <line x1="60" y1="276" x2="260" y2="276"/><line x1="60" y1="348" x2="260" y2="348"/>
+              </g>
+              <rect x="61" y="133" width="198" height="70" fill="#3F6B61"/>
+              <text x="80" y="104" class="b-no">5F~</text>
+              <text x="80" y="174" class="b-no b-no--on">4F</text><text x="124" y="174" class="b-name b-name--on">Bareunmom</text>
+              <text x="80" y="246" class="b-no">3F</text>
+              <text x="80" y="318" class="b-no">2F</text><text x="124" y="318" class="b-name">KB Bank</text>
+              <text x="80" y="390" class="b-no">1F</text><text x="124" y="390" class="b-name">Dunkin'</text>
+              <!-- Elevator -->
+              <rect x="226" y="140" width="22" height="272" fill="none" stroke="#7E858A" stroke-dasharray="4 4"/>
+              <path d="M237 400 V156" stroke="#9CC3B5" stroke-width="2" marker-end="url(#arr2)"/>
+              <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9CC3B5"/></marker></defs>
+              <line x1="30" y1="420" x2="290" y2="420" stroke="#1F2326" stroke-width="2"/>
+              <text x="160" y="452" text-anchor="middle" class="b-cap">Take the elevator to 4F</text>
+            </svg>
+            <figcaption>Terminal Tower floor guide</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directions by starting point -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Directions</p>
+        <h2 class="title" data-reveal style="--d:.15s">How to get here</h2>
+        <span class="line" data-reveal="line" style="--d:.35s"></span>
+
+        <div class="routes">
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">From Daejeon</span><h3>Intercity bus</h3></header>
+            <ol>
+              <li>Take an intercity bus bound for Cheongju from <strong>Daejeon Complex Terminal</strong>. <span class="muted">(about 40–50 minutes, several departures a day)</span></li>
+              <li>Get off at <strong>Cheongju Intercity Bus Terminal</strong>.</li>
+              <li>Leave the terminal and walk to <strong>Terminal Tower</strong> right next door (the building with KB Kookmin Bank and Dunkin').</li>
+              <li>Take the elevator up to the <strong>4th floor</strong>.</li>
+            </ol>
+            <p class="route__tip">It is just a short walk from where the bus drops you off. Check the timetable on the terminal's ticket booking site.</p>
+          </article>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">From Daejeon</span><h3>By car</h3></header>
+            <ol>
+              <li>Drive north on the Gyeongbu Expressway toward Seoul and exit at <strong>Cheongju IC</strong>.</li>
+              <li>Head toward central Cheongju (Gagyeong-dong) and follow the signs for <strong>Cheongju Intercity Bus Terminal</strong>.</li>
+              <li>Park in the <strong>Intercity Bus Terminal Transfer Parking Lot</strong>. <span class="muted">(24 hours · first hour free)</span></li>
+              <li>From the parking lot, walk to <strong>Terminal Tower 4F</strong> next to the terminal.</li>
+            </ol>
+            <p class="route__tip">For easy navigation, enter <strong>‘청주시외버스터미널 환승주차장’</strong> (Cheongju Intercity Bus Terminal Transfer Parking Lot) in your navigation app.</p>
+          </article>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">From central Cheongju</span><h3>City bus</h3></header>
+            <ol>
+              <li>Take a city bus that stops at <strong>‘시외버스터미널’</strong> (Intercity Bus Terminal).
+                <ul class="bus-list" aria-label="Bus routes stopping at the Intercity Bus Terminal stop">
+                  <li>101</li><li>105</li><li>109</li><li>311</li><li>513</li><li>710</li><li>747</li><li>823</li><li>833</li><li>20-2</li>
+                </ul>
+              </li>
+              <li>Get off at the stop and look for Terminal Tower with the <strong>KB Kookmin Bank and Dunkin'</strong> signs.</li>
+              <li>Take the elevator up to the <strong>4th floor</strong>.</li>
+            </ol>
+            <p class="route__tip">From KTX Osong Station, <strong>bus No. 747 (express)</strong> passes the Intercity Bus Terminal. Routes may change, so search for <strong>‘바른몸한의원’</strong> (Bareunmom Korean Medicine Clinic) on Kakao Map or Naver Map for directions.</p>
+          </article>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">From central Cheongju · Osong · Sejong</span><h3>Car · Taxi</h3></header>
+            <ol>
+              <li>Enter <strong>‘청주시외버스터미널 환승주차장’</strong> (Cheongju Intercity Bus Terminal Transfer Parking Lot) or <strong>‘풍산로 18’</strong> (18 Pungsan-ro) in your navigation app.</li>
+              <li>By taxi, just tell the driver <strong>‘시외버스터미널 옆 터미널타워’</strong> (Terminal Tower next to the Intercity Bus Terminal).</li>
+              <li>From KTX Osong Station, you can come by taxi or by <strong>express bus No. 747</strong>.</li>
+            </ol>
+            <p class="route__tip">Please use the Transfer Parking Lot for parking. (First hour free, then KRW 150 per 10 minutes)</p>
+          </article>
+        </div>
+
+        <div class="parking" data-reveal>
+          <div class="parking__icon" aria-hidden="true">P</div>
+          <div>
+            <h3>Parking</h3>
+            <p>You can park at the <strong>Cheongju Intercity Bus Terminal Transfer Parking Lot</strong>, open <strong>24 hours a day, every day of the year</strong>.</p>
+            <p>Parking costs <strong>KRW 150 per 10 minutes</strong>, and the <strong>first hour is free</strong>.</p>
+            <p class="muted">If you have any questions, please call 043-238-3328 (+82-43-238-3328).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><span class="logo__mark">正</span> Bareunmom Korean Medicine Clinic</p>
+        <p class="footer__meta">Director: Song Gyujin · Business Registration No. 000-00-00000</p>
+        <p class="footer__meta">4F, 18 Pungsan-ro, Heungdeok-gu, Cheongju-si, Chungcheongbuk-do · <a href="tel:0432383328">043-238-3328</a></p>
+        <p class="footer__meta">Auto insurance provider · Designated workers' compensation insurance clinic · Participant in the National Health Insurance herbal decoction pilot program</p>
+      </div>
+      <div class="footer__hours">
+        <p>Weekdays 09:00 – 18:30 <span>(lunch break 12:30 – 14:00)</span></p>
+        <p>Saturday 09:00 – 13:00</p>
+        <p>Closed Sundays, Christmas Day and New Year's Day</p>
+      </div>
+    </div>
+    <nav class="wrap footer__nav" aria-label="Site menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About the Clinic</a></li>
+        <li><a href="treatments.html">Treatments</a></li>
+        <li><a href="method.html">Treatment Process</a></li>
+        <li><a href="insurance.html">Insurance</a></li>
+        <li><a href="doctor.html">Our Director</a></li>
+        <li><a href="space.html">Our Space</a></li>
+        <li><a href="visit.html" aria-current="page">Hours &amp; Directions</a></li>
+        <li><a href="notice.html">Notices</a></li>
+        <li><a href="reserve.html">Book Online</a></li>
+      </ul>
+    </nav>
+    <div class="wrap footer__bottom">
+      <span><a href="notice.html">Notices</a> · <a href="privacy.html">Privacy Policy</a></span>
+      <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href="tel:0432383328">Call</a>
+    <a href="visit.html">Directions</a>
+    <a href="reserve.html" class="mbar__main">Book Online</a>
+  </div>
+
+  <script src="../js/i18n.js"></script>
+
+  <script src="../js/page.js"></script>
+  <script src="../js/visit.js"></script>
+</body>
+</html>

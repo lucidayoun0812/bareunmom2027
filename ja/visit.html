@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>診療時間・アクセス | 清州 バルンモム韓医院</title>
+  <meta name="description" content="平日 09:00–18:30、土曜日 09:00–13:00。忠清北道 清州市 興徳区 豊山路18 ターミナルタワー4階(清州市外バスターミナル隣)。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body class="page-sub">
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="logo" href="index.html" aria-label="バルンモム韓医院 ホームへ">
+      <span class="logo__mark">正</span>
+      <span class="logo__text">バルンモム韓医院</span>
+    </a>
+    <nav class="lang" aria-label="言語選択 · Language">
+      <a href="../visit.html" lang="ko" hreflang="ko" title="한국어">KO</a>
+      <a href="../en/visit.html" lang="en" hreflang="en" title="English">EN</a>
+      <a href="visit.html" lang="ja" hreflang="ja" aria-current="true" title="日本語">JA</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="rail is-ready" id="rail" aria-label="メインメニュー">
+    <ul>
+      <li><a href="about.html">当院について</a></li>
+      <li><a href="treatments.html">診療科目</a></li>
+      <li><a href="method.html">治療の流れ</a></li>
+      <li><a href="insurance.html">保険診療</a></li>
+      <li><a href="doctor.html">院長紹介</a></li>
+      <li><a href="space.html">院内紹介</a></li>
+      <li><a href="visit.html" class="is-current" aria-current="page">アクセス</a></li>
+      <li><a href="notice.html">お知らせ</a></li>
+    </ul>
+    <a class="rail__cta" href="reserve.html">ご予約</a>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="about.html">当院について</a></li>
+      <li><a href="treatments.html">診療科目</a></li>
+      <li><a href="method.html">治療の流れ</a></li>
+      <li><a href="insurance.html">保険診療</a></li>
+      <li><a href="doctor.html">院長紹介</a></li>
+      <li><a href="space.html">院内紹介</a></li>
+      <li><a href="visit.html" aria-current="page">診療時間・アクセス</a></li>
+      <li><a href="notice.html">お知らせ</a></li>
+      <li><a href="reserve.html">オンライン予約</a></li>
+    </ul>
+    <a class="mobile-menu__tel" href="tel:0432383328">043-238-3328</a>
+  </div>
+
+  <main>
+    <section class="pg-head">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Visit</p>
+        <h1 class="title" data-reveal style="--d:.15s">診療時間・アクセス</h1>
+        <span class="line" data-reveal="line" style="--d:.35s"></span>
+        <p class="lead measure" data-reveal style="--d:.4s">清州市外バスターミナルのすぐ隣、ターミナルタワー4階です。</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap visit">
+        <div class="visit__hours">
+          <h2 class="sub-title" data-reveal>診療時間</h2>
+          <table class="hours" data-reveal style="--d:.1s">
+            <caption class="sr-only">曜日別の診療時間</caption>
+            <tbody>
+              <tr data-day="1-5"><th scope="row">月 – 金</th><td>09:00 – 18:30<small>受付終了 18:00</small></td></tr>
+              <tr><th scope="row">昼休み</th><td>12:30 – 14:00<small>平日</small></td></tr>
+              <tr data-day="6"><th scope="row">土曜日</th><td>09:00 – 13:00<small>受付終了 12:30</small></td></tr>
+              <tr data-day="0" class="off"><th scope="row">日曜日</th><td>定休日</td></tr>
+            </tbody>
+          </table>
+          <p class="note" data-reveal style="--d:.2s">12/25(クリスマス)、01/01(元日)は休診です。その他の休診日は<a class="ulink" href="notice.html">お知らせ</a>にてご案内いたします。</p>
+          <p class="today" id="today-status" aria-live="polite"></p>
+          <div class="visit__cta" data-reveal style="--d:.3s">
+            <a class="btn btn--fill" href="reserve.html">オンラインで予約する</a>
+            <a class="btn" href="tel:0432383328">043-238-3328</a>
+          </div>
+        </div>
+        <div class="visit__map">
+          <h2 class="sub-title" data-reveal>アクセス</h2>
+          <div class="map ph" data-label="地図 · NAVER地図と連携予定" data-reveal="rise"></div>
+          <dl class="addr" data-reveal style="--d:.2s">
+            <div><dt>住所</dt><dd>忠清北道 清州市 興徳区 豊山路18 4階 <span class="muted">(ターミナルタワー)</span></dd></div>
+            <div><dt>場所</dt><dd>清州市外バスターミナルのすぐ隣、KB国民銀行・ダンキンドーナツが入っている建物</dd></div>
+            <div><dt>駐車場</dt><dd>市外バスターミナル 乗り換え駐車場 <span class="muted">(24時間・年中無休・1時間無料)</span></dd></div>
+            <div><dt>電話</dt><dd><a href="tel:0432383328">043-238-3328 (+82-43-238-3328)</a></dd></div>
+          </dl>
+          <div class="map-links" data-reveal style="--d:.3s">
+            <a class="btn btn--sm" href="https://map.naver.com/p/search/%EC%B2%AD%EC%A3%BC%20%EB%B0%94%EB%A5%B8%EB%AA%B8%ED%95%9C%EC%9D%98%EC%9B%90" target="_blank" rel="noopener">NAVER地図</a>
+            <a class="btn btn--sm" href="https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%20%EB%B0%94%EB%A5%B8%EB%AA%B8%ED%95%9C%EC%9D%98%EC%9B%90" target="_blank" rel="noopener">カカオマップ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 略図 -->
+    <section class="section section--deep" id="map-guide">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Map</p>
+        <h2 class="title" data-reveal style="--d:.15s">ひと目でわかる略図</h2>
+        <span class="line" data-reveal="line" style="--d:.35s"></span>
+        <p class="text measure" data-reveal style="--d:.4s">清州市外バスターミナルのすぐ隣にある<strong>ターミナルタワー</strong>です。KB国民銀行・ダンキンドーナツの看板が見える建物の<strong>4階</strong>までお上がりください。</p>
+
+        <div class="guide-maps">
+          <figure class="guide-map" data-reveal="rise">
+            <p class="guide-map__hint">← 横にスワイプしてご覧ください →</p>
+            <div class="guide-map__scroll">
+            <svg viewBox="0 0 720 440" role="img" aria-labelledby="map-t map-d">
+              <title id="map-t">バルンモム韓医院 周辺略図</title>
+              <desc id="map-d">清州ICおよび京釜高速道路方面から来ると、佳景洞の清州市外バスターミナルに着きます。ターミナルのすぐ隣にあるターミナルタワー4階がバルンモム韓医院です。お車の方は市外バスターミナルの乗り換え駐車場をご利用ください。</desc>
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3F6B61"/></marker>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#C9C2B4" stroke-width="2"/></pattern>
+              </defs>
+              <rect width="720" height="440" fill="#F5F2EC"/>
+              <!-- 大通り -->
+              <rect x="0" y="300" width="720" height="44" fill="#E3DDD1"/>
+              <line x1="0" y1="322" x2="720" y2="322" stroke="#F5F2EC" stroke-width="2" stroke-dasharray="14 10"/>
+              <text x="360" y="372" text-anchor="middle" class="m-road">大通り(ターミナル前の道路)</text>
+              <!-- 進入方向 -->
+              <line x1="18" y1="312" x2="110" y2="312" stroke="#3F6B61" stroke-width="2.5" marker-start="url(#arr)"/>
+              <text x="18" y="370" class="m-dir">清州IC · 京釜高速道路</text>
+              <text x="18" y="390" class="m-dir-sub">大田 · ソウル方面</text>
+              <line x1="610" y1="312" x2="702" y2="312" stroke="#3F6B61" stroke-width="2.5" marker-end="url(#arr)"/>
+              <text x="702" y="370" text-anchor="end" class="m-dir">清州市内</text>
+              <text x="702" y="390" text-anchor="end" class="m-dir-sub">上党区 · 清原区方面</text>
+              <line x1="70" y1="40" x2="70" y2="110" stroke="#3F6B61" stroke-width="2.5" marker-start="url(#arr)"/>
+              <text x="86" y="58" class="m-dir">五松駅 · 世宗方面</text>
+              <!-- 乗り換え駐車場 -->
+              <rect x="150" y="120" width="150" height="150" fill="url(#hatch)" stroke="#7E858A" stroke-width="1.5"/>
+              <circle cx="225" cy="172" r="20" fill="#1F2326"/>
+              <text x="225" y="180" text-anchor="middle" class="m-p">P</text>
+              <text x="225" y="222" text-anchor="middle" class="m-name">乗り換え駐車場</text>
+              <text x="225" y="244" text-anchor="middle" class="m-sub">24時間 · 年中無休</text>
+              <!-- 市外バスターミナル -->
+              <rect x="318" y="110" width="170" height="160" fill="#ECE7DE" stroke="#4C5358" stroke-width="1.5"/>
+              <text x="403" y="182" text-anchor="middle" class="m-name">清州</text>
+              <text x="403" y="206" text-anchor="middle" class="m-name">市外バスターミナル</text>
+              <text x="403" y="232" text-anchor="middle" class="m-sub">佳景洞</text>
+              <!-- ターミナルタワー -->
+              <rect x="506" y="90" width="120" height="180" fill="#3F6B61"/>
+              <text x="566" y="132" text-anchor="middle" class="m-tower" style="font-size:13px; letter-spacing:0">ターミナルタワー</text>
+              <rect x="522" y="148" width="88" height="30" rx="2" fill="#F5F2EC"/>
+              <text x="566" y="168" text-anchor="middle" class="m-hl">4F 当院</text>
+              <text x="566" y="208" text-anchor="middle" class="m-tsub">KB国民銀行</text>
+              <text x="566" y="230" text-anchor="middle" class="m-tsub">ダンキンドーナツ</text>
+              <!-- 徒歩 -->
+              <path d="M300 286 C 360 292, 470 292, 540 280" fill="none" stroke="#1F2326" stroke-width="1.5" stroke-dasharray="3 5" marker-end="url(#arr)"/>
+              <text x="360" y="426" text-anchor="middle" class="m-sub">※ わかりやすくするための概略図のため、実際の方向・距離とは異なる場合があります。</text>
+              <!-- 目的地ピン -->
+              <g transform="translate(566 70)">
+                <path d="M0 14 C -14 -2, -14 -22, 0 -22 C 14 -22, 14 -2, 0 14z" fill="#1F2326"/>
+                <circle cy="-10" r="5" fill="#9CC3B5"/>
+              </g>
+            </svg>
+            </div>
+            <figcaption>周辺の概略図</figcaption>
+          </figure>
+
+          <figure class="guide-map guide-map--bldg" data-reveal="rise" style="--d:.15s">
+            <svg viewBox="0 0 320 480" role="img" aria-labelledby="bl-t bl-d">
+              <title id="bl-t">ターミナルタワー フロアガイド</title>
+              <desc id="bl-d">4階 バルンモム韓医院、2階 KB国民銀行、1階 ダンキンドーナツ。エレベーターで4階までお上がりください。</desc>
+              <rect width="320" height="480" fill="#F5F2EC"/>
+              <path d="M60 60 H260 V420 H60z" fill="#ECE7DE" stroke="#4C5358" stroke-width="1.5"/>
+              <g class="fl">
+                <line x1="60" y1="132" x2="260" y2="132"/><line x1="60" y1="204" x2="260" y2="204"/>
+                <line x1="60" y1="276" x2="260" y2="276"/><line x1="60" y1="348" x2="260" y2="348"/>
+              </g>
+              <rect x="61" y="133" width="198" height="70" fill="#3F6B61"/>
+              <text x="80" y="104" class="b-no">5F~</text>
+              <text x="80" y="174" class="b-no b-no--on">4F</text><text x="124" y="174" class="b-name b-name--on">バルンモム</text>
+              <text x="80" y="246" class="b-no">3F</text>
+              <text x="80" y="318" class="b-no">2F</text><text x="124" y="318" class="b-name">KB国民銀行</text>
+              <text x="80" y="390" class="b-no">1F</text><text x="124" y="390" class="b-name">ダンキン</text>
+              <!-- エレベーター -->
+              <rect x="226" y="140" width="22" height="272" fill="none" stroke="#7E858A" stroke-dasharray="4 4"/>
+              <path d="M237 400 V156" stroke="#9CC3B5" stroke-width="2" marker-end="url(#arr2)"/>
+              <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9CC3B5"/></marker></defs>
+              <line x1="30" y1="420" x2="290" y2="420" stroke="#1F2326" stroke-width="2"/>
+              <text x="160" y="452" text-anchor="middle" class="b-cap">エレベーターで4階へ</text>
+            </svg>
+            <figcaption>ターミナルタワー フロアガイド</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 出発地別のご案内 -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Directions</p>
+        <h2 class="title" data-reveal style="--d:.15s">出発地別のアクセス方法</h2>
+        <span class="line" data-reveal="line" style="--d:.35s"></span>
+
+        <div class="routes">
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">大田(テジョン)から</span><h3>市外バス</h3></header>
+            <ol>
+              <li><strong>大田複合ターミナル</strong>で清州行きの市外バスに乗ります。<span class="muted">(約40〜50分、1日に複数便運行)</span></li>
+              <li><strong>清州市外バスターミナル</strong>で降ります。</li>
+              <li>ターミナルを出て、すぐ隣の<strong>ターミナルタワー</strong>(KB国民銀行・ダンキンドーナツの建物)まで歩きます。</li>
+              <li>エレベーターで<strong>4階</strong>までお上がりください。</li>
+            </ol>
+            <p class="route__tip">バスを降りてから歩いてすぐの距離です。時刻表はターミナルの予約サイトでご確認ください。</p>
+          </article>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">大田(テジョン)から</span><h3>お車</h3></header>
+            <ol>
+              <li>京釜高速道路をソウル方面へ進み、<strong>清州IC</strong>で降ります。</li>
+              <li>清州市内(佳景洞)方面へ進み、<strong>清州市外バスターミナル</strong>の標識に従ってお越しください。</li>
+              <li><strong>市外バスターミナル 乗り換え駐車場</strong>に駐車します。<span class="muted">(24時間・1時間無料)</span></li>
+              <li>駐車場からターミナル隣の<strong>ターミナルタワー4階</strong>まで歩いてお越しください。</li>
+            </ol>
+            <p class="route__tip">カーナビに<strong>‘청주시외버스터미널 환승주차장’</strong>(清州市外バスターミナル 乗り換え駐車場)と入力すると便利です。</p>
+          </article>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">清州市内から</span><h3>市内バス</h3></header>
+            <ol>
+              <li><strong>‘시외버스터미널’</strong>(市外バスターミナル)停留所を通る市内バスに乗ります。
+                <ul class="bus-list" aria-label="市外バスターミナル停留所を経由する路線">
+                  <li>101</li><li>105</li><li>109</li><li>311</li><li>513</li><li>710</li><li>747</li><li>823</li><li>833</li><li>20-2</li>
+                </ul>
+              </li>
+              <li>停留所で降りたら、<strong>KB国民銀行・ダンキンドーナツ</strong>が見えるターミナルタワーを探してください。</li>
+              <li>エレベーターで<strong>4階</strong>までお上がりください。</li>
+            </ol>
+            <p class="route__tip">KTX五松(オソン)駅からは<strong>747番(急行)</strong>が市外バスターミナルを経由します。路線は変更される場合がありますので、カカオマップ・NAVER地図で‘바른몸한의원’(バルンモム韓医院)と入力して経路検索をお試しください。</p>
+          </article>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">清州市内・五松・世宗から</span><h3>お車・タクシー</h3></header>
+            <ol>
+              <li>カーナビに<strong>‘청주시외버스터미널 환승주차장’</strong>(清州市外バスターミナル 乗り換え駐車場)または<strong>‘풍산로 18’</strong>(豊山路18)と入力します。</li>
+              <li>タクシーでは<strong>‘시외버스터미널 옆 터미널타워’</strong>(市外バスターミナル横のターミナルタワー)とお伝えください。</li>
+              <li>KTX五松(オソン)駅からは、タクシーまたは<strong>747番急行バス</strong>でお越しいただけます。</li>
+            </ol>
+            <p class="route__tip">駐車は乗り換え駐車場をご利用ください。(1時間無料、以降10分ごとに150ウォン)</p>
+          </article>
+        </div>
+
+        <div class="parking" data-reveal>
+          <div class="parking__icon" aria-hidden="true">P</div>
+          <div>
+            <h3>駐車場のご案内</h3>
+            <p><strong>清州市外バスターミナル 乗り換え駐車場</strong>をご利用いただけます。<strong>24時間・年中無休</strong>で営業しています。</p>
+            <p>駐車料金は<strong>10分ごとに150ウォン</strong>で、<strong>1時間は無料</strong>でご利用いただけます。</p>
+            <p class="muted">ご不明な点は 043-238-3328 (+82-43-238-3328) までお問い合わせください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><span class="logo__mark">正</span> バルンモム韓医院</p>
+        <p class="footer__meta">代表 ソン・ギュジン · 事業者登録番号 000-00-00000</p>
+        <p class="footer__meta">忠清北道 清州市 興徳区 豊山路18 ターミナルタワー4階 · <a href="tel:0432383328">043-238-3328</a></p>
+        <p class="footer__meta">自動車保険 診療機関 · 労災保険 指定医療機関 · 煎じ薬 国民健康保険モデル事業 参加</p>
+      </div>
+      <div class="footer__hours">
+        <p>平日 09:00 – 18:30 <span>(昼休み 12:30 – 14:00)</span></p>
+        <p>土曜日 09:00 – 13:00</p>
+        <p>日曜日・クリスマス・元日 休診</p>
+      </div>
+    </div>
+    <nav class="wrap footer__nav" aria-label="サイトメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html">当院について</a></li>
+        <li><a href="treatments.html">診療科目</a></li>
+        <li><a href="method.html">治療の流れ</a></li>
+        <li><a href="insurance.html">保険診療</a></li>
+        <li><a href="doctor.html">院長紹介</a></li>
+        <li><a href="space.html">院内紹介</a></li>
+        <li><a href="visit.html" aria-current="page">診療時間・アクセス</a></li>
+        <li><a href="notice.html">お知らせ</a></li>
+        <li><a href="reserve.html">オンライン予約</a></li>
+      </ul>
+    </nav>
+    <div class="wrap footer__bottom">
+      <span><a href="notice.html">お知らせ</a> · <a href="privacy.html">個人情報処理方針</a></span>
+      <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href="tel:0432383328">電話</a>
+    <a href="visit.html">アクセス</a>
+    <a href="reserve.html" class="mbar__main">オンライン予約</a>
+  </div>
+
+  <script src="../js/i18n.js"></script>
+
+  <script src="../js/page.js"></script>
+  <script src="../js/visit.js"></script>
+</body>
+</html>

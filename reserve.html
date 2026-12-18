@@ -18,7 +18,11 @@
       <span class="logo__mark">正</span>
       <span class="logo__text">바른몸한의원</span>
     </a>
-    <a class="topbar__tel" href="tel:0432383328">043-238-3328</a>
+    <nav class="lang" aria-label="언어 선택 · Language">
+      <a href="reserve.html" lang="ko" hreflang="ko" aria-current="true" title="한국어">KO</a>
+      <a href="en/reserve.html" lang="en" hreflang="en" title="English">EN</a>
+      <a href="ja/reserve.html" lang="ja" hreflang="ja" title="日本語">JA</a>
+    </nav>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span>
     </button>
@@ -234,6 +238,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/config.js"></script>
   <script src="js/store.js"></script>
   <script src="js/reserve.js"></script>

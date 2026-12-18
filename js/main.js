@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const T = window.BM_T || ((s, v) => { if (v) for (const k in v) s = s.split("{" + k + "}").join(v[k]); return s; });
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -48,7 +49,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.setAttribute("role", "tab");
-      b.setAttribute("aria-label", `${i + 1}번 사진`);
+      b.setAttribute("aria-label", T("{n}번 사진", { n: i + 1 }));
       b.setAttribute("aria-selected", i === 0 ? "true" : "false");
       b.addEventListener("click", () => go(i));
       dotsWrap.appendChild(b);
@@ -130,7 +131,7 @@
   const menu = $("#mobile-menu");
   function setMenu(open) {
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    burger.setAttribute("aria-label", T(open ? "메뉴 닫기" : "메뉴 열기"));
     topbar.classList.toggle("menu-open", open);
     document.body.classList.toggle("is-locked", open);
     if (open) {
@@ -292,12 +293,12 @@
     tr.classList.toggle("is-today", hit && !holiday);
   });
   let msg;
-  if (holiday || dayIdx === 0) msg = "오늘은 휴무입니다.";
-  else if (dayIdx === 6) msg = mins < 9 * 60 ? "오늘은 09:00에 진료를 시작합니다." : mins < 12 * 60 + 30 ? "지금 진료 중입니다 · 접수마감 12:30" : "오늘 진료가 종료되었습니다.";
-  else if (mins < 9 * 60) msg = "오늘은 09:00에 진료를 시작합니다.";
-  else if (mins >= 12 * 60 + 30 && mins < 14 * 60) msg = "지금은 점심시간입니다 · 14:00 진료 재개";
-  else if (mins < 18 * 60) msg = "지금 진료 중입니다 · 접수마감 18:00";
-  else msg = "오늘 진료가 종료되었습니다.";
+  if (holiday || dayIdx === 0) msg = T("오늘은 휴무입니다.");
+  else if (dayIdx === 6) msg = mins < 9 * 60 ? T("오늘은 09:00에 진료를 시작합니다.") : mins < 12 * 60 + 30 ? T("지금 진료 중입니다 · 접수마감 12:30") : T("오늘 진료가 종료되었습니다.");
+  else if (mins < 9 * 60) msg = T("오늘은 09:00에 진료를 시작합니다.");
+  else if (mins >= 12 * 60 + 30 && mins < 14 * 60) msg = T("지금은 점심시간입니다 · 14:00 진료 재개");
+  else if (mins < 18 * 60) msg = T("지금 진료 중입니다 · 접수마감 18:00");
+  else msg = T("오늘 진료가 종료되었습니다.");
   status.textContent = msg;
 
   /* ---------- 9. 최근 공지 ---------- */

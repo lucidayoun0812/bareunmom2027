@@ -1,6 +1,7 @@
 // 서브페이지 공통: 스크롤 등장 · 모바일 메뉴 · 문구 섹션
 (() => {
   "use strict";
+  const T = window.BM_T || ((s, v) => { if (v) for (const k in v) s = s.split("{" + k + "}").join(v[k]); return s; });
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -25,7 +26,7 @@
   if (burger && menu) {
     const setMenu = (open) => {
       burger.setAttribute("aria-expanded", String(open));
-      burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+      burger.setAttribute("aria-label", T(open ? "메뉴 닫기" : "메뉴 열기"));
       topbar.classList.toggle("menu-open", open);
       document.body.classList.toggle("is-locked", open);
       if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add("is-open")); }
