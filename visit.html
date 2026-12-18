@@ -90,6 +90,7 @@
           <dl class="addr" data-reveal style="--d:.2s">
             <div><dt>주소</dt><dd>충북 청주시 흥덕구 풍산로 18, 4층 <span class="muted">(터미널타워)</span></dd></div>
             <div><dt>위치</dt><dd>청주 시외버스터미널 바로 옆, 국민은행 · 던킨도너츠 건물</dd></div>
+            <div><dt>주차</dt><dd>시외버스터미널 환승주차장 <span class="muted">(24시간 · 연중무휴)</span></dd></div>
             <div><dt>전화</dt><dd><a href="tel:0432383328">043-238-3328</a></dd></div>
           </dl>
           <div class="map-links" data-reveal style="--d:.3s">
@@ -100,27 +101,157 @@
       </div>
     </section>
 
-    <section class="section section--deep">
+    <!-- 약도 -->
+    <section class="section section--deep" id="map-guide">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Map</p>
+        <h2 class="title" data-reveal style="--d:.15s">한눈에 보는 약도</h2>
+        <span class="line" data-reveal="line" style="--d:.35s"></span>
+        <p class="text measure" data-reveal style="--d:.4s">청주 시외버스터미널 바로 옆 <strong>터미널타워</strong> 건물입니다. KB국민은행 · 던킨도너츠 간판이 보이는 건물 <strong>4층</strong>으로 올라오세요.</p>
+
+        <div class="guide-maps">
+          <figure class="guide-map" data-reveal="rise">
+            <p class="guide-map__hint">← 옆으로 밀어서 보세요 →</p>
+            <div class="guide-map__scroll">
+            <svg viewBox="0 0 720 440" role="img" aria-labelledby="map-t map-d">
+              <title id="map-t">바른몸한의원 주변 약도</title>
+              <desc id="map-d">청주IC와 경부고속도로 방향에서 오면 가경동 청주 시외버스터미널에 닿고, 터미널 바로 옆 터미널타워 4층이 바른몸한의원입니다. 자가용은 시외버스터미널 환승주차장에 주차합니다.</desc>
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3F6B61"/></marker>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#C9C2B4" stroke-width="2"/></pattern>
+              </defs>
+              <rect width="720" height="440" fill="#F5F2EC"/>
+              <!-- 큰길 -->
+              <rect x="0" y="300" width="720" height="44" fill="#E3DDD1"/>
+              <line x1="0" y1="322" x2="720" y2="322" stroke="#F5F2EC" stroke-width="2" stroke-dasharray="14 10"/>
+              <text x="360" y="372" text-anchor="middle" class="m-road">큰길 (터미널 앞 도로)</text>
+              <!-- 진입 방향 -->
+              <line x1="18" y1="312" x2="110" y2="312" stroke="#3F6B61" stroke-width="2.5" marker-start="url(#arr)"/>
+              <text x="18" y="370" class="m-dir">청주IC · 경부고속도로</text>
+              <text x="18" y="390" class="m-dir-sub">대전 · 서울 방면</text>
+              <line x1="610" y1="312" x2="702" y2="312" stroke="#3F6B61" stroke-width="2.5" marker-end="url(#arr)"/>
+              <text x="702" y="370" text-anchor="end" class="m-dir">청주 시내</text>
+              <text x="702" y="390" text-anchor="end" class="m-dir-sub">상당구 · 청원구 방면</text>
+              <line x1="70" y1="40" x2="70" y2="110" stroke="#3F6B61" stroke-width="2.5" marker-start="url(#arr)"/>
+              <text x="86" y="58" class="m-dir">오송역 · 세종 방면</text>
+              <!-- 환승주차장 -->
+              <rect x="150" y="120" width="150" height="150" fill="url(#hatch)" stroke="#7E858A" stroke-width="1.5"/>
+              <circle cx="225" cy="172" r="20" fill="#1F2326"/>
+              <text x="225" y="180" text-anchor="middle" class="m-p">P</text>
+              <text x="225" y="222" text-anchor="middle" class="m-name">환승주차장</text>
+              <text x="225" y="244" text-anchor="middle" class="m-sub">24시간 · 연중무휴</text>
+              <!-- 시외버스터미널 -->
+              <rect x="318" y="110" width="170" height="160" fill="#ECE7DE" stroke="#4C5358" stroke-width="1.5"/>
+              <text x="403" y="182" text-anchor="middle" class="m-name">청주</text>
+              <text x="403" y="206" text-anchor="middle" class="m-name">시외버스터미널</text>
+              <text x="403" y="232" text-anchor="middle" class="m-sub">가경동</text>
+              <!-- 터미널타워 -->
+              <rect x="506" y="90" width="120" height="180" fill="#3F6B61"/>
+              <text x="566" y="132" text-anchor="middle" class="m-tower">터미널타워</text>
+              <rect x="522" y="148" width="88" height="30" rx="2" fill="#F5F2EC"/>
+              <text x="566" y="168" text-anchor="middle" class="m-hl">4F 바른몸</text>
+              <text x="566" y="208" text-anchor="middle" class="m-tsub">KB국민은행</text>
+              <text x="566" y="230" text-anchor="middle" class="m-tsub">던킨도너츠</text>
+              <!-- 도보 -->
+              <path d="M300 286 C 360 292, 470 292, 540 280" fill="none" stroke="#1F2326" stroke-width="1.5" stroke-dasharray="3 5" marker-end="url(#arr)"/>
+              <text x="360" y="426" text-anchor="middle" class="m-sub">※ 이해를 돕기 위한 개략도로, 실제 방향 · 거리와 다를 수 있습니다.</text>
+              <!-- 목적지 핀 -->
+              <g transform="translate(566 70)">
+                <path d="M0 14 C -14 -2, -14 -22, 0 -22 C 14 -22, 14 -2, 0 14z" fill="#1F2326"/>
+                <circle cy="-10" r="5" fill="#9CC3B5"/>
+              </g>
+            </svg>
+            </div>
+            <figcaption>주변 개략도</figcaption>
+          </figure>
+
+          <figure class="guide-map guide-map--bldg" data-reveal="rise" style="--d:.15s">
+            <svg viewBox="0 0 320 480" role="img" aria-labelledby="bl-t bl-d">
+              <title id="bl-t">터미널타워 층별 안내</title>
+              <desc id="bl-d">4층 바른몸한의원, 2층 KB국민은행, 1층 던킨도너츠. 엘리베이터로 4층까지 올라옵니다.</desc>
+              <rect width="320" height="480" fill="#F5F2EC"/>
+              <path d="M60 60 H260 V420 H60z" fill="#ECE7DE" stroke="#4C5358" stroke-width="1.5"/>
+              <g class="fl">
+                <line x1="60" y1="132" x2="260" y2="132"/><line x1="60" y1="204" x2="260" y2="204"/>
+                <line x1="60" y1="276" x2="260" y2="276"/><line x1="60" y1="348" x2="260" y2="348"/>
+              </g>
+              <rect x="61" y="133" width="198" height="70" fill="#3F6B61"/>
+              <text x="80" y="104" class="b-no">5F~</text>
+              <text x="80" y="174" class="b-no b-no--on">4F</text><text x="124" y="174" class="b-name b-name--on">바른몸한의원</text>
+              <text x="80" y="246" class="b-no">3F</text>
+              <text x="80" y="318" class="b-no">2F</text><text x="124" y="318" class="b-name">KB국민은행</text>
+              <text x="80" y="390" class="b-no">1F</text><text x="124" y="390" class="b-name">던킨도너츠</text>
+              <!-- 엘리베이터 -->
+              <rect x="226" y="140" width="22" height="272" fill="none" stroke="#7E858A" stroke-dasharray="4 4"/>
+              <path d="M237 400 V156" stroke="#9CC3B5" stroke-width="2" marker-end="url(#arr2)"/>
+              <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9CC3B5"/></marker></defs>
+              <line x1="30" y1="420" x2="290" y2="420" stroke="#1F2326" stroke-width="2"/>
+              <text x="160" y="452" text-anchor="middle" class="b-cap">엘리베이터로 4층</text>
+            </svg>
+            <figcaption>터미널타워 층별 안내 <span class="todo-inline">던킨도너츠 층수 확인 필요</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 출발지별 안내 -->
+    <section class="section">
       <div class="wrap">
         <p class="eyebrow" data-reveal>Directions</p>
-        <h2 class="title" data-reveal style="--d:.15s">교통 안내</h2>
+        <h2 class="title" data-reveal style="--d:.15s">출발지별 오시는 방법</h2>
         <span class="line" data-reveal="line" style="--d:.35s"></span>
-        <div class="ways">
-          <article data-reveal="card">
-            <span class="ways__no">01</span>
-            <h3>시외버스</h3>
-            <p>청주 시외버스터미널에서 내리시면 바로 옆 터미널타워입니다. 세종 · 오창 · 충북 각지에서 오시기 편합니다.</p>
+
+        <div class="routes">
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">대전에서</span><h3>시외버스</h3></header>
+            <ol>
+              <li><strong>대전복합터미널</strong>에서 청주행 시외버스를 탑니다. <span class="muted">(약 40~50분, 하루 여러 차례 운행)</span></li>
+              <li><strong>청주 시외버스터미널</strong>에서 내립니다.</li>
+              <li>터미널을 나와 바로 옆 <strong>터미널타워</strong>(국민은행 · 던킨도너츠 건물)로 걸어옵니다.</li>
+              <li>엘리베이터를 타고 <strong>4층</strong>으로 올라오세요.</li>
+            </ol>
+            <p class="route__tip">버스에서 내려 걸어서 바로 닿는 거리예요. 시간표는 터미널 예매 사이트에서 확인하세요.</p>
           </article>
-          <article data-reveal="card">
-            <span class="ways__no">02</span>
-            <h3>시내버스</h3>
-            <p class="todo-inline">가까운 정류장과 노선 정보를 확인 중입니다.</p>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">대전에서</span><h3>자가용</h3></header>
+            <ol>
+              <li>경부고속도로 서울 방향으로 올라와 <strong>청주IC</strong>로 나옵니다.</li>
+              <li>청주 시내(가경동) 방향으로 와 <strong>청주 시외버스터미널</strong> 표지판을 따라옵니다.</li>
+              <li><strong>시외버스터미널 환승주차장</strong>에 주차합니다.</li>
+              <li>주차장에서 터미널 옆 <strong>터미널타워 4층</strong>으로 걸어오세요.</li>
+            </ol>
+            <p class="route__tip">내비게이션에 <strong>‘청주시외버스터미널 환승주차장’</strong>을 입력하면 편합니다.</p>
           </article>
-          <article data-reveal="card">
-            <span class="ways__no">03</span>
-            <h3>자가용 · 주차</h3>
-            <p class="todo-inline">건물 주차 가능 여부와 주차 지원 시간을 확인 중입니다.</p>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">청주 시내에서</span><h3>시내버스</h3></header>
+            <ol>
+              <li><strong>‘시외버스터미널’</strong> 정류장으로 가는 시내버스를 탑니다.</li>
+              <li>정류장에서 내려 <strong>국민은행 · 던킨도너츠</strong>가 보이는 터미널타워를 찾으세요.</li>
+              <li>엘리베이터를 타고 <strong>4층</strong>으로 올라오세요.</li>
+            </ol>
+            <p class="route__tip"><span class="todo-inline">추천 노선 번호 확인 필요</span> 카카오맵 · 네이버 지도에서 ‘바른몸한의원’으로 길찾기를 하면 가장 빠른 노선이 나옵니다.</p>
           </article>
+
+          <article class="route" data-reveal="card">
+            <header><span class="route__from">청주 시내 · 오송 · 세종에서</span><h3>자가용 · 택시</h3></header>
+            <ol>
+              <li>내비게이션에 <strong>‘청주시외버스터미널 환승주차장’</strong> 또는 <strong>‘풍산로 18’</strong>을 입력합니다.</li>
+              <li>택시는 <strong>‘시외버스터미널 옆 터미널타워’</strong>라고 말씀하시면 됩니다.</li>
+              <li>KTX 오송역에서 오시는 분은 택시로 오시면 가장 편합니다.</li>
+            </ol>
+            <p class="route__tip">주차는 환승주차장을 이용해 주세요.</p>
+          </article>
+        </div>
+
+        <div class="parking" data-reveal>
+          <div class="parking__icon" aria-hidden="true">P</div>
+          <div>
+            <h3>주차 안내</h3>
+            <p><strong>청주 시외버스터미널 환승주차장</strong>에 주차하실 수 있습니다. <strong>24시간 · 연중무휴</strong>로 운영합니다.</p>
+            <p class="muted"><span class="todo-inline">주차 요금 · 할인 여부 확인 필요</span> 궁금하시면 043-238-3328로 문의해 주세요.</p>
+          </div>
         </div>
       </div>
     </section>

@@ -97,3 +97,58 @@
 .ways h3 { font-family: var(--f-display); font-size: 21px; font-weight: 400; margin: 12px 0 10px; }
 .ways p { color: var(--ink-soft); font-size: 15px; }
 .todo-inline { background: #FFF3C4; padding: 2px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* 약도 */
+.guide-maps { margin-top: 48px; display: grid; gap: 24px; }
+@media (min-width: 1000px) { .guide-maps { grid-template-columns: 2.25fr 1fr; align-items: start; } }
+.guide-maps > * { min-width: 0; }
+.guide-map { background: var(--paper); border: 1px solid rgba(31,35,38,.1); padding: 12px; }
+.guide-map svg { display: block; width: 100%; height: auto; }
+.guide-map figcaption { padding: 12px 6px 4px; font-size: 13px; color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.guide-map--bldg svg { max-width: 320px; margin: 0 auto; }
+.guide-map text { font-family: "Noto Serif KR", serif; }
+.m-road { font-size: 14px; fill: #7E858A; }
+.m-dir { font-size: 15px; fill: #3F6B61; font-weight: 600; }
+.m-dir-sub { font-size: 12px; fill: #7E858A; }
+.m-p { font-family: "Cormorant Garamond", serif !important; font-size: 24px; fill: #F5F2EC; font-weight: 500; }
+.m-name { font-size: 17px; fill: #1F2326; font-weight: 500; }
+.m-sub { font-size: 13px; fill: #4C5358; }
+.m-tower { font-size: 15px; fill: #F2EFE8; font-weight: 500; }
+.m-hl { font-size: 14px; fill: #3F6B61; font-weight: 600; }
+.m-tsub { font-size: 13px; fill: #CFE2DA; }
+.fl line { stroke: #C9C2B4; stroke-width: 1; }
+.b-no { font-family: "Cormorant Garamond", serif !important; font-size: 20px; fill: #7E858A; }
+.b-no--on { fill: #F2EFE8; }
+.b-name { font-size: 16px; fill: #1F2326; }
+.b-name--on { fill: #F2EFE8; font-weight: 600; }
+.b-cap { font-size: 14px; fill: #4C5358; }
+
+/* 출발지별 안내 */
+.routes { margin-top: 48px; display: grid; gap: 24px; }
+@media (min-width: 900px) { .routes { grid-template-columns: repeat(2, 1fr); } }
+.route { background: var(--paper-deep); padding: 32px 28px; display: flex; flex-direction: column; }
+.route header { margin-bottom: 20px; }
+.route__from { font-size: 13px; color: var(--celadon-ink); letter-spacing: .04em; }
+.route h3 { font-family: var(--f-display); font-size: 24px; font-weight: 400; margin-top: 4px; }
+.route ol { counter-reset: s; display: grid; gap: 14px; }
+.route li { counter-increment: s; position: relative; padding-left: 36px; font-size: 15px; color: var(--ink-soft); }
+.route li strong { color: var(--ink); font-weight: 500; }
+.route li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--celadon-ink); color: var(--paper); font-size: 12px; display: grid; place-items: center; font-family: var(--f-latin); }
+.route__tip { margin-top: auto; padding-top: 20px; font-size: 14px; color: var(--ink-faint); border-top: 1px solid rgba(31,35,38,.1); }
+.route ol { margin-bottom: 24px; }
+
+/* 주차 */
+.parking { margin-top: 32px; display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: start; padding: 28px; background: var(--night); color: var(--cream); }
+.parking__icon { width: 56px; height: 56px; border-radius: 50%; background: var(--celadon); color: var(--night); display: grid; place-items: center; font-family: var(--f-latin); font-size: 30px; font-weight: 500; }
+.parking h3 { font-family: var(--f-display); font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+.parking p { font-size: 15px; color: rgba(242,239,232,.86); }
+.parking p + p { margin-top: 6px; }
+.parking .muted { color: rgba(242,239,232,.6); }
+.parking .todo-inline { color: var(--ink); }
+/* 작은 화면: 약도 글자가 읽히도록 크기를 유지하고 옆으로 밀어 보기 */
+.guide-map__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.guide-map__hint { display: none; font-size: 12px; color: var(--ink-faint); padding: 0 6px 8px; }
+@media (max-width: 699px) {
+  .guide-map__scroll svg { width: 620px; max-width: none; }
+  .guide-map__hint { display: block; }
+}
