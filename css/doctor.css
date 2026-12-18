@@ -1,0 +1,48 @@
+/* ============ 원장 소개 ============ */
+.page-sub .topbar { color: var(--ink); }
+
+/* 인사 */
+.dr-hero { padding: 128px 0 112px; }
+.dr-hero__grid { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 900px) { .dr-hero__grid { grid-template-columns: 5fr 6fr; gap: 96px; } .dr-hero { padding: 152px 0 128px; } }
+.dr-hero__photo { aspect-ratio: 4 / 5; width: 100%; max-width: 480px; }
+.dr-hero__role { margin-top: 10px; font-size: 15px; color: var(--ink-faint); letter-spacing: .04em; }
+.dr-hero__copy .text { margin-top: 20px; }
+.dr-badges { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px; }
+.dr-badges li { padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(63,107,97,.35); color: var(--celadon-ink); font-size: 14px; }
+
+/* 진료 철학 */
+.principles { margin-top: 48px; display: grid; gap: 16px; }
+@media (min-width: 900px) { .principles { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.principles li {
+  position: relative; overflow: hidden; padding: 44px 32px 40px; background: var(--paper);
+  border: 1px solid rgba(31,35,38,.08); transition: border-color .5s var(--ease);
+}
+.principles li:hover { border-color: rgba(63,107,97,.35); }
+.principles__han {
+  position: absolute; right: -6px; top: -18px; font-family: var(--f-display); font-size: 140px; line-height: 1;
+  color: var(--celadon-ink); opacity: .06; pointer-events: none;
+}
+.principles__no { font-family: var(--f-latin); font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--celadon-ink); }
+.principles h3 { font-family: var(--f-display); font-weight: 400; font-size: 24px; margin: 12px 0 14px; }
+.principles li > p:last-child { font-size: 15px; color: var(--ink-soft); }
+
+/* 약력 */
+.career-grid { display: grid; gap: 24px; }
+@media (min-width: 900px) { .career-grid { grid-template-columns: 4fr 8fr; gap: 72px; } }
+.cv { display: grid; gap: 44px; }
+.cv__group h3 { font-family: var(--f-display); font-weight: 400; font-size: 20px; color: var(--celadon-ink); padding-bottom: 12px; border-bottom: 1px solid rgba(63,107,97,.35); }
+.cv__group li { padding: 14px 0; border-bottom: 1px solid rgba(31,35,38,.1); font-size: 16px; }
+.cv__todo { color: var(--ink-faint); font-style: italic; }
+
+/* 진료 분야 */
+.expert { margin-top: 48px; display: grid; border-top: 1px solid rgba(31,35,38,.12); }
+@media (min-width: 900px) { .expert { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
+.expert__item { display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; padding: 28px 0; border-bottom: 1px solid rgba(31,35,38,.12); transition: background-color .5s var(--ease); }
+.expert__item:hover { background: rgba(63,107,97,.04); }
+.expert__no { grid-row: span 2; font-family: var(--f-latin); font-size: 18px; color: var(--celadon-ink); }
+.expert__item h3 { font-family: var(--f-display); font-weight: 400; font-size: 21px; }
+.expert__item p { font-size: 14px; color: var(--ink-faint); margin-top: 4px; }
+
+/* 약속 문구 */
+.poem .eyebrow { position: relative; margin-bottom: 36px; }

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>예약 관리 | 바른몸한의원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="adm-body">
+
+  <!-- 입장 화면 -->
+  <section class="gate" id="gate">
+    <div class="gate__box">
+      <p class="logo"><span class="logo__mark">正</span><span class="logo__text">바른몸한의원</span></p>
+      <h1>예약 관리</h1>
+      <p class="gate__note">시안 단계라 비밀번호 없이 들어갑니다.<br />실제 운영 시에는 서버 로그인으로 원장 · 데스크 계정만 들어올 수 있게 막습니다.</p>
+      <button type="button" class="btn btn--fill" id="gate-enter">시안 관리자 화면 보기</button>
+      <a class="gate__back" href="index.html">홈페이지로 돌아가기</a>
+    </div>
+  </section>
+
+  <div class="adm" id="adm" hidden>
+    <header class="adm__top">
+      <a class="logo" href="index.html"><span class="logo__mark">正</span><span class="logo__text">바른몸한의원</span></a>
+      <span class="adm__badge">관리자 · 시안</span>
+      <nav class="adm__tabs" role="tablist" aria-label="관리 메뉴">
+        <button type="button" role="tab" aria-selected="true" data-tab="res">예약</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="closed">휴진일</button>
+      </nav>
+      <a class="adm__site" href="reserve.html" target="_blank" rel="noopener">예약 페이지 열기 ↗</a>
+    </header>
+
+    <main class="adm__main">
+      <p class="adm__demo">이 화면의 예약은 <strong>이 브라우저에 저장된 시안 데이터</strong>입니다. 다른 기기에서 접수한 예약은 보이지 않으며, 실제 운영 시 서버 DB와 연결됩니다.</p>
+
+      <!-- ============ 예약 ============ -->
+      <section id="tab-res" role="tabpanel">
+        <div class="stats" id="stats"></div>
+
+        <div class="toolbar">
+          <div class="chips" id="status-filter" role="group" aria-label="상태"></div>
+          <div class="toolbar__right">
+            <label class="sel">
+              <span class="sr-only">기간</span>
+              <select id="period">
+                <option value="upcoming">오늘 이후</option>
+                <option value="today">오늘</option>
+                <option value="tomorrow">내일</option>
+                <option value="week">이번 주 (7일)</option>
+                <option value="past">지난 예약</option>
+                <option value="all">전체</option>
+              </select>
+            </label>
+            <label class="search">
+              <span class="sr-only">이름 또는 전화번호 검색</span>
+              <input type="search" id="q" placeholder="이름 · 전화번호 검색" />
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn--sm btn--fill" id="add-phone">+ 전화 예약 추가</button>
+          <button type="button" class="btn btn--sm" id="export">CSV 내보내기</button>
+          <span class="actions__spacer"></span>
+          <button type="button" class="link-btn" id="seed">샘플 예약 넣기</button>
+          <button type="button" class="link-btn link-btn--danger" id="clear">시안 데이터 모두 지우기</button>
+        </div>
+
+        <div id="res-list" class="res-list" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ 휴진일 ============ -->
+      <section id="tab-closed" role="tabpanel" hidden>
+        <div class="closed">
+          <div class="closed__form">
+            <h2>임시 휴진일 추가</h2>
+            <p class="muted">추가한 날은 예약 페이지 달력에서 바로 선택할 수 없게 됩니다. 일요일 · 12/25 · 1/1은 이미 휴무로 설정되어 있습니다.</p>
+            <form id="closed-form">
+              <label class="fld"><span>날짜</span><input type="date" id="closed-date" required /></label>
+              <label class="fld"><span>사유</span><input type="text" id="closed-reason" maxlength="40" placeholder="예: 설 연휴, 학회 참석" /></label>
+              <p class="warn" id="closed-warn" hidden></p>
+              <button type="submit" class="btn btn--fill btn--sm">휴진일 추가</button>
+            </form>
+          </div>
+          <div class="closed__list">
+            <h2>등록된 휴진일</h2>
+            <ul id="closed-list"></ul>
+            <p class="muted" id="closed-empty">등록된 임시 휴진일이 없습니다.</p>
+            <p class="muted small">휴진 공지는 공지사항(js/notices.js)에도 함께 올려 주세요.</p>
+          </div>
+        </div>
+        <div class="hours-box">
+          <h2>기본 진료시간 <small>(js/store.js에서 수정)</small></h2>
+          <p>평일 09:00 – 18:30 · 점심 12:30 – 14:00 · 접수마감 18:00 / 토 09:00 – 13:00 · 접수마감 12:30 / 일요일 휴무 · 예약 30분 단위</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 예약 변경 / 전화 예약 추가 -->
+  <dialog class="dlg" id="dlg">
+    <form method="dialog" class="dlg__form" id="dlg-form">
+      <h2 id="dlg-title">예약 변경</h2>
+      <div class="dlg__phone-only">
+        <label class="fld"><span>이름</span><input type="text" id="d-name" maxlength="40" /></label>
+        <label class="fld"><span>휴대폰</span><input type="tel" id="d-phone" maxlength="13" inputmode="numeric" placeholder="010-0000-0000" /></label>
+        <label class="fld"><span>방문</span>
+          <select id="d-visit"><option value="first">초진</option><option value="again">재진</option></select>
+        </label>
+      </div>
+      <label class="fld"><span>날짜</span><input type="date" id="d-date" required /></label>
+      <label class="fld"><span>시간</span><select id="d-time" required></select></label>
+      <label class="fld dlg__phone-only"><span>메모</span><input type="text" id="d-wish" maxlength="300" /></label>
+      <p class="warn" id="dlg-err" role="alert" hidden></p>
+      <p class="muted small dlg__change-only">변경 후 환자에게 바뀐 일시를 연락해 주세요. (실제 운영 시 변경 알림톡 자동 발송)</p>
+      <div class="dlg__btns">
+        <button type="button" class="btn btn--sm" id="dlg-cancel">닫기</button>
+        <button type="submit" class="btn btn--sm btn--fill" id="dlg-ok">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# 내부 기획 문서 (개인 연락처 · 경쟁사 분석 포함 → 공개 저장소에 올리지 않음)
+*PRD*.md
+# 로컬 개발 설정
+.claude/
+.vercel/
+node_modules/
+.env*
+.DS_Store
+Thumbs.db

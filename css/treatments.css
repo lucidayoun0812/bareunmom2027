@@ -1,0 +1,58 @@
+/* ============ 진료과목 ============ */
+.page-sub .topbar { color: var(--ink); }
+html { scroll-padding-top: 140px; }
+
+.tx-head { padding: 144px 0 48px; }
+
+/* 바로가기 */
+.tx-nav {
+  position: sticky; top: 72px; z-index: 30;
+  background: rgba(245,242,236,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(31,35,38,.08); border-bottom: 1px solid rgba(31,35,38,.08);
+}
+.tx-nav__scroll {
+  width: min(1180px, 100% - 48px); margin: 0 auto; display: flex; gap: 6px; padding: 12px 0;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.tx-nav__scroll::-webkit-scrollbar { display: none; }
+.tx-nav a {
+  flex: none; padding: 8px 16px; border-radius: 999px; font-size: 14px; color: var(--ink-soft);
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.tx-nav a:hover { background: var(--paper-deep); }
+.tx-nav a.is-current { background: var(--celadon-ink); color: var(--paper); }
+@media (max-width: 1099px) { html { scroll-padding-top: 132px; } }
+
+/* 분야 */
+.tx { padding: 104px 0; border-bottom: 1px solid rgba(31,35,38,.08); }
+.tx:nth-of-type(even) { background: rgba(236,231,222,.45); }
+.tx__grid { display: grid; gap: 40px; }
+@media (min-width: 960px) {
+  .tx__grid { grid-template-columns: 5fr 6fr; gap: 88px; align-items: start; }
+  .tx__head { position: sticky; top: 168px; }
+}
+.tx__no { font-family: var(--f-latin); font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--celadon-ink); margin-bottom: 16px; }
+.tx .title small { display: block; font-family: var(--f-body); font-size: 15px; letter-spacing: 0; color: var(--ink-faint); margin-top: 8px; }
+.tx__photo { margin-top: 36px; aspect-ratio: 4 / 3; }
+.tx__body { display: grid; gap: 40px; padding-top: 8px; }
+.tx__block h3 {
+  font-family: var(--f-display); font-weight: 400; font-size: 20px; color: var(--celadon-ink);
+  padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid rgba(63,107,97,.3);
+}
+.tx__p { color: var(--ink-soft); margin-bottom: 12px; }
+.tx__block .tags li { background: var(--paper); border: 1px solid rgba(31,35,38,.08); font-size: 14px; padding: 6px 16px; }
+.methods { display: grid; gap: 0; }
+.methods div { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid rgba(31,35,38,.08); }
+.methods div:first-child { padding-top: 0; }
+@media (min-width: 640px) { .methods div { grid-template-columns: 180px 1fr; gap: 20px; } }
+.methods dt { font-weight: 500; }
+.methods dd { color: var(--ink-soft); font-size: 15px; }
+.tx__notice { padding: 24px 26px; background: var(--paper); border-left: 2px solid var(--celadon-ink); }
+.tx__notice h3 { border: 0; padding: 0; margin-bottom: 8px; font-size: 18px; }
+.tx__notice p { color: var(--ink-soft); font-size: 15px; }
+.tx__cta { justify-self: start; }
+
+/* 어두운 분야 (공진단) */
+.tx--dark { background: var(--night) !important; color: var(--cream); border: 0; }
+.tx--dark .tx__no, .tx--dark .tx__block h3 { color: var(--celadon); }
+.tx--dark .tx__block h3 { border-color: rgba(156,195,181,.3); }
