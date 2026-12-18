@@ -155,7 +155,7 @@
 
     const wrap = $("#res-list");
     if (!list.length) {
-      wrap.replaceChildren(h("p", { class: "empty" }, all.length ? "조건에 맞는 예약이 없습니다." : "아직 예약이 없습니다. 예약 페이지에서 시험 예약을 하거나 ‘샘플 예약 넣기’를 눌러 보세요."));
+      wrap.replaceChildren(h("p", { class: "empty" }, all.length ? "조건에 맞는 예약이 없습니다." : (S.live ? "아직 예약이 없습니다. 홈페이지에서 예약 요청이 들어오면 여기에 표시됩니다." : "아직 예약이 없습니다. 예약 페이지에서 시험 예약을 하거나 ‘샘플 예약 넣기’를 눌러 보세요.")));
       return;
     }
     const days = new Map();
