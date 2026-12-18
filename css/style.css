@@ -444,7 +444,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .poem.is-in .poem__cta { opacity: 1; }
 
 /* ---------- Visit ---------- */
-.visit { display: grid; gap: 80px; }
+.visit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 80px; }
 @media (min-width: 900px) { .visit { grid-template-columns: 1fr 1.2fr; gap: 88px; } }
 .hours { width: 100%; border-collapse: collapse; }
 .hours th, .hours td { text-align: left; padding: 18px 0; border-bottom: 1px solid rgba(31,35,38,.12); vertical-align: top; }

@@ -250,7 +250,7 @@
     if (!state.date || !state.time) return showError("예약 날짜와 시간을 선택해 주세요.", (state.date ? slotsEl : monthsEl).closest(".field"));
     if (!nameEl.value.trim()) { nameEl.focus(); return showError("이름을 입력해 주세요.", nameEl.closest(".input")); }
     if (!/^01\d{8,9}$/.test(phone)) { phoneEl.focus(); return showError("휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)", phoneEl.closest(".input")); }
-    if (!consentEl.checked) return showError("개인정보 수집 · 이용에 동의해 주셔야 예약 요청을 보낼 수 있습니다.", consentEl.closest(".field"));
+    if (!consentEl.checked) { consentEl.focus(); return showError("개인정보 수집 · 이용에 동의해 주셔야 예약 요청을 보낼 수 있습니다.", consentEl.closest(".field")); }
 
     submitBtn.disabled = true;
     submitBtn.textContent = "보내는 중";

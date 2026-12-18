@@ -348,7 +348,10 @@
     if (!cDate.value) return;
     const res = await S.closed.add(cDate.value, $("#closed-reason").value.trim());
     if (!res.ok) return toast("휴진일을 저장하지 못했습니다.");
-    toast(`${fmtDay(cDate.value)}을 휴진일로 추가했습니다.`);
+    const n = S.reservations.all().filter((r) => r.date === cDate.value && S.ACTIVE.includes(r.status)).length;
+    toast(n
+      ? `${fmtDay(cDate.value)}을 휴진일로 추가했습니다. 이 날 예약 ${n}건은 환자분께 연락해 변경 · 취소해 주세요.`
+      : `${fmtDay(cDate.value)}을 휴진일로 추가했습니다.`);
     e.target.reset(); cWarn.hidden = true;
     renderClosed(); render();
   });

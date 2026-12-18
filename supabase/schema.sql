@@ -96,7 +96,7 @@ create policy "see own admin row" on public.admins
   for select to authenticated using (user_id = auth.uid());
 
 -- ---------- 진료 규칙 (js/store.js 와 같은 규칙) ----------
--- 평일 09:00~17:30 (12:30~13:30 점심 제외), 토 09:00~12:00, 일·12/25·1/1·휴진일 불가, 30분 단위
+-- 평일 09:00~17:30 (12:30~14:00 점심 제외), 토 09:00~12:00, 일·12/25·1/1·휴진일 불가, 30분 단위
 create or replace function public.is_valid_slot(p_date date, p_time text) returns boolean
 language plpgsql stable security definer set search_path = public as $$
 declare

@@ -102,11 +102,11 @@
             <h2>등록된 휴진일</h2>
             <ul id="closed-list"></ul>
             <p class="muted" id="closed-empty">등록된 임시 휴진일이 없습니다.</p>
-            <p class="muted small">휴진 공지는 공지사항(js/notices.js)에도 함께 올려 주세요.</p>
+            <p class="muted small">휴진 소식은 홈페이지 공지사항에도 함께 알려 주세요. (공지 수정이 필요하면 홈페이지 관리자에게 요청)</p>
           </div>
         </div>
         <div class="hours-box">
-          <h2>기본 진료시간 <small>(js/store.js에서 수정)</small></h2>
+          <h2>기본 진료시간 <small>(바꾸려면 홈페이지 관리자에게 요청)</small></h2>
           <p>평일 09:00 – 18:30 · 점심 12:30 – 14:00 · 접수마감 18:00 / 토 09:00 – 13:00 · 접수마감 12:30 / 일요일 휴무 · 예약 30분 단위</p>
         </div>
       </section>
@@ -128,7 +128,7 @@
       <label class="fld"><span>시간</span><select id="d-time" required></select></label>
       <label class="fld dlg__phone-only"><span>메모</span><input type="text" id="d-wish" maxlength="300" /></label>
       <p class="warn" id="dlg-err" role="alert" hidden></p>
-      <p class="muted small dlg__change-only">변경 후 환자에게 바뀐 일시를 연락해 주세요. (실제 운영 시 변경 알림톡 자동 발송)</p>
+      <p class="muted small dlg__change-only">변경 후 환자분께 바뀐 일시를 꼭 연락해 주세요. (자동 문자 발송은 아직 없습니다)</p>
       <div class="dlg__btns">
         <button type="button" class="btn btn--sm" id="dlg-cancel">닫기</button>
         <button type="submit" class="btn btn--sm btn--fill" id="dlg-ok">저장</button>
