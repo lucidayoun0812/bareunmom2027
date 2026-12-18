@@ -530,3 +530,7 @@ html[lang="ja"] body { word-break: normal; line-break: strict; }
 .footer__nav a:hover, .footer__nav a[aria-current="page"] { color: var(--celadon); }
 /* 인트로가 닫히는 동안에는 클릭을 가로채지 않음 */
 .intro.is-entering { pointer-events: none; }
+
+/* 한국어 페이지 왼쪽 메뉴: 한글에 맞는 글꼴 · 자간 */
+html[lang="ko"] .rail a { font-family: var(--f-body); font-size: 14px; letter-spacing: .14em; text-transform: none; }
+html[lang="ko"] .rail__cta { letter-spacing: .1em; }
