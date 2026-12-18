@@ -31,18 +31,18 @@
     return true;
   }
 
-  /* ========== 서버 대신 쓰는 임시 저장소 (시안용) ==========
-     실제 구현에서는 PRD Part 3의 slotAvailability / submitReservation 서버 액션으로 교체 */
+  /* ========== 예약 저장소 (js/store.js: Supabase 또는 시안 모드) ========== */
+  const wait = (ms) => (S.live ? Promise.resolve() : new Promise((r) => setTimeout(r, ms)));
   const api = {
     async slotAvailability(date) {
-      await new Promise((r) => setTimeout(r, 350));
-      return { ok: true, blocked: S.reservations.takenTimes(date) };
+      await wait(350);
+      return S.reservations.fetchTaken(date);
     },
     async submitReservation(data) {
-      await new Promise((r) => setTimeout(r, 900));
-      if (data.website) return { ok: true };
+      await wait(900);
+      if (data.website) return { ok: true };           // 스팸 로봇은 조용히 무시
       const { website, consent, ...rest } = data;
-      return S.reservations.add({ ...rest, consent_at: new Date().toISOString() });
+      return S.reservations.submit(rest);
     },
   };
 
@@ -271,6 +271,13 @@
       await loadSlots();
       return showError("방금 다른 분이 같은 시간을 예약했습니다. 다른 시간을 선택해 주세요.", slotsEl.closest(".field"));
     }
+    if (res.error === "tooMany") return showError("같은 번호로 이미 여러 건의 예약이 접수되어 있습니다. 추가 예약 · 변경은 전화(043-238-3328)로 부탁드립니다.", null, true);
+    if (res.error === "invalid") {
+      state.time = null;
+      updateSummary();
+      await loadSlots();
+      return showError("선택하신 시간은 예약할 수 없습니다. 다른 시간을 선택해 주세요.", slotsEl.closest(".field"));
+    }
     showError("예약 요청을 보내지 못했습니다. 잠시 후 다시 시도하시거나 전화로 예약해 주세요.", null, true);
   });
 
@@ -320,5 +327,8 @@
   if (preBtn) preBtn.click();
 
   $("#year").textContent = new Date().getFullYear();
+  if (S.live) { const n = $(".demo-note"); if (n) n.hidden = true; }
   renderCalendar();
+  // 휴진일을 불러온 뒤 달력을 다시 그림 (운영 모드)
+  S.closed.load().then(() => renderCalendar());
 })();

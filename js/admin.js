@@ -54,8 +54,55 @@
 
   /* ---------- 입장 ---------- */
   const gate = $("#gate"), adm = $("#adm");
-  const enter = () => { gate.hidden = true; adm.hidden = false; try { sessionStorage.setItem("bm-admin", "1"); } catch (e) {} render(); renderClosed(); };
+  async function loadAll() {
+    const [a, b] = await Promise.all([S.reservations.load(), S.closed.load()]);
+    if (!a.ok || !b.ok) toast("예약을 불러오지 못했습니다. 잠시 후 ‘새로고침’을 눌러 주세요.");
+  }
+  async function enter() {
+    gate.hidden = true; adm.hidden = false;
+    if (!S.live) { try { sessionStorage.setItem("bm-admin", "1"); } catch (e) {} }
+    await loadAll();
+    render(); renderClosed();
+  }
   $("#gate-enter").addEventListener("click", enter);
+
+  // 운영 모드(Supabase): 관리자 계정 로그인
+  if (S.live) {
+    $("#gate-demo").hidden = true;
+    $("#gate-login").hidden = false;
+    $("#adm-demo").hidden = true;
+    $("#seed").hidden = true;
+    $("#clear").hidden = true;
+    $("#reload").hidden = false;
+    $("#logout").hidden = false;
+    $("#adm-badge").textContent = "관리자";
+    $("#adm-badge").classList.add("is-live");
+  }
+  $("#gate-login").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const gErr = $("#g-err"), btn = $("#g-submit");
+    const email = $("#g-email").value.trim(), pw = $("#g-pw").value;
+    gErr.hidden = true;
+    if (!email || !pw) { gErr.textContent = "이메일과 비밀번호를 입력해 주세요."; gErr.hidden = false; return; }
+    btn.disabled = true; btn.textContent = "확인 중";
+    const res = await S.auth.signIn(email, pw);
+    btn.disabled = false; btn.textContent = "로그인";
+    if (!res.ok) {
+      gErr.textContent = res.error === "wrong" ? "이메일 또는 비밀번호가 맞지 않습니다."
+        : res.error === "notAdmin" ? "관리자로 등록되지 않은 계정입니다."
+        : "로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+      gErr.hidden = false;
+      return;
+    }
+    $("#g-pw").value = "";
+    enter();
+  });
+  $("#logout").addEventListener("click", async () => {
+    await S.auth.signOut();
+    adm.hidden = true; gate.hidden = false;
+    $("#g-pw").value = "";
+  });
+  $("#reload").addEventListener("click", async () => { await loadAll(); render(); renderClosed(); toast("최신 예약을 불러왔습니다."); });
 
   /* ---------- 탭 ---------- */
   $$(".adm__tabs [data-tab]").forEach((b) => b.addEventListener("click", () => {
@@ -152,8 +199,8 @@
     $("#period").value = period;
     render();
   }
-  function setStatus(r, status, msg) {
-    const res = S.reservations.update(r.id, { status });
+  async function setStatus(r, status, msg) {
+    const res = await S.reservations.update(r.id, { status });
     if (!res.ok) return toast(res.error === "slotTaken" ? "그 시간에는 이미 다른 예약이 있습니다." : "저장하지 못했습니다.");
     render();
     toast(msg || `${r.name}님 예약을 ‘${LABEL.status[status]}’으로 바꿨습니다.`);
@@ -163,9 +210,10 @@
     setStatus(r, "canceled");
   }
   function restore(r) { setStatus(r, "requested", "예약을 ‘확인 대기’로 되돌렸습니다."); }
-  function remove(r) {
+  async function remove(r) {
     if (!confirm(`${r.name}님 예약 기록을 완전히 삭제할까요? 되돌릴 수 없습니다.`)) return;
-    S.reservations.remove(r.id);
+    const res = await S.reservations.remove(r.id);
+    if (!res.ok) return toast("삭제하지 못했습니다.");
     render();
     toast("예약 기록을 삭제했습니다.");
   }
@@ -226,7 +274,7 @@
     e.target.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0, 3)}-${d.slice(3)}` : d.length < 11 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
   });
 
-  $("#dlg-form").addEventListener("submit", (e) => {
+  $("#dlg-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const err = (m) => { dErr.textContent = m; dErr.hidden = false; };
     const date = dDate.value, time = dTime.value;
@@ -234,13 +282,13 @@
     let res;
     if (editing) {
       if (date === editing.date && time === editing.time) return dlg.close();
-      res = S.reservations.update(editing.id, { date, time, status: "changed" });
+      res = await S.reservations.update(editing.id, { date, time, status: "changed" });
     } else {
       const name = $("#d-name").value.trim();
       const phone = $("#d-phone").value.replace(/\D/g, "");
       if (!name) return err("이름을 입력해 주세요.");
       if (!/^0\d{8,10}$/.test(phone)) return err("전화번호를 확인해 주세요.");
-      res = S.reservations.add({ name, phone, date, time, visit: $("#d-visit").value, wish: $("#d-wish").value.trim() || undefined, source: "phone", status: "confirmed" });
+      res = await S.reservations.add({ name, phone, date, time, visit: $("#d-visit").value, wish: $("#d-wish").value.trim() || undefined, source: "phone", status: "confirmed" });
     }
     if (!res.ok) return err(res.error === "slotTaken" ? "그 시간에는 이미 다른 예약이 있습니다." : "저장하지 못했습니다.");
     dlg.close();
@@ -262,7 +310,7 @@
   });
 
   /* ---------- 시안 데이터 ---------- */
-  $("#seed").addEventListener("click", () => {
+  $("#seed").addEventListener("click", async () => {
     const t = todayKey();
     const nextOpen = (from) => { let k = from; while (S.isClosed(k)) k = addDays(k, 1); return k; };
     const d1 = nextOpen(addDays(t, 1)), d2 = nextOpen(addDays(d1, 1)), d3 = nextOpen(addDays(d2, 1));
@@ -274,14 +322,15 @@
       { name: "정데모", phone: "01077778888", date: d3, time: "11:00", visit: "first", concern: "growth" },
     ];
     let n = 0;
-    samples.forEach((s) => { if (S.reservations.add(s).ok) n++; });
+    for (const s of samples) { if ((await S.reservations.add({ source: "web", ...s })).ok) n++; }
     render();
     toast(`샘플 예약 ${n}건을 넣었습니다.`);
   });
-  $("#clear").addEventListener("click", () => {
+  $("#clear").addEventListener("click", async () => {
+    if (S.live) return;
     if (!confirm("이 브라우저에 저장된 시안 예약과 휴진일을 모두 지울까요?")) return;
     S.reservations.save([]);
-    S.closed.all().forEach((c) => S.closed.remove(c.date));
+    for (const c of S.closed.all()) await S.closed.remove(c.date);
     render(); renderClosed();
     toast("시안 데이터를 모두 지웠습니다.");
   });
@@ -294,10 +343,11 @@
     cWarn.hidden = !n;
     cWarn.textContent = n ? `이 날에 예약 ${n}건이 있습니다. 휴진일로 정하면 해당 환자분들께 따로 연락해 변경 · 취소해 주세요.` : "";
   });
-  $("#closed-form").addEventListener("submit", (e) => {
+  $("#closed-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!cDate.value) return;
-    S.closed.add(cDate.value, $("#closed-reason").value.trim());
+    const res = await S.closed.add(cDate.value, $("#closed-reason").value.trim());
+    if (!res.ok) return toast("휴진일을 저장하지 못했습니다.");
     toast(`${fmtDay(cDate.value)}을 휴진일로 추가했습니다.`);
     e.target.reset(); cWarn.hidden = true;
     renderClosed(); render();
@@ -308,11 +358,20 @@
     $("#closed-list").replaceChildren(...list.map((c) =>
       h("li", {},
         h("span", {}, h("strong", {}, fmtDay(c.date)), c.date.slice(0, 4) !== todayKey().slice(0, 4) ? `${c.date.slice(0, 4)}년 · ` : "", c.reason),
-        h("button", { type: "button", class: "mini mini--danger", onclick: () => { S.closed.remove(c.date); renderClosed(); render(); toast("휴진일을 삭제했습니다."); } }, "삭제"))));
+        h("button", { type: "button", class: "mini mini--danger", onclick: async () => { const res = await S.closed.remove(c.date); if (!res.ok) return toast("삭제하지 못했습니다."); renderClosed(); render(); toast("휴진일을 삭제했습니다."); } }, "삭제"))));
   }
 
   // 이번 창에서 이미 들어왔으면 입장 화면 건너뛰기 (모든 준비가 끝난 뒤 실행)
-  let seen = false;
-  try { seen = sessionStorage.getItem("bm-admin") === "1"; } catch (e) {}
-  if (seen) enter();
+  if (S.live) {
+    S.auth.check().then((res) => { if (res.ok) enter(); });
+    // 1분마다 새 예약 확인 (대화상자가 열려 있지 않을 때)
+    setInterval(async () => {
+      if (adm.hidden || dlg.open || document.hidden) return;
+      await loadAll(); render(); renderClosed();
+    }, 60000);
+  } else {
+    let seen = false;
+    try { seen = sessionStorage.getItem("bm-admin") === "1"; } catch (e) {}
+    if (seen) enter();
+  }
 })();

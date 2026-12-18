@@ -117,3 +117,15 @@
   padding: 12px 20px; background: var(--ink); color: #fff; font-size: 14px; transition: opacity .3s, transform .3s; z-index: 100;
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* 운영 모드 로그인 */
+.gate__form { display: grid; gap: 14px; text-align: left; }
+.gate__form label { display: grid; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+.gate__form input { padding: 12px 14px; border: 1px solid rgba(31,35,38,.2); background: var(--paper); font: inherit; font-size: 16px; }
+.gate__form input:focus { outline: 1px solid var(--celadon-ink); border-color: var(--celadon-ink); }
+.gate__form .btn { width: 100%; justify-content: center; margin-top: 4px; }
+.gate__form .gate__note { margin: 6px 0 0; text-align: center; font-size: 13px; }
+.gate__err { font-size: 14px; color: #A3452F; background: rgba(163,69,47,.08); padding: 10px 12px; }
+.gate__err[hidden], .gate__form[hidden], #gate-demo[hidden] { display: none; }
+.adm__badge.is-live { background: rgba(63,107,97,.16); color: var(--celadon-ink); }
+.adm__out { font-size: 13px; color: var(--ink-faint); text-decoration: underline; text-underline-offset: 3px; }
