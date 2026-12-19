@@ -11,6 +11,10 @@ const root = path.join(__dirname, "..");
 const LANGS = { ko: "", en: "en/", ja: "ja/" };
 const LOCALE = { ko: "ko_KR", en: "en_US", ja: "ja_JP" };
 const SITE_NAME = { ko: "청주 바른몸한의원", en: "Bareunmom Korean Medicine Clinic", ja: "清州 バルンモム韓医院" };
+// 검색 엔진 소유 확인 태그 (한국어 홈 index.html 에만 들어감). 지우면 확인이 풀립니다.
+const VERIFY = [
+  '<meta name="google-site-verification" content="I2Pk9yymnFpv_5G3LKudBHoIjOopLyNaegRsbU-UE4w" />',
+];
 const START = "<!-- seo:start -->", END = "<!-- seo:end -->";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const url = (lang, file) => `${SITE}/${LANGS[lang]}${file === "index.html" ? "" : file}`;
@@ -67,6 +71,7 @@ for (const [lang, dir] of Object.entries(LANGS)) {
         `<meta name="twitter:card" content="summary_large_image" />`,
       ].join("\n  ");
       if (file === "index.html" || file === "visit.html") block += `\n  <script type="application/ld+json">${JSON.stringify(CLINIC(lang))}</script>`;
+      if (lang === "ko" && file === "index.html") block += VERIFY.map((t) => `\n  ${t}`).join("");
       if (lang === "ko" && file === "index.html") block += `\n  <link rel="alternate" type="application/rss+xml" title="바른몸한의원 원장 칼럼" href="${SITE}/rss.xml" />`;
     }
     // <meta name="description"> 다음 (없으면 <title> 다음)에 넣기
