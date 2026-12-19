@@ -12,8 +12,8 @@ const SITE_NAME = { ko: "청주 바른몸한의원", en: "Bareunmom Korean Medic
 const AUTHOR = { ko: "송규진 원장", en: "Dr. Song Gyujin", ja: "ソン・ギュジン院長" };
 const READ = { ko: (n) => `${n}분 읽기`, en: (n) => `${n} min read`, ja: (n) => `${n}分で読めます` };
 const CAT = {
-  en: { spine: "Neck · Back", joint: "Shoulder · Knee · Joints", sports: "Sports Injury · Rehab", accident: "Car Accident · Workplace Injury", herbal: "Herbal Medicine · Gongjindan", women: "Women · Fertility · Postpartum", kids: "Growth · Children", diet: "Weight care", life: "Everyday Health", etc: "Other" },
-  ja: { spine: "首・腰", joint: "肩・膝・関節", sports: "スポーツ外傷・リハビリ", accident: "交通事故・労災", herbal: "韓方薬・コンジンダン", women: "女性・不妊・産後", kids: "成長・小児", diet: "ダイエット", life: "生活と健康", etc: "その他" },
+  en: { spine: "Neck · Back", joint: "Shoulder · Knee · Joints", sports: "Sports Injury · Rehab", accident: "Car Accident · Workplace Injury", herbal: "Herbal Medicine · Gongjindan", women: "Women · Fertility · Postpartum", kids: "Growth · Children", diet: "Weight care", life: "Everyday Health", story: "Clinic Stories", etc: "Other" },
+  ja: { spine: "首・腰", joint: "肩・膝・関節", sports: "スポーツ外傷・リハビリ", accident: "交通事故・労災", herbal: "韓方薬・コンジンダン", women: "女性・不妊・産後", kids: "成長・小児", diet: "ダイエット", life: "生活と健康", story: "韓医院だより", etc: "その他" },
 };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

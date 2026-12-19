@@ -79,7 +79,7 @@
   // 칼럼 분류 (값은 저장용, 이름은 화면용)
   const CATS = {
     spine: "목 · 허리", joint: "어깨 · 무릎 · 관절", sports: "스포츠 손상 · 재활", accident: "교통사고 · 산재",
-    herbal: "한약 · 공진단", women: "여성 · 난임 · 산후", kids: "성장 · 소아", diet: "다이어트", life: "생활 건강", etc: "기타",
+    herbal: "한약 · 공진단", women: "여성 · 난임 · 산후", kids: "성장 · 소아", diet: "다이어트", life: "생활 건강", story: "한의원 이야기", etc: "기타",
   };
 
   window.BM_MD = { render, esc, readMinutes, CATS };
