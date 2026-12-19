@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctor's Column | Bareunmom Korean Medicine Clinic, Cheongju</title>
+  <meta name="description" content="Health columns by Dr. Song Gyujin of Bareunmom Korean Medicine Clinic in Cheongju." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Doctor's Column | Bareunmom Korean Medicine Clinic, Cheongju" />
+  <meta property="og:description" content="Health columns by Dr. Song Gyujin of Bareunmom Korean Medicine Clinic in Cheongju." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/columns.css" />
+</head>
+<body class="page-sub">
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="logo" href="index.html" aria-label="Bareunmom Korean Medicine Clinic home">
+      <span class="logo__mark">正</span>
+      <span class="logo__text">Bareunmom</span>
+    </a>
+    <nav class="lang" aria-label="Language · 언어 선택">
+      <a href="../columns.html" lang="ko" hreflang="ko" title="한국어">KO</a>
+      <a href="columns.html" lang="en" hreflang="en" aria-current="true" title="English">EN</a>
+      <a href="../ja/columns.html" lang="ja" hreflang="ja" title="日本語">JA</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="rail is-ready" id="rail" aria-label="Main menu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Method</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Director</a></li>
+      <li><a href="space.html">Space</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="columns.html" class="is-current" aria-current="page">Column</a></li>
+      <li><a href="visit.html">Visit</a></li>
+      <li><a href="notice.html">Notice</a></li>
+    </ul>
+    <a class="rail__cta" href="reserve.html">Reserve</a>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About the Clinic</a></li>
+      <li><a href="treatments.html">Treatments</a></li>
+      <li><a href="method.html">Treatment Process</a></li>
+      <li><a href="insurance.html">Insurance</a></li>
+      <li><a href="doctor.html">Our Director</a></li>
+      <li><a href="space.html">Our Space</a></li>
+      <li><a href="reviews.html">Patient Reviews</a></li>
+      <li><a href="columns.html" aria-current="page">Doctor's Column</a></li>
+      <li><a href="visit.html">Hours &amp; Directions</a></li>
+      <li><a href="notice.html">Notices</a></li>
+      <li><a href="reserve.html">Book Online</a></li>
+    </ul>
+    <a class="mobile-menu__tel" href="tel:0432383328">043-238-3328</a>
+  </div>
+
+  <main>
+    <section class="cl-head">
+      <div class="wrap cl-head__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Doctor's Column</p>
+          <h1 class="title" data-reveal style="--d:.15s">Doctor's Column</h1>
+          <span class="line" data-reveal="line" style="--d:.35s"></span>
+          <p class="text" data-reveal style="--d:.4s">Dr. Song Gyujin writes about the questions he hears most in the treatment room and what he wants every patient to know about their body. The columns are written in Korean; your browser's translation feature can help you read them.</p>
+        </div>
+        <a class="cl-author" href="doctor.html" data-reveal style="--d:.3s">
+          <span class="cl-author__mark" aria-hidden="true">宋</span>
+          <span><strong>Dr. Song Gyujin</strong><span>Director of Bareunmom · Korean Medicine Doctor<br />Ultrasound instructor, Korean Society of Korean Medicine Imaging</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cl-list" id="cl-list" aria-label="Columns">
+      <div class="wrap">
+        <div class="cl-filter" id="cl-filter" role="group" aria-label="Category"></div>
+        <div id="cl-feature"></div>
+        <div class="cl-grid" id="cl-grid"></div>
+        <div class="cl-empty" id="cl-empty" hidden>
+          <strong>Columns are on the way</strong>
+          <p>Dr. Song's first column will be posted soon.</p>
+        </div>
+        <div class="cl-more"><button type="button" class="btn" id="cl-more" hidden>Older Columns</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><span class="logo__mark">正</span> Bareunmom Korean Medicine Clinic</p>
+        <p class="footer__meta">Director: Song Gyujin · Business Registration No. 000-00-00000</p>
+        <p class="footer__meta">4F, 18 Pungsan-ro, Heungdeok-gu, Cheongju-si, Chungcheongbuk-do · <a href="tel:0432383328">043-238-3328</a></p>
+        <p class="footer__meta">Auto insurance provider · Designated workers' compensation insurance clinic · Participant in the National Health Insurance herbal decoction pilot program</p>
+      </div>
+      <div class="footer__hours">
+        <p>Weekdays 09:00 – 18:30 <span>(lunch break 12:30 – 14:00)</span></p>
+        <p>Saturday 09:00 – 13:00</p>
+        <p>Closed Sundays, Christmas Day and New Year's Day</p>
+      </div>
+    </div>
+    <nav class="wrap footer__nav" aria-label="Site menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About the Clinic</a></li>
+        <li><a href="treatments.html">Treatments</a></li>
+        <li><a href="method.html">Treatment Process</a></li>
+        <li><a href="insurance.html">Insurance</a></li>
+        <li><a href="doctor.html">Our Director</a></li>
+        <li><a href="space.html">Our Space</a></li>
+        <li><a href="reviews.html">Patient Reviews</a></li>
+        <li><a href="columns.html" aria-current="page">Doctor's Column</a></li>
+        <li><a href="visit.html">Hours &amp; Directions</a></li>
+        <li><a href="notice.html">Notices</a></li>
+        <li><a href="reserve.html">Book Online</a></li>
+      </ul>
+    </nav>
+    <div class="wrap footer__bottom">
+      <span><a href="notice.html">Notices</a> · <a href="privacy.html">Privacy Policy</a></span>
+      <span>© <span id="year">2026</span> Bareunmom Korean Medicine Clinic</span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href="tel:0432383328">Call</a>
+    <a href="visit.html">Directions</a>
+    <a href="reserve.html" class="mbar__main">Book Online</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/md.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/columns.js"></script>
+</body>
+</html>

@@ -259,5 +259,49 @@ window.BMStore = (() => {
     },
   };
 
-  return { live, SLOT_MIN, HOURS, LUNCH, CLOSED_MD, ACTIVE, pad, toHM, dow, slotsFor, isClosed, reservations, closed, auth, reviews };
+  /* ---------- 원장 의학 칼럼 (운영 모드 전용, supabase/columns.sql) ---------- */
+  const COL_BUCKET = "column-images";
+  const LIST_FIELDS = "id, slug, title, summary, category, cover, tags, published_at";
+  const columns = {
+    // 발행된 글 목록 (최신순)
+    async list({ limit = 12, before = null, category = null } = {}) {
+      if (!live) return { ok: false, items: [] };
+      let q = sb.from("columns").select(LIST_FIELDS).order("published_at", { ascending: false }).limit(limit);
+      if (before) q = q.lt("published_at", before);
+      if (category) q = q.eq("category", category);
+      const { data, error } = await q;
+      return error ? { ok: false, items: [] } : { ok: true, items: data || [] };
+    },
+    async get(slug) {
+      if (!live) return { ok: false };
+      const { data, error } = await sb.from("columns").select("*").eq("slug", slug).maybeSingle();
+      if (error) return { ok: false };
+      return data ? { ok: true, item: data } : { ok: false, error: "notFound" };
+    },
+    // 관리자
+    async adminList() {
+      const { data, error } = await sb.from("columns").select("*").order("updated_at", { ascending: false });
+      return error ? { ok: false, items: [] } : { ok: true, items: data };
+    },
+    async save(c) {
+      const row = { slug: c.slug, title: c.title, summary: c.summary, body: c.body, category: c.category,
+        cover: c.cover || null, tags: c.tags || [], status: c.status, published_at: c.published_at || null };
+      const q = c.id ? sb.from("columns").update(row).eq("id", c.id) : sb.from("columns").insert(row);
+      const { data, error } = await q.select().single();
+      if (error) return { ok: false, error: /duplicate|unique/i.test(error.message) ? "slugTaken" : "failed", detail: error.message };
+      return { ok: true, item: data };
+    },
+    async remove(id) {
+      const { error } = await sb.from("columns").delete().eq("id", id);
+      return { ok: !error };
+    },
+    async upload(blob) {
+      const path = `img/${newId()}.jpg`;
+      const { error } = await sb.storage.from(COL_BUCKET).upload(path, blob, { contentType: "image/jpeg", upsert: false });
+      if (error) return { ok: false };
+      return { ok: true, url: sb.storage.from(COL_BUCKET).getPublicUrl(path).data.publicUrl };
+    },
+  };
+
+  return { live, SLOT_MIN, HOURS, LUNCH, CLOSED_MD, ACTIVE, pad, toHM, dow, slotsFor, isClosed, reservations, closed, auth, reviews, columns };
 })();

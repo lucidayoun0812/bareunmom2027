@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Song+Myung&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/columns.css" />
 </head>
 <body class="adm-body">
 
@@ -40,6 +41,7 @@
       <nav class="adm__tabs" role="tablist" aria-label="관리 메뉴">
         <button type="button" role="tab" aria-selected="true" data-tab="res">예약</button>
         <button type="button" role="tab" aria-selected="false" data-tab="closed">휴진일</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="columns" id="tab-btn-columns" hidden>칼럼</button>
         <button type="button" role="tab" aria-selected="false" data-tab="reviews" id="tab-btn-reviews" hidden>후기 <span class="adm__count" id="rv-pending-count" hidden></span></button>
       </nav>
       <a class="adm__site" href="reserve.html" target="_blank" rel="noopener">예약 페이지 열기 ↗</a>
@@ -127,6 +129,99 @@
         <p class="muted small rv-adm-note">환자가 보낸 후기는 ‘게시’를 눌러야 홈페이지 후기 앨범에 보입니다. 다른 분의 얼굴 · 개인정보가 담긴 사진, 치료 효과를 과장하는 내용은 게시하지 않는 것을 권합니다.</p>
         <div class="rv-adm-list" id="rv-adm-list"></div>
       </section>
+      <!-- ============ 원장 칼럼 ============ -->
+      <section id="tab-columns" role="tabpanel" hidden>
+        <!-- 목록 -->
+        <div id="co-listview">
+          <div class="toolbar">
+            <div class="chips" id="co-filter" role="group" aria-label="칼럼 상태">
+              <button type="button" data-st="all" aria-pressed="true">전체 <em id="coc-all">0</em></button>
+              <button type="button" data-st="published" aria-pressed="false">발행 <em id="coc-published">0</em></button>
+              <button type="button" data-st="draft" aria-pressed="false">임시저장 <em id="coc-draft">0</em></button>
+            </div>
+            <div class="toolbar__right">
+              <a class="mini" href="columns.html" target="_blank" rel="noopener">칼럼 페이지 열기 ↗</a>
+              <button type="button" class="btn btn--fill btn--sm" id="co-new">+ 새 칼럼 쓰기</button>
+            </div>
+          </div>
+          <div class="co-list" id="co-list"></div>
+        </div>
+
+        <!-- 쓰기 · 고치기 -->
+        <form class="co-ed" id="co-ed" hidden novalidate>
+          <div class="co-ed__bar">
+            <button type="button" class="mini" id="co-back">← 목록</button>
+            <span class="co-ed__state" id="co-state">새 글</span>
+            <span class="co-ed__saved muted small" id="co-saved"></span>
+            <div class="co-ed__actions">
+              <button type="button" class="mini co-ed__pv-btn" id="co-pv-toggle">미리보기</button>
+              <button type="button" class="mini" id="co-unpub" hidden>발행 취소</button>
+              <button type="button" class="mini" id="co-draft">임시저장</button>
+              <button type="submit" class="btn btn--fill btn--sm" id="co-pub">발행하기</button>
+            </div>
+          </div>
+
+          <div class="co-ed__grid">
+            <div class="co-ed__form">
+              <label class="fld"><span>제목 <em class="co-req">필수</em></span><input type="text" id="co-title" maxlength="120" placeholder="예: 아침마다 허리가 뻣뻣하다면 — 꼭 확인할 세 가지" /></label>
+              <label class="fld"><span>요약 · 검색 결과와 목록에 보이는 두세 줄 (<b id="co-sum-n">0</b>/300)</span><textarea id="co-summary" maxlength="300" rows="3"></textarea></label>
+              <div class="co-row">
+                <label class="fld"><span>분류</span><select id="co-cat"></select></label>
+                <label class="fld"><span>태그 · 쉼표로 구분 (최대 10개)</span><input type="text" id="co-tags" placeholder="허리통증, 디스크, 청주한의원" /></label>
+              </div>
+              <div class="fld">
+                <span>대표 사진 · 목록과 글 맨 위에 보입니다 (가로 사진 권장)</span>
+                <div class="co-cover" id="co-cover">
+                  <img id="co-cover-img" alt="" hidden />
+                  <label class="mini co-file">사진 고르기<input type="file" id="co-cover-file" accept="image/*" /></label>
+                  <button type="button" class="mini mini--danger" id="co-cover-del" hidden>사진 빼기</button>
+                </div>
+              </div>
+
+              <div class="fld">
+                <span>본문</span>
+                <div class="co-tools" role="toolbar" aria-label="서식">
+                  <button type="button" data-md="h2" title="소제목 (목차에 들어갑니다)">소제목</button>
+                  <button type="button" data-md="h3">작은 소제목</button>
+                  <button type="button" data-md="b" title="굵게"><b>굵게</b></button>
+                  <button type="button" data-md="ul">• 목록</button>
+                  <button type="button" data-md="ol">1. 번호</button>
+                  <button type="button" data-md="quote">인용 상자</button>
+                  <button type="button" data-md="link">링크</button>
+                  <button type="button" data-md="hr">구분선</button>
+                  <label class="co-file">사진 넣기<input type="file" id="co-img-file" accept="image/*" /></label>
+                </div>
+                <textarea id="co-body" class="co-body" rows="22" placeholder="여기에 글을 쓰세요.
+
+## 소제목은 이렇게
+문단은 빈 줄로 나눕니다. **강조할 말**은 별표 두 개로 감쌉니다.
+
+- 목록은 줄 앞에 하이픈
+> 꼭 기억할 말은 인용 상자로"></textarea>
+                <p class="muted small" id="co-body-n"></p>
+              </div>
+
+              <details class="co-adv">
+                <summary>주소 · 발행일 설정</summary>
+                <label class="fld"><span>주소 이름 (영문 소문자 · 숫자 · 하이픈) — 예: morning-back-stiffness</span><input type="text" id="co-slug" maxlength="80" /></label>
+                <p class="muted small">글 주소: <code id="co-url"></code></p>
+                <label class="fld"><span>발행일 (비워 두면 발행하는 순간)</span><input type="datetime-local" id="co-date" /></label>
+              </details>
+
+              <p class="co-tip muted small">의료광고 주의: 치료 효과를 장담하는 표현(“완치”, “100%”), 다른 의료기관과의 비교, 환자 치료 경험담은 피해 주세요.</p>
+              <p class="warn" id="co-err" hidden></p>
+            </div>
+
+            <div class="co-ed__preview" id="co-preview" aria-label="미리보기">
+              <p class="co-ed__pv-label">미리보기</p>
+              <p class="cl-cat" id="pv-cat"></p>
+              <h1 class="ar__title" id="pv-title"></h1>
+              <p class="ar__sum" id="pv-sum"></p>
+              <div class="prose" id="pv-body"></div>
+            </div>
+          </div>
+        </form>
+      </section>
     </main>
   </div>
 
@@ -159,6 +254,8 @@
   <script src="js/config.js"></script>
   <script src="js/store.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/md.js"></script>
   <script src="js/admin-reviews.js"></script>
+  <script src="js/admin-columns.js"></script>
 </body>
 </html>
