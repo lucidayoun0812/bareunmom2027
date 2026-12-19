@@ -50,7 +50,7 @@ window.NOTICES = [
   },
   {
     id: "relocation",
-    date: "2025-01-01",
+    date: "2021-01-01",
     category: "안내",
     title: "ターミナルタワー4階へ拡張移転しました",
     body: [

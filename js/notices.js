@@ -50,7 +50,7 @@ window.NOTICES = [
   },
   {
     id: "relocation",
-    date: "2025-01-01",
+    date: "2021-01-01",
     category: "안내",
     title: "터미널타워 4층으로 확장 이전했습니다",
     body: [

@@ -50,7 +50,7 @@ window.NOTICES = [
   },
   {
     id: "relocation",
-    date: "2025-01-01",
+    date: "2021-01-01",
     category: "안내",
     title: "We have expanded and moved to Terminal Tower 4F",
     body: [

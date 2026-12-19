@@ -43,6 +43,7 @@
     const slides = $$(".hero__slide", hero);
     const copy = $("#hero-copy");
     const dotsWrap = $(".hero__dots", hero);
+    const texts = $$(".hero__text", hero);
     let idx = 0, timer = null, busy = false;
 
     const dots = slides.map((_, i) => {
@@ -70,6 +71,7 @@
       setTimeout(() => {
         idx = next;
         slides[idx].classList.add("is-active");
+        texts.forEach((t, i) => t.classList.toggle("is-active", i === idx));
         void copy.offsetWidth;
         copy.classList.add("is-in");
         busy = false;
