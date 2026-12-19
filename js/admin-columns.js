@@ -219,6 +219,11 @@
     const title = f.title.value.trim();
     if (!title) { f.title.focus(); return err("제목을 써 주세요."); }
     if (status === "published" && f.body.value.trim().length < 50) { f.body.focus(); return err("본문을 조금 더 써 주세요. (50자 이상이어야 발행할 수 있습니다)"); }
+    // 블로그에서 옮겨 온 글: 편집 메모 상자를 지워야 발행 가능
+    if (status === "published" && f.body.value.includes("[편집 메모")) {
+      f.body.focus(); f.body.setSelectionRange(0, 0); f.body.scrollTop = 0;
+      return err("본문 맨 위의 ‘편집 메모’ 상자(> 로 시작하는 줄들)를 확인하고 지운 뒤 발행해 주세요. 임시저장은 그대로 할 수 있습니다.");
+    }
     let slug = f.slug.value.trim().toLowerCase();
     if (!slug) slug = f.slug.value = autoSlug();
     if (!SLUG_RE.test(slug)) { $(".co-adv").open = true; f.slug.focus(); return err("주소 이름은 영문 소문자, 숫자, 하이픈(-)만 쓸 수 있습니다."); }

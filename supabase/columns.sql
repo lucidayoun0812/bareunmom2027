@@ -53,3 +53,8 @@ create policy "column image admin" on storage.objects
   for all to authenticated
   using (bucket_id = 'column-images' and public.is_admin())
   with check (bucket_id = 'column-images' and public.is_admin());
+
+-- 2026-12-19 · 네이버 블로그에서 옮긴 글: 본문 맨 위 '편집 메모'를 지우기 전에는 발행 불가
+alter table public.columns drop constraint if exists columns_no_memo_when_published;
+alter table public.columns add constraint columns_no_memo_when_published
+  check (status <> 'published' or position('[편집 메모' in body) = 0);
