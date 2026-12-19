@@ -160,7 +160,7 @@
         const el = document.getElementById(idOf(a));
         if (!el) return;
         e.preventDefault(); el.scrollIntoView({ behavior: "smooth" });
-        history.replaceState(null, "", `#${el.id}`);
+        history.replaceState(null, "", `${location.pathname}${location.search}#${el.id}`);
       }));
       if (heads.length) {
         const spy = () => {
