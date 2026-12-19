@@ -266,7 +266,9 @@ window.BMStore = (() => {
     // 발행된 글 목록 (최신순)
     async list({ limit = 12, before = null, category = null } = {}) {
       if (!live) return { ok: false, items: [] };
-      let q = sb.from("columns").select(LIST_FIELDS).order("published_at", { ascending: false }).limit(limit);
+      // 관리자로 로그인해 있어도 홈페이지 목록에는 '지금 공개된 글'만
+      let q = sb.from("columns").select(LIST_FIELDS).eq("status", "published").lte("published_at", new Date().toISOString())
+        .order("published_at", { ascending: false }).limit(limit);
       if (before) q = q.lt("published_at", before);
       if (category) q = q.eq("category", category);
       const { data, error } = await q;
