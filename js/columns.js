@@ -30,7 +30,10 @@
     return LANG === "en" ? `${MON[m - 1]} ${d}, ${y}` : `${y}. ${String(m).padStart(2, "0")}. ${String(d).padStart(2, "0")}`;
   };
   const catName = (c) => T(CATS[c] || CATS.etc);
-  const postUrl = (slug) => `column.html?p=${encodeURIComponent(slug)}`;
+  // 배포된 사이트: /column/<slug> (서버가 완성된 페이지로 보냄) · 로컬 미리보기: column.html?p=<slug>
+  const CLEAN = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.protocol !== "file:";
+  const LANG_DIR = LANG === "ko" ? "/" : `/${LANG}/`;
+  const postUrl = (slug) => CLEAN ? `${LANG_DIR}column/${encodeURIComponent(slug)}` : `column.html?p=${encodeURIComponent(slug)}`;
 
   const io = new IntersectionObserver((ens) => ens.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
@@ -103,9 +106,12 @@
   /* ================= 글 보기 ================= */
   const ar = $("#ar");
   if (ar) {
-    const slug = new URLSearchParams(location.search).get("p");
-    // 언어를 바꿔도 같은 글로 가도록
-    if (slug) $$(".lang a").forEach((a) => a.setAttribute("href", `${a.getAttribute("href").split("?")[0]}?p=${encodeURIComponent(slug)}`));
+    const SSR = document.body.dataset.ssr === "1";
+    const slug = new URLSearchParams(location.search).get("p") || decodeURIComponent((location.pathname.match(/\/column\/([^/?#]+)/) || [])[1] || "");
+    // 예전 주소(column.html?p=…)로 들어오면 새 주소로 옮김
+    if (CLEAN && !SSR && slug && /column\.html$/.test(location.pathname)) { location.replace(postUrl(slug) + location.hash); return; }
+    // 언어를 바꿔도 같은 글로 가도록 (서버가 만든 페이지는 이미 맞춰져 있음)
+    if (slug && !SSR) $$(".lang a").forEach((a) => a.setAttribute("href", `${a.getAttribute("href").split("?")[0]}?p=${encodeURIComponent(slug)}`));
     const missing = () => { ar.hidden = true; $("#ar-missing").hidden = false; document.title = T("글을 찾을 수 없습니다") + " | " + document.title.split("|").pop().trim(); };
     const setMeta = (sel, attr, val) => { let m = $(sel); if (!m) { m = document.createElement("meta"); const [k, v] = sel.match(/\[(\w+)="([^"]+)"\]/).slice(1); m.setAttribute(k, v); document.head.append(m); } m.setAttribute(attr, val); };
 
@@ -114,6 +120,11 @@
       const res = await S.columns.get(slug);
       if (!res.ok) return missing();
       const c = res.item;
+      if (!SSR) render(c);
+      setupPage(c);
+    })();
+
+    function render(c) {
       const site = document.title.split("|").pop().trim();
       document.title = `${c.title} | ${site}`;
       setMeta('meta[name="description"]', "content", c.summary || c.title);
@@ -135,16 +146,29 @@
       $("#ar-body").innerHTML = html;
       if (toc.length >= 3) {
         $("#ar-layout").classList.add("has-toc");
-        const links = toc.map((t) => h("li", {}, h("a", { href: `#${t.id}`, text: t.text })));
-        $("#ar-toc ol").append(...links);
-        const heads = toc.map((t) => document.getElementById(t.id));
+        $("#ar-toc ol").replaceChildren(...toc.map((t) => h("li", {}, h("a", { href: `#${t.id}`, text: t.text }))));
+      }
+      $("#ar-tags").replaceChildren(...(c.tags || []).map((t) => h("li", { text: `#${t}` })));
+    }
+
+    async function setupPage(c) {
+      // 목차: 누르면 그 소제목으로 부드럽게 이동 · 읽는 위치 표시
+      const tocLinks = $$("#ar-toc a");
+      const idOf = (a) => a.getAttribute("href").split("#")[1];
+      const heads = tocLinks.map((a) => document.getElementById(idOf(a))).filter(Boolean);
+      tocLinks.forEach((a) => a.addEventListener("click", (e) => {
+        const el = document.getElementById(idOf(a));
+        if (!el) return;
+        e.preventDefault(); el.scrollIntoView({ behavior: "smooth" });
+        history.replaceState(null, "", `#${el.id}`);
+      }));
+      if (heads.length) {
         const spy = () => {
           let cur = 0; heads.forEach((el, i) => { if (el.getBoundingClientRect().top < 160) cur = i; });
-          $$("#ar-toc a").forEach((a, i) => a.classList.toggle("is-on", i === cur));
+          tocLinks.forEach((a, i) => a.classList.toggle("is-on", i === cur));
         };
         addEventListener("scroll", spy, { passive: true }); spy();
       }
-      $("#ar-tags").replaceChildren(...(c.tags || []).map((t) => h("li", { text: `#${t}` })));
 
       // 공유
       $("#ar-share").addEventListener("click", async () => {
@@ -171,6 +195,6 @@
         $("#ar-related").hidden = false;
         reveal(cards);
       }
-    })();
+    }
   }
 })();

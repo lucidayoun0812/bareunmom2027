@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/column/:slug", "destination": "/api/column?slug=:slug&lang=ko" },
+    { "source": "/en/column/:slug", "destination": "/api/column?slug=:slug&lang=en" },
+    { "source": "/ja/column/:slug", "destination": "/api/column?slug=:slug&lang=ja" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/rss.xml", "destination": "/api/rss" },
+    { "source": "/robots.txt", "destination": "/api/robots" }
+  ],
+  "headers": [
+    { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}

@@ -60,7 +60,7 @@
           c.summary ? h("p", { class: "muted small" }, c.summary) : null,
           h("div", { class: "rv-adm__btns" },
             h("button", { type: "button", class: "mini mini--ok", onclick: () => open(c) }, "고치기"),
-            live ? h("a", { class: "mini", href: `column.html?p=${encodeURIComponent(c.slug)}`, target: "_blank", rel: "noopener" }, "보기 ↗") : null,
+            live ? h("a", { class: "mini", href: `/column/${encodeURIComponent(c.slug)}`, target: "_blank", rel: "noopener" }, "보기 ↗") : null,
             h("button", { type: "button", class: "mini mini--danger", onclick: async () => {
               if (!confirm(`‘${c.title}’ 칼럼을 완전히 삭제할까요? 되돌릴 수 없습니다.`)) return;
               const r = await S.columns.remove(c);
@@ -129,7 +129,7 @@
     $("#co-sum-n").textContent = f.summary.value.length;
     const n = f.body.value.replace(/\s+/g, "").length;
     $("#co-body-n").textContent = `${f.body.value.length.toLocaleString()}자 · 읽는 시간 약 ${MD.readMinutes(f.body.value)}분`;
-    $("#co-url").textContent = `${location.origin}/column.html?p=${f.slug.value || "…"}`;
+    $("#co-url").textContent = `${location.origin}/column/${f.slug.value || "…"}`;
     return n;
   }
   ed.addEventListener("input", () => {
