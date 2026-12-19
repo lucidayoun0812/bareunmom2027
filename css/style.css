@@ -567,3 +567,8 @@ html[lang="ko"] .rail__cta { letter-spacing: .1em; }
 @keyframes introLogo { to { opacity: .92; transform: none; } }
 @keyframes introSheen { to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .intro__logo { animation: none; opacity: .92; transform: none; } }
+
+/* 지도 (구글 지도 임베드) */
+.map--live { position: relative; overflow: hidden; background: #E6E2D8; border: 1px solid rgba(22,26,28,.08); }
+.map--live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.02); transition: filter .6s; }
+.map--live:hover iframe { filter: none; }
