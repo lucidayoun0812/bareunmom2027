@@ -291,9 +291,22 @@ window.BMStore = (() => {
       if (error) return { ok: false, error: /duplicate|unique/i.test(error.message) ? "slugTaken" : "failed", detail: error.message };
       return { ok: true, item: data };
     },
-    async remove(id) {
-      const { error } = await sb.from("columns").delete().eq("id", id);
-      return { ok: !error };
+    // 글과 함께, 이 글에만 쓰인 사진도 지웁니다
+    async remove(c) {
+      const { error } = await sb.from("columns").delete().eq("id", c.id);
+      if (error) return { ok: false };
+      const marker = `/object/public/${COL_BUCKET}/`;
+      const paths = new Set();
+      [c.cover || "", ...String(c.body || "").match(/\]\(([^)\s]+)\)/g) || []].forEach((u) => {
+        const i = u.indexOf(marker); if (i >= 0) paths.add(u.slice(i + marker.length).replace(/\)$/, ""));
+      });
+      if (paths.size) {
+        const { data: rest } = await sb.from("columns").select("cover, body");
+        const used = JSON.stringify(rest || []);
+        const orphans = [...paths].filter((p) => !used.includes(p));
+        if (orphans.length) await sb.storage.from(COL_BUCKET).remove(orphans);
+      }
+      return { ok: true };
     },
     async upload(blob) {
       const path = `img/${newId()}.jpg`;

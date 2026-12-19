@@ -14,7 +14,7 @@
   border: 1px solid var(--celadon-ink); color: var(--celadon-ink); font-family: var(--f-display); font-size: 24px;
 }
 .cl-author strong { display: block; font-family: var(--f-display); font-size: 18px; font-weight: 400; }
-.cl-author span { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-faint); line-height: 1.6; }
+.cl-author strong + span { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-faint); line-height: 1.6; }
 
 .cl-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 40px; }
 .cl-filter button {

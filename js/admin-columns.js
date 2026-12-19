@@ -63,7 +63,7 @@
             live ? h("a", { class: "mini", href: `column.html?p=${encodeURIComponent(c.slug)}`, target: "_blank", rel: "noopener" }, "보기 ↗") : null,
             h("button", { type: "button", class: "mini mini--danger", onclick: async () => {
               if (!confirm(`‘${c.title}’ 칼럼을 완전히 삭제할까요? 되돌릴 수 없습니다.`)) return;
-              const r = await S.columns.remove(c.id);
+              const r = await S.columns.remove(c);
               if (!r.ok) return toast("삭제하지 못했습니다.");
               toast("칼럼을 삭제했습니다."); load();
             } }, "삭제"))));
@@ -209,7 +209,7 @@
   $("#co-cover-del").addEventListener("click", () => { setCover(null); dirty = true; ed.dispatchEvent(new Event("input")); });
   $("#co-img-file").addEventListener("change", async (e) => {
     const url = await uploadFile(e.target.files[0]); e.target.value = "";
-    if (url) insertBlock(`![사진 설명을 적어 주세요](${url})`);
+    if (url) insertBlock(`![](${url})`);
   });
 
   /* ---------- 저장 ---------- */
