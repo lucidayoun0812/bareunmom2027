@@ -155,3 +155,6 @@
 .bus-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .bus-list li { padding: 0 !important; counter-increment: none !important; min-width: 44px; text-align: center; padding: 3px 10px !important; border-radius: 999px; background: var(--paper); border: 1px solid rgba(63,107,97,.35); color: var(--celadon-ink); font-family: var(--f-latin); font-size: 15px; font-weight: 500; }
 .bus-list li::before { content: none !important; }
+.m-call { font-size: 19px; fill: #F2EFE8; font-weight: 600; letter-spacing: .02em; }
+.m-call-sub { font-size: 13px; fill: #9CC3B5; }
+.m-note { font-size: 12px; fill: #7E858A; }

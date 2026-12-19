@@ -140,52 +140,45 @@
             <p class="guide-map__hint">← Swipe sideways to see more →</p>
             <div class="guide-map__scroll">
             <svg viewBox="0 0 720 440" role="img" aria-labelledby="map-t map-d">
-              <title id="map-t">Map of the area around Bareunmom Korean Medicine Clinic</title>
-              <desc id="map-d">Coming from Cheongju IC and the Gyeongbu Expressway, you reach Cheongju Intercity Bus Terminal in Gagyeong-dong. Bareunmom Korean Medicine Clinic is on the 4th floor of Terminal Tower, right next to the terminal. If you drive, park in the Intercity Bus Terminal Transfer Parking Lot.</desc>
-              <defs>
-                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3F6B61"/></marker>
-                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#C9C2B4" stroke-width="2"/></pattern>
-              </defs>
+              <title id="map-t">Area map around Bareunmom Korean Medicine Clinic</title>
+              <desc id="map-d">Pungsan-ro runs between Cheongju Express Bus Terminal, Lotte Mart and NC Department Store to the north and Cheongju Intercity Bus Terminal to the south. The clinic is on the 4th floor of Terminal Tower, at the Pungsan-ro corner of the intercity terminal block, with the Transfer Parking Lot behind it.</desc>
               <rect width="720" height="440" fill="#F5F2EC"/>
-              <!-- Main road -->
-              <rect x="0" y="300" width="720" height="44" fill="#E3DDD1"/>
-              <line x1="0" y1="322" x2="720" y2="322" stroke="#F5F2EC" stroke-width="2" stroke-dasharray="14 10"/>
-              <text x="360" y="372" text-anchor="middle" class="m-road">Main road (in front of the terminal)</text>
-              <!-- Approach directions -->
-              <line x1="18" y1="312" x2="110" y2="312" stroke="#3F6B61" stroke-width="2.5" marker-start="url(#arr)"/>
-              <text x="18" y="370" class="m-dir">Cheongju IC · Gyeongbu Expwy</text>
-              <text x="18" y="390" class="m-dir-sub">To Daejeon · Seoul</text>
-              <line x1="610" y1="312" x2="702" y2="312" stroke="#3F6B61" stroke-width="2.5" marker-end="url(#arr)"/>
-              <text x="702" y="370" text-anchor="end" class="m-dir">Downtown Cheongju</text>
-              <text x="702" y="390" text-anchor="end" class="m-dir-sub">To Sangdang-gu · Cheongwon-gu</text>
-              <line x1="70" y1="40" x2="70" y2="110" stroke="#3F6B61" stroke-width="2.5" marker-start="url(#arr)"/>
-              <text x="86" y="58" class="m-dir">To Osong Station · Sejong</text>
-              <!-- Transfer parking lot -->
-              <rect x="150" y="120" width="150" height="150" fill="url(#hatch)" stroke="#7E858A" stroke-width="1.5"/>
-              <circle cx="225" cy="172" r="20" fill="#1F2326"/>
-              <text x="225" y="180" text-anchor="middle" class="m-p">P</text>
-              <text x="225" y="222" text-anchor="middle" class="m-name">Transfer Parking</text>
-              <text x="225" y="244" text-anchor="middle" class="m-sub">24 hrs · Open daily</text>
-              <!-- Intercity bus terminal -->
-              <rect x="318" y="110" width="170" height="160" fill="#ECE7DE" stroke="#4C5358" stroke-width="1.5"/>
-              <text x="403" y="182" text-anchor="middle" class="m-name">Cheongju Intercity</text>
-              <text x="403" y="206" text-anchor="middle" class="m-name">Bus Terminal</text>
-              <text x="403" y="232" text-anchor="middle" class="m-sub">Gagyeong-dong</text>
-              <!-- Terminal Tower -->
-              <rect x="506" y="90" width="120" height="180" fill="#3F6B61"/>
-              <text x="566" y="132" text-anchor="middle" class="m-tower">Terminal Tower</text>
-              <rect x="522" y="148" width="88" height="30" rx="2" fill="#F5F2EC"/>
-              <text x="566" y="168" text-anchor="middle" class="m-hl">4F Clinic</text>
-              <text x="566" y="208" text-anchor="middle" class="m-tsub">KB Kookmin Bank</text>
-              <text x="566" y="230" text-anchor="middle" class="m-tsub">Dunkin'</text>
-              <!-- Walking route -->
-              <path d="M300 286 C 360 292, 470 292, 540 280" fill="none" stroke="#1F2326" stroke-width="1.5" stroke-dasharray="3 5" marker-end="url(#arr)"/>
-              <text x="360" y="426" text-anchor="middle" class="m-sub">※ Simplified sketch for reference only; actual directions and distances may differ.</text>
-              <!-- Destination pin -->
-              <g transform="translate(566 70)">
-                <path d="M0 14 C -14 -2, -14 -22, 0 -22 C 14 -22, 14 -2, 0 14z" fill="#1F2326"/>
-                <circle cy="-10" r="5" fill="#9CC3B5"/>
+              <!-- 골목 -->
+              <g stroke="#E8E2D7" stroke-width="10" fill="none">
+                <path d="M0 40 H720"/><path d="M310 0 V280"/><path d="M500 0 V255"/><path d="M640 0 V245"/>
               </g>
+              <!-- 큰길: 2순환로 · 풍산로 -->
+              <path d="M40 -10 L225 450" stroke="#DED6C8" stroke-width="46" fill="none"/>
+              <path d="M40 -10 L225 450" stroke="#F5F2EC" stroke-width="1.5" stroke-dasharray="12 10" fill="none"/>
+              <path d="M-10 332 L730 228" stroke="#DED6C8" stroke-width="36" fill="none"/>
+              <path d="M-10 332 L730 228" stroke="#F5F2EC" stroke-width="1.5" stroke-dasharray="12 10" fill="none"/>
+              <text transform="translate(78 150) rotate(68)" text-anchor="middle" class="m-road">2nd Ring Rd.</text>
+              <text transform="translate(380 290) rotate(-8)" text-anchor="middle" class="m-road">Pungsan-ro</text>
+              <!-- 북쪽 -->
+              <rect x="120" y="58" width="178" height="112" fill="#ECE7DE" stroke="#B9B1A2" stroke-width="1.2"/>
+              <g transform="translate(209 88)"><circle r="14" fill="#4C5358"/><rect x="-7" y="-7" width="14" height="11" rx="2" fill="#F5F2EC"/><rect x="-5" y="-5" width="10" height="4" fill="#4C5358"/><circle cx="-4" cy="6" r="1.8" fill="#F5F2EC"/><circle cx="4" cy="6" r="1.8" fill="#F5F2EC"/></g><text x="209" y="126" text-anchor="middle" class="m-name">Cheongju Express</text><text x="209" y="148" text-anchor="middle" class="m-name">Bus Terminal</text>
+              <rect x="322" y="58" width="168" height="132" fill="#ECE7DE" stroke="#B9B1A2" stroke-width="1.2"/>
+              <g transform="translate(406 98)"><circle r="14" fill="#4C5358"/><path d="M-8 -6h3l3 9h8l2-6h-11" fill="none" stroke="#F5F2EC" stroke-width="1.8" stroke-linejoin="round"/><circle cx="-1" cy="6" r="1.6" fill="#F5F2EC"/><circle cx="5" cy="6" r="1.6" fill="#F5F2EC"/></g><text x="406" y="138" text-anchor="middle" class="m-name">Lotte Mart</text>
+              <rect x="185" y="186" width="112" height="78" fill="#ECE7DE" stroke="#B9B1A2" stroke-width="1.2"/>
+              <g transform="translate(241 206)"><circle r="14" fill="#4C5358"/><rect x="-6" y="-8" width="12" height="16" fill="#F5F2EC"/><rect x="-3" y="-5" width="2" height="2" fill="#4C5358"/><rect x="1" y="-5" width="2" height="2" fill="#4C5358"/><rect x="-3" y="-1" width="2" height="2" fill="#4C5358"/><rect x="1" y="-1" width="2" height="2" fill="#4C5358"/><rect x="-1.5" y="4" width="3" height="4" fill="#4C5358"/></g><text x="241" y="240" text-anchor="middle" class="m-sub">NC Department</text><text x="241" y="262" text-anchor="middle" class="m-sub">Store</text>
+              <!-- 남쪽: 시외버스터미널 · 환승주차장 -->
+              <rect x="285" y="306" width="230" height="110" fill="#ECE7DE" stroke="#B9B1A2" stroke-width="1.2"/>
+              <g transform="translate(400 334)"><circle r="14" fill="#4C5358"/><rect x="-7" y="-7" width="14" height="11" rx="2" fill="#F5F2EC"/><rect x="-5" y="-5" width="10" height="4" fill="#4C5358"/><circle cx="-4" cy="6" r="1.8" fill="#F5F2EC"/><circle cx="4" cy="6" r="1.8" fill="#F5F2EC"/></g><text x="400" y="372" text-anchor="middle" class="m-name">Cheongju Intercity</text><text x="400" y="394" text-anchor="middle" class="m-name">Bus Terminal</text>
+              <rect x="530" y="318" width="178" height="98" fill="url(#hatch2)" stroke="#B9B1A2" stroke-width="1.2"/>
+              <circle cx="619" cy="348" r="16" fill="#1F2326"/><text x="619" y="356" text-anchor="middle" class="m-p">P</text>
+              <text x="619" y="392" text-anchor="middle" class="m-name">Transfer Parking</text>
+              <!-- 바른몸한의원 -->
+              <rect x="530" y="266" width="86" height="40" fill="#3F6B61"/>
+              <text x="573" y="291" text-anchor="middle" class="m-tsub">Bareunmom</text>
+              <!-- 말풍선 -->
+              <g>
+                <rect x="482" y="176" width="222" height="66" rx="6" fill="#1F2326"/>
+                <path d="M563 241 L573 262 L583 241z" fill="#1F2326"/>
+                <text x="593" y="206" text-anchor="middle" class="m-call">Bareunmom Clinic</text>
+                <text x="593" y="230" text-anchor="middle" class="m-call-sub">Terminal Tower 4F</text>
+              </g>
+              <text x="360" y="434" text-anchor="middle" class="m-sub m-note">※ Simplified map for reference. Actual directions and distances may differ.</text>
+              <defs><pattern id="hatch2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ECE7DE"/><line x1="0" y1="0" x2="0" y2="8" stroke="#DCD4C6" stroke-width="2"/></pattern></defs>
             </svg>
             </div>
             <figcaption>Simplified area map</figcaption>
