@@ -123,10 +123,10 @@
     <!-- 1. Hero -->
     <section class="hero on-dark" id="hero" aria-label="대표 이미지">
       <div class="hero__slides">
-        <div class="hero__slide is-active ph ph--dark" data-label="사진 1 · 터미널타워 4층 한의원 입구·로비 전경"></div>
-        <div class="hero__slide ph ph--dark ph--alt1" data-label="사진 2 · 대기 공간 전경"></div>
-        <div class="hero__slide ph ph--dark ph--alt2" data-label="사진 3 · 진료실 / 치료실"></div>
-        <div class="hero__slide ph ph--dark ph--alt3" data-label="사진 4 · 원내 탕전실"></div>
+        <div class="hero__slide is-active ph ph--dark has-img" data-label="사진 1 · 터미널타워 4층 한의원 입구·로비 전경"><img class="ph__img" src="images/web/hero-1.jpg" alt="추나 치료 중인 송규진 원장" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt1 has-img" data-label="사진 2 · 대기 공간 전경"><img class="ph__img" src="images/web/hero-2.jpg" alt="바른몸한의원 리셉션" loading="lazy" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt2 has-img" data-label="사진 3 · 진료실 / 치료실"><img class="ph__img" src="images/web/hero-3.jpg" alt="치료실" loading="lazy" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt3 has-img" data-label="사진 4 · 원내 탕전실"><img class="ph__img" src="images/web/hero-4.jpg" alt="원내 탕전실" loading="lazy" decoding="async" /></div>
       </div>
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="hero__copy" id="hero-copy">
@@ -162,12 +162,12 @@
           <a class="btn treat-more" href="about.html" data-reveal>한의원 소개 자세히 보기</a>
         </div>
       </div>
-      <figure class="about__photo ph" data-label="사진 · 2025년 이전한 한의원 내부 전경 (가로형)" data-reveal="rise"></figure>
+      <figure class="about__photo ph has-img" data-label="사진 · 2025년 이전한 한의원 내부 전경 (가로형)" data-reveal="rise"><img class="ph__img" src="images/web/interior.jpg" alt="바른몸한의원 내부 전경" loading="lazy" decoding="async" /></figure>
     </section>
 
     <!-- 3. Signature: 공진단 -->
     <section class="signature on-dark" id="signature">
-      <div class="signature__photo ph ph--dark" data-label="사진 · 공진단 조제 / 약재" data-reveal="left"></div>
+      <div class="signature__photo ph ph--dark has-img" data-label="사진 · 공진단 조제 / 약재" data-reveal="left"><img class="ph__img" src="images/web/gjd-1.jpg" alt="금박을 입힌 공진단" loading="lazy" decoding="async" /></div>
       <div class="signature__copy" data-reveal="right">
         <p class="eyebrow eyebrow--light">Signature</p>
         <h2 class="title title--light">원장이 처음부터 끝까지<br />직접 만드는 공진단</h2>
@@ -349,7 +349,7 @@
     <!-- 6. Doctor -->
     <section class="section" id="doctor">
       <div class="wrap doctor">
-        <div class="doctor__photo ph" data-label="사진 · 송규진 원장 (세로형)" data-reveal="left"></div>
+        <div class="doctor__photo ph has-img" data-label="사진 · 송규진 원장 (세로형)" data-reveal="left"><img class="ph__img" src="images/web/doctor.jpg" alt="송규진 원장" loading="lazy" decoding="async" /></div>
         <div class="doctor__copy" data-reveal="right">
           <p class="eyebrow">Director</p>
           <h2 class="title">송규진 원장</h2>
@@ -384,7 +384,7 @@
 
     <!-- 8. Space (dark) -->
     <section class="space on-dark" id="space">
-      <div class="space__bg ph ph--dark" data-label="사진 · 2025년 이전한 대기 공간 전경 (가로 2000px 이상 권장)"></div>
+      <div class="space__bg ph ph--dark has-img" data-label="사진 · 2025년 이전한 대기 공간 전경 (가로 2000px 이상 권장)"><img class="ph__img" src="images/web/waiting.jpg" alt="대기 공간" loading="lazy" decoding="async" /></div>
       <canvas class="space__canvas" id="space-canvas" aria-hidden="true"></canvas>
       <div class="space__copy">
         <p class="eyebrow eyebrow--light" data-reveal>Our Space</p>
@@ -398,13 +398,15 @@
     <!-- 9. Gallery -->
     <section class="gallery" aria-label="공간 사진">
       <div class="gallery__track" id="gallery-track">
-        <figure class="gcard"><div class="ph" data-label="사진 · 입구"></div><figcaption>입구 · 리셉션</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt1" data-label="사진 · 대기실"></div><figcaption>대기 공간</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt2" data-label="사진 · 진료실"></div><figcaption>진료실</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt3" data-label="사진 · 치료실"></div><figcaption>치료실</figcaption></figure>
-        <figure class="gcard"><div class="ph" data-label="사진 · 감압치료기"></div><figcaption>무중력 감압치료기</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt1" data-label="사진 · 초음파"></div><figcaption>초음파 진단</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt2" data-label="사진 · 탕전실"></div><figcaption>원내 탕전실</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/exterior.jpg" alt="터미널타워 건물 외관" loading="lazy" decoding="async" /></div><figcaption>건물 외관 · 터미널타워</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/hero-2.jpg" alt="바른몸한의원 리셉션" loading="lazy" decoding="async" /></div><figcaption>입구 · 리셉션</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/waiting.jpg" alt="대기 공간" loading="lazy" decoding="async" /></div><figcaption>대기 공간</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/chuna-room.jpg" alt="추나 치료실" loading="lazy" decoding="async" /></div><figcaption>추나 치료실</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/hero-3.jpg" alt="치료실" loading="lazy" decoding="async" /></div><figcaption>치료실</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/decomp.jpg" alt="무중력 감압치료실" loading="lazy" decoding="async" /></div><figcaption>무중력 감압치료실</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/hydro.jpg" alt="수치료실" loading="lazy" decoding="async" /></div><figcaption>수치료실</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/exam.jpg" alt="검사실" loading="lazy" decoding="async" /></div><figcaption>검사실</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="images/web/hero-4.jpg" alt="원내 탕전실" loading="lazy" decoding="async" /></div><figcaption>원내 탕전실</figcaption></figure>
       </div>
       <div class="gallery__fade gallery__fade--l" aria-hidden="true"></div>
       <div class="gallery__fade gallery__fade--r" aria-hidden="true"></div>

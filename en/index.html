@@ -121,10 +121,10 @@
     <!-- 1. Hero -->
     <section class="hero on-dark" id="hero" aria-label="Featured images">
       <div class="hero__slides">
-        <div class="hero__slide is-active ph ph--dark" data-label="Photo 1 · Clinic entrance and lobby, Terminal Tower 4F"></div>
-        <div class="hero__slide ph ph--dark ph--alt1" data-label="Photo 2 · Waiting area"></div>
-        <div class="hero__slide ph ph--dark ph--alt2" data-label="Photo 3 · Consultation room / treatment room"></div>
-        <div class="hero__slide ph ph--dark ph--alt3" data-label="Photo 4 · In-house herbal decoction room"></div>
+        <div class="hero__slide is-active ph ph--dark has-img" data-label="Photo 1 · Clinic entrance and lobby, Terminal Tower 4F"><img class="ph__img" src="../images/web/hero-1.jpg" alt="Dr. Song performing Chuna manual therapy" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt1 has-img" data-label="Photo 2 · Waiting area"><img class="ph__img" src="../images/web/hero-2.jpg" alt="Reception" loading="lazy" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt2 has-img" data-label="Photo 3 · Consultation room / treatment room"><img class="ph__img" src="../images/web/hero-3.jpg" alt="Treatment room" loading="lazy" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt3 has-img" data-label="Photo 4 · In-house herbal decoction room"><img class="ph__img" src="../images/web/hero-4.jpg" alt="In-house decoction room" loading="lazy" decoding="async" /></div>
       </div>
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="hero__copy" id="hero-copy">
@@ -160,12 +160,12 @@
           <a class="btn treat-more" href="about.html" data-reveal>More about the clinic</a>
         </div>
       </div>
-      <figure class="about__photo ph" data-label="Photo · Clinic interior after the 2025 move (landscape)" data-reveal="rise"></figure>
+      <figure class="about__photo ph has-img" data-label="Photo · Clinic interior after the 2025 move (landscape)" data-reveal="rise"><img class="ph__img" src="../images/web/interior.jpg" alt="Inside the clinic" loading="lazy" decoding="async" /></figure>
     </section>
 
     <!-- 3. Signature: Gongjindan -->
     <section class="signature on-dark" id="signature">
-      <div class="signature__photo ph ph--dark" data-label="Photo · Preparing Gongjindan / herbal ingredients" data-reveal="left"></div>
+      <div class="signature__photo ph ph--dark has-img" data-label="Photo · Preparing Gongjindan / herbal ingredients" data-reveal="left"><img class="ph__img" src="../images/web/gjd-1.jpg" alt="Gold-leaf Gongjindan" loading="lazy" decoding="async" /></div>
       <div class="signature__copy" data-reveal="right">
         <p class="eyebrow eyebrow--light">Signature</p>
         <h2 class="title title--light">Gongjindan, made by the Director<br />himself from start to finish</h2>
@@ -347,7 +347,7 @@
     <!-- 6. Doctor -->
     <section class="section" id="doctor">
       <div class="wrap doctor">
-        <div class="doctor__photo ph" data-label="Photo · Dr. Song Gyujin, Director (portrait)" data-reveal="left"></div>
+        <div class="doctor__photo ph has-img" data-label="Photo · Dr. Song Gyujin, Director (portrait)" data-reveal="left"><img class="ph__img" src="../images/web/doctor.jpg" alt="Dr. Song Gyujin" loading="lazy" decoding="async" /></div>
         <div class="doctor__copy" data-reveal="right">
           <p class="eyebrow">Director</p>
           <h2 class="title">Dr. Song Gyujin</h2>
@@ -382,7 +382,7 @@
 
     <!-- 8. Space (dark) -->
     <section class="space on-dark" id="space">
-      <div class="space__bg ph ph--dark" data-label="Photo · Waiting area after the 2025 move (landscape, 2000px+ wide recommended)"></div>
+      <div class="space__bg ph ph--dark has-img" data-label="Photo · Waiting area after the 2025 move (landscape, 2000px+ wide recommended)"><img class="ph__img" src="../images/web/waiting.jpg" alt="Waiting area" loading="lazy" decoding="async" /></div>
       <canvas class="space__canvas" id="space-canvas" aria-hidden="true"></canvas>
       <div class="space__copy">
         <p class="eyebrow eyebrow--light" data-reveal>Our Space</p>
@@ -396,13 +396,15 @@
     <!-- 9. Gallery -->
     <section class="gallery" aria-label="Photos of our space">
       <div class="gallery__track" id="gallery-track">
-        <figure class="gcard"><div class="ph" data-label="Photo · Entrance"></div><figcaption>Entrance · Reception</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt1" data-label="Photo · Waiting room"></div><figcaption>Waiting Area</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt2" data-label="Photo · Consultation room"></div><figcaption>Consultation Room</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt3" data-label="Photo · Treatment room"></div><figcaption>Treatment Room</figcaption></figure>
-        <figure class="gcard"><div class="ph" data-label="Photo · Decompression device"></div><figcaption>Zero-Gravity Decompression Device</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt1" data-label="Photo · Ultrasound"></div><figcaption>Ultrasound Diagnosis</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt2" data-label="Photo · Decoction room"></div><figcaption>In-house Decoction Room</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/exterior.jpg" alt="Terminal Tower building" loading="lazy" decoding="async" /></div><figcaption>Terminal Tower</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/hero-2.jpg" alt="Reception" loading="lazy" decoding="async" /></div><figcaption>Entrance · Reception</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/waiting.jpg" alt="Waiting area" loading="lazy" decoding="async" /></div><figcaption>Waiting Area</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/chuna-room.jpg" alt="Chuna treatment room" loading="lazy" decoding="async" /></div><figcaption>Chuna Room</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/hero-3.jpg" alt="Treatment room" loading="lazy" decoding="async" /></div><figcaption>Treatment Room</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/decomp.jpg" alt="Decompression therapy room" loading="lazy" decoding="async" /></div><figcaption>Decompression Therapy</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/hydro.jpg" alt="Hydrotherapy room" loading="lazy" decoding="async" /></div><figcaption>Hydrotherapy</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/exam.jpg" alt="Examination room" loading="lazy" decoding="async" /></div><figcaption>Examination Room</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/hero-4.jpg" alt="In-house decoction room" loading="lazy" decoding="async" /></div><figcaption>In-house Decoction Room</figcaption></figure>
       </div>
       <div class="gallery__fade gallery__fade--l" aria-hidden="true"></div>
       <div class="gallery__fade gallery__fade--r" aria-hidden="true"></div>

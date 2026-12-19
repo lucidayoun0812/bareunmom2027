@@ -121,10 +121,10 @@
     <!-- 1. Hero -->
     <section class="hero on-dark" id="hero" aria-label="メインビジュアル">
       <div class="hero__slides">
-        <div class="hero__slide is-active ph ph--dark" data-label="写真 1 · ターミナルタワー4階 韓医院の入口・ロビー全景"></div>
-        <div class="hero__slide ph ph--dark ph--alt1" data-label="写真 2 · 待合スペース全景"></div>
-        <div class="hero__slide ph ph--dark ph--alt2" data-label="写真 3 · 診察室 / 治療室"></div>
-        <div class="hero__slide ph ph--dark ph--alt3" data-label="写真 4 · 院内の煎じ薬調剤室"></div>
+        <div class="hero__slide is-active ph ph--dark has-img" data-label="写真 1 · ターミナルタワー4階 韓医院の入口・ロビー全景"><img class="ph__img" src="../images/web/hero-1.jpg" alt="推拿治療を行うソン院長" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt1 has-img" data-label="写真 2 · 待合スペース全景"><img class="ph__img" src="../images/web/hero-2.jpg" alt="受付" loading="lazy" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt2 has-img" data-label="写真 3 · 診察室 / 治療室"><img class="ph__img" src="../images/web/hero-3.jpg" alt="治療室" loading="lazy" decoding="async" /></div>
+        <div class="hero__slide ph ph--dark ph--alt3 has-img" data-label="写真 4 · 院内の煎じ薬調剤室"><img class="ph__img" src="../images/web/hero-4.jpg" alt="院内煎じ室" loading="lazy" decoding="async" /></div>
       </div>
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="hero__copy" id="hero-copy">
@@ -160,12 +160,12 @@
           <a class="btn treat-more" href="about.html" data-reveal>当院について詳しく見る</a>
         </div>
       </div>
-      <figure class="about__photo ph" data-label="写真 · 2025年に移転した韓医院の院内全景 (横長)" data-reveal="rise"></figure>
+      <figure class="about__photo ph has-img" data-label="写真 · 2025年に移転した韓医院の院内全景 (横長)" data-reveal="rise"><img class="ph__img" src="../images/web/interior.jpg" alt="院内の様子" loading="lazy" decoding="async" /></figure>
     </section>
 
     <!-- 3. Signature: 供辰丹 -->
     <section class="signature on-dark" id="signature">
-      <div class="signature__photo ph ph--dark" data-label="写真 · 供辰丹の調剤 / 生薬" data-reveal="left"></div>
+      <div class="signature__photo ph ph--dark has-img" data-label="写真 · 供辰丹の調剤 / 生薬" data-reveal="left"><img class="ph__img" src="../images/web/gjd-1.jpg" alt="金箔を施した供辰丹" loading="lazy" decoding="async" /></div>
       <div class="signature__copy" data-reveal="right">
         <p class="eyebrow eyebrow--light">Signature</p>
         <h2 class="title title--light">院長が最初から最後まで<br />自ら手がける供辰丹</h2>
@@ -347,7 +347,7 @@
     <!-- 6. Doctor -->
     <section class="section" id="doctor">
       <div class="wrap doctor">
-        <div class="doctor__photo ph" data-label="写真 · ソン・ギュジン院長 (縦長)" data-reveal="left"></div>
+        <div class="doctor__photo ph has-img" data-label="写真 · ソン・ギュジン院長 (縦長)" data-reveal="left"><img class="ph__img" src="../images/web/doctor.jpg" alt="ソン・ギュジン院長" loading="lazy" decoding="async" /></div>
         <div class="doctor__copy" data-reveal="right">
           <p class="eyebrow">Director</p>
           <h2 class="title">ソン・ギュジン院長</h2>
@@ -382,7 +382,7 @@
 
     <!-- 8. Space (dark) -->
     <section class="space on-dark" id="space">
-      <div class="space__bg ph ph--dark" data-label="写真 · 2025年に移転した待合スペース全景 (横2000px以上推奨)"></div>
+      <div class="space__bg ph ph--dark has-img" data-label="写真 · 2025年に移転した待合スペース全景 (横2000px以上推奨)"><img class="ph__img" src="../images/web/waiting.jpg" alt="待合スペース" loading="lazy" decoding="async" /></div>
       <canvas class="space__canvas" id="space-canvas" aria-hidden="true"></canvas>
       <div class="space__copy">
         <p class="eyebrow eyebrow--light" data-reveal>Our Space</p>
@@ -396,13 +396,15 @@
     <!-- 9. Gallery -->
     <section class="gallery" aria-label="院内の写真">
       <div class="gallery__track" id="gallery-track">
-        <figure class="gcard"><div class="ph" data-label="写真 · 入口"></div><figcaption>入口 · 受付</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt1" data-label="写真 · 待合室"></div><figcaption>待合スペース</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt2" data-label="写真 · 診察室"></div><figcaption>診察室</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt3" data-label="写真 · 治療室"></div><figcaption>治療室</figcaption></figure>
-        <figure class="gcard"><div class="ph" data-label="写真 · 減圧治療器"></div><figcaption>無重力減圧治療器</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt1" data-label="写真 · 超音波"></div><figcaption>超音波診断</figcaption></figure>
-        <figure class="gcard"><div class="ph ph--alt2" data-label="写真 · 調剤室"></div><figcaption>院内調剤室</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/exterior.jpg" alt="ターミナルタワーの外観" loading="lazy" decoding="async" /></div><figcaption>ターミナルタワー外観</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/hero-2.jpg" alt="受付" loading="lazy" decoding="async" /></div><figcaption>入口・受付</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/waiting.jpg" alt="待合スペース" loading="lazy" decoding="async" /></div><figcaption>待合スペース</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/chuna-room.jpg" alt="推拿治療室" loading="lazy" decoding="async" /></div><figcaption>推拿治療室</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/hero-3.jpg" alt="治療室" loading="lazy" decoding="async" /></div><figcaption>治療室</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/decomp.jpg" alt="無重力減圧治療室" loading="lazy" decoding="async" /></div><figcaption>無重力減圧治療室</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/hydro.jpg" alt="水治療室" loading="lazy" decoding="async" /></div><figcaption>水治療室</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/exam.jpg" alt="検査室" loading="lazy" decoding="async" /></div><figcaption>検査室</figcaption></figure>
+        <figure class="gcard"><div class="ph has-img"><img class="ph__img" src="../images/web/hero-4.jpg" alt="院内煎じ室" loading="lazy" decoding="async" /></div><figcaption>院内煎じ室</figcaption></figure>
       </div>
       <div class="gallery__fade gallery__fade--l" aria-hidden="true"></div>
       <div class="gallery__fade gallery__fade--r" aria-hidden="true"></div>
