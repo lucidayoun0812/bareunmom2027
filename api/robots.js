@@ -11,5 +11,7 @@ Disallow: /admin.html
 Disallow: /api/
 
 Sitemap: ${site}/sitemap.xml
+
+#DaumWebMasterTool:6b73429498019bb2c86f5b00cc37092b634765f409e965203254df7d7a47bc0b:ubzIveTGtsxhBV8rQHuYmA==
 `);
 };
