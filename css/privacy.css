@@ -21,6 +21,8 @@ html { scroll-padding-top: 96px; }
 .pv__body article:first-child { padding-top: 0; border-top: 0; }
 .pv__body h2 { font-family: var(--f-display); font-weight: 400; font-size: 22px; margin-bottom: 16px; }
 .pv__body h2 span { font-family: var(--f-body); font-size: 14px; color: var(--celadon-ink); margin-right: 8px; vertical-align: 2px; }
+.pv__body h3.pv__sub { font-size: 17px; font-weight: 600; margin: 28px 0 10px; padding-top: 20px; border-top: 1px solid rgba(31,35,38,.1); }
+.pv__table td[colspan] { text-align: center; }
 .pv__body p { color: var(--ink-soft); font-size: 15px; margin-bottom: 12px; }
 .pv__body ul { display: grid; gap: 8px; margin: 8px 0 14px; }
 .pv__body li { position: relative; padding-left: 16px; font-size: 15px; color: var(--ink-soft); }
@@ -40,3 +42,4 @@ html { scroll-padding-top: 96px; }
 /* 시안: 확인이 필요한 부분 표시 (공개 전 모두 채우고 이 표시는 지웁니다) */
 .todo { background: rgba(230, 196, 92, .28); padding: 0 4px; }
 .todo-block { padding: 12px 16px; background: rgba(230, 196, 92, .16); border-left: 2px solid rgba(190, 150, 40, .6); font-size: 14px !important; }
+@media (max-width: 600px) { .pv__table { display: block; overflow-x: auto; } .pv__body { min-width: 0; } }
