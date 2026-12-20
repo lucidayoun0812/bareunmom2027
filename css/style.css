@@ -223,6 +223,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .topbar.is-solid::before { opacity: 1; }
 .topbar.is-dark, .page-sub .topbar.is-dark { color: var(--cream); }
 .topbar.is-dark .topbar__shade { opacity: 1; }
+.topbar.is-dark-solid::before { opacity: 1; background: rgba(22,26,28,.86); border-bottom-color: rgba(245,242,236,.08); }
+.topbar.is-dark-solid .topbar__shade { opacity: 0; }
 .logo { display: flex; align-items: center; gap: 10px; }
 .logo__mark {
   display: inline-grid; place-items: center; width: 30px; height: 30px;
@@ -280,6 +282,7 @@ html[lang="ja"] body { word-break: normal; line-break: strict; }
 .mobile-menu__tel { font-family: var(--f-latin) !important; font-size: 20px !important; letter-spacing: .14em; color: var(--celadon-ink); }
 .topbar.menu-open { color: var(--ink); }
 .topbar.menu-open .topbar__shade { opacity: 0; }
+.topbar.menu-open.is-dark-solid::before { opacity: 0; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--night); color: var(--cream); }

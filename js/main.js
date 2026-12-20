@@ -118,6 +118,9 @@
     topbar.classList.toggle("is-dark", dark);
     // 밝은 섹션 위에서는 글자가 겹치지 않도록 반투명 백자색 바탕
     topbar.classList.toggle("is-solid", !dark && window.scrollY > 80);
+    // 어두운 섹션(첫 화면 사진 제외)에서는 짙은 반투명 바탕
+    const hero = $(".hero");
+    topbar.classList.toggle("is-dark-solid", dark && !(hero && hero.getBoundingClientRect().bottom > 44));
     rail.classList.toggle("is-dark", isDarkAt(window.innerHeight / 2));
     const mid = window.innerHeight * 0.4;
     let current = -1;
