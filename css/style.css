@@ -575,3 +575,6 @@ html[lang="ko"] .rail__cta { letter-spacing: .1em; }
 .map--live { position: relative; overflow: hidden; background: #E6E2D8; border: 1px solid rgba(22,26,28,.08); }
 .map--live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.02); transition: filter .6s; }
 .map--live:hover iframe { filter: none; }
+
+/* 첫 화면 4번째 사진(탕전실): 휴대폰에서는 왼쪽 탕전 설비가 보이게 */
+@media (max-width: 767px) { .hero__slide .ph__img[src$="hero-4.jpg"] { object-position: 9% 50%; } }
