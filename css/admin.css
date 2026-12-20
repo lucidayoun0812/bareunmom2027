@@ -199,3 +199,25 @@
 .co-ed__preview .ar__title { font-size: 28px; margin: 10px 0 12px; }
 .co-ed__preview .ar__sum { margin-bottom: 26px; }
 .co-ed__preview .prose { font-size: 16px; }
+
+/* 방문 통계 */
+.st-panel { background: #fff; border: 1px solid rgba(31,35,38,.06); padding: 16px 18px; margin-bottom: 14px; min-width: 0; }
+.st-h { font-family: var(--f-display); font-weight: 400; font-size: 17px; margin-bottom: 10px; }
+.st-grid { display: grid; gap: 0 14px; }
+@media (min-width: 900px) { .st-grid { grid-template-columns: 1fr 1fr; } }
+.st-today { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+.st-chart svg { width: 100%; height: auto; display: block; }
+.st-chart path { fill: var(--celadon-ink); }
+.st-col:hover path { fill: #2C4D45; }
+.st-axis { font-size: 11px; fill: var(--ink-faint); font-family: var(--f-body); }
+.st-grid-line { stroke: rgba(31,35,38,.08); stroke-dasharray: 3 3; }
+.st-base { stroke: rgba(31,35,38,.2); }
+.st-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.st-table th, .st-table td { padding: 7px 0; border-bottom: 1px solid rgba(31,35,38,.06); text-align: left; font-weight: 400; vertical-align: middle; }
+.st-table th { width: 46%; padding-right: 10px; word-break: break-all; }
+.st-sub { display: block; font-size: 11px; color: var(--ink-faint); }
+.st-bar span { display: block; height: 8px; background: rgba(63,107,97,.55); border-radius: 0 4px 4px 0; }
+.st-n { width: 64px; text-align: right !important; font-family: var(--f-latin); font-size: 17px; font-variant-numeric: lining-nums tabular-nums; }
+.st-empty { font-size: 14px; color: var(--ink-faint); padding: 8px 0; }
+.st-note { font-size: 13px; color: var(--ink-soft); line-height: 1.7; background: rgba(236,231,222,.5); padding: 14px 18px; }
+.st-note p + p { margin-top: 6px; }

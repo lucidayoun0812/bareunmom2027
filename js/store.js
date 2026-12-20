@@ -318,5 +318,15 @@ window.BMStore = (() => {
     },
   };
 
-  return { live, SLOT_MIN, HOURS, LUNCH, CLOSED_MD, ACTIVE, pad, toHM, dow, slotsFor, isClosed, reservations, closed, auth, reviews, columns };
+  // 방문 통계 (관리자 전용)
+  const stats = {
+    async get(days) {
+      if (!live) return { ok: false };
+      const { data, error } = await sb.rpc("site_stats", { p_days: days });
+      if (error) return { ok: false };
+      return { ok: true, data };
+    },
+  };
+
+  return { live, SLOT_MIN, HOURS, LUNCH, CLOSED_MD, ACTIVE, pad, toHM, dow, slotsFor, isClosed, reservations, closed, auth, reviews, columns, stats };
 })();
