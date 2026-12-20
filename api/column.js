@@ -53,7 +53,7 @@ module.exports = async (req, res) => {
     const desc = c.summary || c.body.replace(/[#>*\-\[\]()!]/g, "").replace(/\s+/g, " ").slice(0, 150);
     const catName = lang === "ko" ? (MD.CATS[c.category] || MD.CATS.etc) : (CAT[lang][c.category] || CAT[lang].etc);
     const { html: body, toc } = MD.render(c.body);
-    const image = c.cover || `${site}/images/og-${lang}.png`;
+    const image = c.cover || `${site}/images/og-v2-${lang}.jpg`;
 
     // <head>: 제목 · 설명 · 주소 · 공유 미리보기 · 구조화 데이터
     const ld = {
