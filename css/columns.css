@@ -126,3 +126,10 @@
 .ar-missing { padding: 200px 24px 160px; text-align: center; }
 .ar-missing strong { display: block; font-family: var(--f-display); font-size: 26px; font-weight: 400; margin-bottom: 12px; }
 .ar-missing p { color: var(--ink-soft); margin-bottom: 28px; }
+
+/* 칼럼 → 관련 진료 안내 */
+.ar-rel-tx { margin-top: 40px; padding: 20px 22px; background: rgba(63,107,97,.07); border-left: 3px solid var(--celadon-ink); }
+.ar-rel-tx__h { font-size: 13px; color: var(--celadon-ink); letter-spacing: .04em; margin-bottom: 8px; }
+.ar-rel-tx ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.ar-rel-tx a { font-size: 16px; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(63,107,97,.4); text-underline-offset: 4px; }
+.ar-rel-tx a:hover { color: var(--celadon-ink); }

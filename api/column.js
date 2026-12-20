@@ -15,6 +15,27 @@ const CAT = {
   en: { spine: "Neck · Back", joint: "Shoulder · Knee · Joints", sports: "Sports Injury · Rehab", accident: "Car Accident · Workplace Injury", herbal: "Herbal Medicine · Gongjindan", women: "Women · Fertility · Postpartum", kids: "Growth · Children", diet: "Weight care", life: "Everyday Health", story: "Clinic Stories", etc: "Other" },
   ja: { spine: "首・腰", joint: "肩・膝・関節", sports: "スポーツ外傷・リハビリ", accident: "交通事故・労災", herbal: "韓方薬・コンジンダン", women: "女性・不妊・産後", kids: "成長・小児", diet: "ダイエット", life: "生活と健康", story: "韓医院だより", etc: "その他" },
 };
+// 칼럼 분류 → 관련 진료 안내 (칼럼과 진료과목을 서로 이어 검색엔진이 사이트를 깊게 읽도록)
+const REL = {
+  spine: [["disc", { ko: "목 · 허리 디스크 · 협착증 비수술 치료", en: "Non-surgical care for disc herniation and stenosis", ja: "椎間板ヘルニア・狭窄症の非手術治療" }],
+          ["chuna", { ko: "추나요법 (건강보험 적용)", en: "Chuna manual therapy (covered by health insurance)", ja: "推拿(チュナ)療法(健康保険適用)" }]],
+  joint: [["ultrasound", { ko: "초음파 진단 · 가이드 약침", en: "Ultrasound diagnosis and guided pharmacopuncture", ja: "超音波診断・ガイド下薬鍼" }]],
+  sports: [["ultrasound", { ko: "초음파 진단 · 가이드 약침", en: "Ultrasound diagnosis and guided pharmacopuncture", ja: "超音波診断・ガイド下薬鍼" }]],
+  accident: [["traffic", { ko: "교통사고 · 자동차보험 치료", en: "Traffic accident care (auto insurance)", ja: "交通事故・自動車保険の治療" }],
+             ["industrial", { ko: "산재보험 치료", en: "Workers' compensation care", ja: "労災保険の治療" }]],
+  herbal: [["herbal-insurance", { ko: "첩약 건강보험", en: "Herbal medicine covered by health insurance", ja: "煎じ薬の健康保険" }],
+           ["gongjindan", { ko: "원장이 직접 조제하는 공진단", en: "Gongjindan made by the director", ja: "院長が自ら調剤する供辰丹" }]],
+  women: [["fertility", { ko: "난임 · 산후보약", en: "Fertility and postpartum care", ja: "不妊・産後の補薬" }]],
+  kids: [["growth", { ko: "성장 클리닉", en: "Growth clinic", ja: "成長クリニック" }]],
+  diet: [["diet", { ko: "한방 다이어트", en: "Korean medicine diet program", ja: "韓方ダイエット" }]],
+};
+const REL_HEAD = { ko: "이 글과 관련된 진료", en: "Related treatment", ja: "この記事に関連する診療" };
+const relBox = (lang, cat) => {
+  const list = REL[cat];
+  if (!list) return "";
+  return `<aside class="ar-rel-tx"><p class="ar-rel-tx__h">${REL_HEAD[lang]}</p><ul>${list.map(([id, t]) =>
+    `<li><a href="treatments.html#${id}">${xml(t[lang])} →</a></li>`).join("")}</ul></aside>`;
+};
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const ymd = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date(iso));
@@ -91,7 +112,7 @@ module.exports = async (req, res) => {
     html = setAttrById(html, "ar-date", "datetime", ymd(c.published_at));
     html = fillId(html, "ar-read", xml(READ[lang](MD.readMinutes(c.body))));
     html = fillId(html, "ar-cover", c.cover ? `<img src="${xml(c.cover)}" alt="" />` : "");
-    html = fillId(html, "ar-body", body);
+    html = fillId(html, "ar-body", body + relBox(lang, c.category));
     html = fillId(html, "ar-tags", (c.tags || []).map((t) => `<li>#${xml(t)}</li>`).join(""));
     if (toc.length >= 3) {
       html = html.replace('class="ar__layout" id="ar-layout"', 'class="ar__layout has-toc" id="ar-layout"');

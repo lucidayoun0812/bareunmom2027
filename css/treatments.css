@@ -62,3 +62,15 @@ html { scroll-padding-top: 140px; }
 .tx__gallery figure { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #1F2326; }
 .tx__gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
 .tx__gallery figure:hover img { transform: scale(1.04); }
+
+/* 자주 묻는 질문 (pages.css와 같은 모양) */
+.faq-wrap { display: grid; gap: 40px; }
+@media (min-width: 900px) { .faq-wrap { grid-template-columns: 1fr 1.6fr; gap: 80px; } }
+.faq { border-top: 1px solid rgba(31,35,38,.18); }
+.faq details { border-bottom: 1px solid rgba(31,35,38,.1); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 36px 22px 0; position: relative; font-size: 17px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: var(--f-latin); font-size: 24px; color: var(--celadon-ink); transition: transform .4s var(--ease); }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { padding: 0 0 24px; color: var(--ink-soft); font-size: 15px; }
+.faq__more { color: var(--celadon-ink); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
