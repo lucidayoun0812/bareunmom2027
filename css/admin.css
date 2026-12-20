@@ -221,3 +221,4 @@
 .st-empty { font-size: 14px; color: var(--ink-faint); padding: 8px 0; }
 .st-note { font-size: 13px; color: var(--ink-soft); line-height: 1.7; background: rgba(236,231,222,.5); padding: 14px 18px; }
 .st-note p + p { margin-top: 6px; }
+#st-cards .stat__num { font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1; }
