@@ -14,6 +14,7 @@ const SITE_NAME = { ko: "청주 바른몸한의원", en: "Bareunmom Korean Medic
 // 검색 엔진 소유 확인 태그 (한국어 홈 index.html 에만 들어감). 지우면 확인이 풀립니다.
 const VERIFY = [
   '<meta name="google-site-verification" content="I2Pk9yymnFpv_5G3LKudBHoIjOopLyNaegRsbU-UE4w" />',
+  '<meta name="naver-site-verification" content="0750d5067fc59d91217027cd83fd0e957f78ec06" />',
 ];
 const START = "<!-- seo:start -->", END = "<!-- seo:end -->";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
