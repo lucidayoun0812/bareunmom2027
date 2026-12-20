@@ -1,13 +1,63 @@
 {
   "rewrites": [
-    { "source": "/column/:slug", "destination": "/api/column?slug=:slug&lang=ko" },
-    { "source": "/en/column/:slug", "destination": "/api/column?slug=:slug&lang=en" },
-    { "source": "/ja/column/:slug", "destination": "/api/column?slug=:slug&lang=ja" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/rss.xml", "destination": "/api/rss" },
-    { "source": "/robots.txt", "destination": "/api/robots" }
+    {
+      "source": "/column/:slug",
+      "destination": "/api/column?slug=:slug&lang=ko"
+    },
+    {
+      "source": "/en/column/:slug",
+      "destination": "/api/column?slug=:slug&lang=en"
+    },
+    {
+      "source": "/ja/column/:slug",
+      "destination": "/api/column?slug=:slug&lang=ja"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/api/rss"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/robots"
+    }
   ],
   "headers": [
-    { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cjbareun.kr"
+        }
+      ],
+      "destination": "https://cjbareun.kr/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "bareunmom2027-5kb9.vercel.app"
+        }
+      ],
+      "destination": "https://cjbareun.kr/:path*",
+      "permanent": true
+    }
   ]
 }

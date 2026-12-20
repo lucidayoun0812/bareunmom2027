@@ -6,7 +6,7 @@
    - 칼럼 글 보기(column.html)는 서버 함수(api/column.js)가 글마다 따로 채웁니다.
    ========================================================= */
 const fs = require("fs"), path = require("path");
-const SITE = (process.argv[2] || "https://bareunmom2027-5kb9.vercel.app").replace(/\/$/, "");
+const SITE = (process.argv[2] || "https://cjbareun.kr").replace(/\/$/, "");
 const root = path.join(__dirname, "..");
 const LANGS = { ko: "", en: "en/", ja: "ja/" };
 const LOCALE = { ko: "ko_KR", en: "en_US", ja: "ja_JP" };

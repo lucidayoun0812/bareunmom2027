@@ -15,7 +15,7 @@ create table if not exists public.blog_sync (
 );
 alter table public.blog_sync enable row level security;
 insert into public.blog_sync (site, since_logno)
-values ('https://bareunmom2027-5kb9.vercel.app', 224413445284)
+values ('https://cjbareun.kr', 224413445284)
 on conflict (id) do nothing;
 
 create or replace function public.sync_naver_blog()
