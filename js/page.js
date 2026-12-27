@@ -45,7 +45,8 @@
     topbar.classList.toggle("is-solid", !dark);
     topbar.classList.toggle("is-dark-solid", dark); // 어두운 섹션에서도 글이 비치지 않게 짙은 반투명 바탕
     const rail = $("#rail");
-    if (rail) rail.classList.toggle("is-dark", darks.some((s) => { const r = s.getBoundingClientRect(); const m = innerHeight / 2; return r.top <= m && r.bottom >= m; }));
+    if (rail) rail.classList.toggle("is-dark", darks.some((s) => { if (s.matches(".footer")) return false; // 푸터는 메뉴 위를 덮음
+      const r = s.getBoundingClientRect(); const m = innerHeight / 2; return r.top <= m && r.bottom >= m; }));
   };
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();

@@ -121,7 +121,7 @@
     // 어두운 섹션(첫 화면 사진 제외)에서는 짙은 반투명 바탕
     const hero = $(".hero");
     topbar.classList.toggle("is-dark-solid", dark && !(hero && hero.getBoundingClientRect().bottom > 44));
-    rail.classList.toggle("is-dark", isDarkAt(window.innerHeight / 2));
+    rail.classList.toggle("is-dark", isDarkAt(window.innerHeight / 2) && $(".footer").getBoundingClientRect().top > window.innerHeight / 2); // 푸터는 메뉴 위를 덮음
     const mid = window.innerHeight * 0.4;
     let current = -1;
     navTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= mid) current = i; });

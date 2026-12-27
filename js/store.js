@@ -328,5 +328,28 @@ window.BMStore = (() => {
     },
   };
 
-  return { live, SLOT_MIN, HOURS, LUNCH, CLOSED_MD, ACTIVE, pad, toHM, dow, slotsFor, isClosed, reservations, closed, auth, reviews, columns, stats };
+  // 진료 전 설문 (관리자 전용, supabase/surveys.sql)
+  const surveys = {
+    async list() {
+      if (!live) return { ok: false, items: [] };
+      const { data, error } = await sb.from("surveys").select("id, survey, name, phone, summary, flags, done, created_at")
+        .order("created_at", { ascending: false }).limit(1000);
+      return error ? { ok: false, items: [] } : { ok: true, items: data || [] };
+    },
+    async setDone(id, done) {
+      const { error } = await sb.from("surveys").update({ done }).eq("id", id);
+      return { ok: !error };
+    },
+    async remove(id) {
+      const { error } = await sb.from("surveys").delete().eq("id", id);
+      return { ok: !error };
+    },
+    async stats(days) {
+      if (!live) return { ok: false };
+      const { data, error } = await sb.rpc("survey_stats", { p_days: days });
+      return error ? { ok: false } : { ok: true, data };
+    },
+  };
+
+  return { live, SLOT_MIN, HOURS, LUNCH, CLOSED_MD, ACTIVE, pad, toHM, dow, slotsFor, isClosed, reservations, closed, auth, reviews, columns, stats, surveys };
 })();

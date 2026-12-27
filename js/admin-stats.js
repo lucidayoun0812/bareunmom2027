@@ -12,7 +12,7 @@
     "/": "첫 화면", "/about.html": "한의원 소개", "/treatments.html": "진료과목", "/method.html": "치료 과정",
     "/insurance.html": "보험 진료", "/doctor.html": "원장 소개", "/space.html": "공간", "/reviews.html": "치료 후기",
     "/columns.html": "의학 칼럼 목록", "/visit.html": "오시는 길", "/notice.html": "공지사항", "/reserve.html": "온라인 예약",
-    "/privacy.html": "개인정보처리방침",
+    "/privacy.html": "개인정보처리방침", "/survey.html": "진료 전 설문",
   };
   function pageName(p) {
     let lang = "";
@@ -82,7 +82,23 @@
       c("AI가 읽어 간 횟수", d.total.ai_reads, d.today.ai_reads, `AI 수집 ${num(d.total.ai_crawls)}`);
   }
 
+  const SURVEY = { body: "체질 설문", diet: "다이어트 설문" };
+  async function loadSurvey() {
+    const box = $("#st-sv-cards");
+    const want = days;
+    const res = await S.surveys.stats(want);
+    if (want !== days) return;
+    if (!res.ok) { box.innerHTML = '<p class="st-empty">설문 통계를 불러오지 못했습니다.</p>'; $("#st-sv-kinds").innerHTML = ""; $("#st-sv-flags").innerHTML = ""; return; }
+    const d = res.data;
+    const c = (label, v, sub) => `<div class="stat"><p class="stat__label">${label}</p><p class="stat__num">${num(v)}</p><p class="st-today">${sub}</p></div>`;
+    box.innerHTML = c("접수", d.total, `최근 ${want}일`) + c("오늘 접수", d.today, "오늘 0시부터")
+      + c("차트 입력 대기", d.todo, "전체 기간") + c("‘확인 필요’가 있는 설문", d.flagged, `최근 ${want}일`);
+    $("#st-sv-kinds").innerHTML = table(d.kinds, { label: (r) => esc(SURVEY[r.survey] || r.survey) }, "아직 접수된 설문이 없습니다.");
+    $("#st-sv-flags").innerHTML = table(d.flags, { label: (r) => esc(r.flag) }, "아직 표시가 없습니다.");
+  }
+
   async function load() {
+    loadSurvey();
     const res = await S.stats.get(days);
     if (!res.ok) { $("#st-cards").innerHTML = '<p class="st-empty">통계를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>'; return; }
     const d = res.data;

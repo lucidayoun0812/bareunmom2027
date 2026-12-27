@@ -16,6 +16,8 @@ module.exports = async (req, res) => {
   const alts = (fn) => LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${xml(fn(l))}"/>`).join("")
     + `<xhtml:link rel="alternate" hreflang="x-default" href="${xml(fn("ko"))}"/>`;
   const out = [];
+  // 한국어로만 있는 페이지
+  out.push(`<url><loc>${xml(`${site}/survey.html`)}</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
   for (const [f, pri, freq] of PAGES) for (const l of LANGS) {
     out.push(`<url><loc>${xml(pageUrl(l, f))}</loc>${alts((x) => pageUrl(x, f))}<changefreq>${freq}</changefreq><priority>${l === "ko" ? pri : (pri * 0.7).toFixed(1)}</priority></url>`);
   }
