@@ -82,7 +82,7 @@
       c("AI가 읽어 간 횟수", d.total.ai_reads, d.today.ai_reads, `AI 수집 ${num(d.total.ai_crawls)}`);
   }
 
-  const SURVEY = { body: "체질 설문", diet: "다이어트 설문" };
+  const SURVEY = { body: "체질 설문", diet: "다이어트 설문", pain: "통증 설문", car: "교통사고 설문", rhin: "비염 설문" };
   async function loadSurvey() {
     const box = $("#st-sv-cards");
     const want = days;

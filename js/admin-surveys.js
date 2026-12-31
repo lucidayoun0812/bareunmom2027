@@ -16,7 +16,7 @@
     kids.flat().forEach((c) => c != null && el.append(c));
     return el;
   };
-  const TITLE = { body: "체질 설문", diet: "다이어트 설문" };
+  const TITLE = { body: "체질 설문", diet: "다이어트 설문", pain: "통증 설문", car: "교통사고 설문", rhin: "비염 설문" };
   const stamp = (iso) => new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
   const dayOf = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date(iso));
   const fmtPhone = (p) => (p || "").replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3");
@@ -24,7 +24,8 @@
 
   const adm = $("#adm"), listEl = $("#sv-list"), badge = $("#sv-todo-count");
   let all = [], filter = "todo", q = "";
-  const test = { todo: (r) => !r.done, body: (r) => r.survey === "body", diet: (r) => r.survey === "diet", all: () => true };
+  const test = { todo: (r) => !r.done, all: () => true };
+  Object.keys(TITLE).forEach((k) => { test[k] = (r) => r.survey === k; });
 
   async function load() {
     const res = await S.surveys.list();

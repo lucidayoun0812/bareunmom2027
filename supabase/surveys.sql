@@ -10,7 +10,7 @@
 
 create table if not exists public.surveys (
   id           uuid primary key,                          -- 제출할 때 만든 번호 (같은 설문이 두 번 저장되는 것을 막음)
-  survey       text not null check (survey in ('body', 'diet')),
+  survey       text not null check (survey in ('body', 'diet', 'pain', 'car', 'rhin')),
   name         text not null check (char_length(name) between 1 and 40),
   phone        text check (phone is null or phone ~ '^0[0-9]{8,10}$'),
   answers      jsonb not null check (jsonb_typeof(answers) = 'object'),
@@ -22,6 +22,10 @@ create table if not exists public.surveys (
   created_at   timestamptz not null default now()
 );
 create index if not exists surveys_created_idx on public.surveys (created_at desc);
+
+-- 2027-01 설문 추가(통증 · 교통사고 · 비염): 이미 만들어진 표의 허용 목록도 넓힘
+alter table public.surveys drop constraint if exists surveys_survey_check;
+alter table public.surveys add constraint surveys_survey_check check (survey in ('body', 'diet', 'pain', 'car', 'rhin'));
 
 alter table public.surveys enable row level security;
 revoke all on public.surveys from anon, authenticated;
@@ -45,7 +49,7 @@ declare
   v_hash  text := md5(coalesce(split_part(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ',', 1), '') || 'bm-survey');
 begin
   if not (coalesce(p_consent, false) and coalesce(p_consent_health, false)) then return json_build_object('ok', false, 'error', 'consent'); end if;
-  if p_id is null or p_survey is null or p_survey not in ('body', 'diet') then return json_build_object('ok', false, 'error', 'invalid'); end if;
+  if p_id is null or p_survey is null or p_survey not in ('body', 'diet', 'pain', 'car', 'rhin') then return json_build_object('ok', false, 'error', 'invalid'); end if;
   if char_length(v_name) < 1 or char_length(v_name) > 40 then return json_build_object('ok', false, 'error', 'name'); end if;
   if v_phone is not null and v_phone !~ '^0[0-9]{8,10}$' then return json_build_object('ok', false, 'error', 'phone'); end if;
   if p_answers is null or jsonb_typeof(p_answers) <> 'object' or char_length(p_answers::text) > 30000
